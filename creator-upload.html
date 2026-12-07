@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090909">
 <title>Creator Studio | XPLAYHUB</title>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#0b0b0b;color:#fff;font-family:Arial,sans-serif}
@@ -31,7 +32,7 @@ input,textarea,select{width:100%;padding:13px;background:#0c0c0c;border:1px soli
 input:focus,textarea:focus,select:focus{border-color:#e83249}
 textarea{min-height:110px;resize:vertical}
 .upload-area{border:1px dashed #555;border-radius:10px;padding:25px 15px;text-align:center;background:#101010}
-.upload-area .symbol{font-size:35px;color:#f2384e;margin-bottom:10px}
+.symbol{font-size:35px;color:#f2384e;margin-bottom:10px}
 .upload-area p{font-size:12px;color:#999;line-height:1.6}
 .file-btn{display:inline-block;background:#292929;padding:11px 17px;border-radius:7px;margin-top:7px;font-size:13px;cursor:pointer}
 input[type=file]{display:none}
@@ -41,6 +42,9 @@ input[type=file]{display:none}
 .notice{padding:14px;background:#251b10;border:1px solid #60451c;color:#e7c68c;border-radius:9px;font-size:12px;line-height:1.7;margin-bottom:20px}
 .upload-btn{width:100%;padding:15px;border:0;border-radius:8px;background:#e83249;color:#fff;font-size:15px;font-weight:bold;cursor:pointer}
 .upload-btn:disabled{opacity:.55;cursor:not-allowed}
+.progress-wrap{height:9px;background:#292929;border-radius:20px;margin-top:16px;overflow:hidden;display:none}
+.progress-bar{height:100%;width:0;background:#e83249;transition:width .2s}
+#status{color:#aaa;font-size:12px;line-height:1.7;margin-top:15px;text-align:center;overflow-wrap:anywhere}
 footer{text-align:center;color:#777;font-size:11px;padding:28px;border-top:1px solid #292929;margin-top:40px}
 @media(max-width:600px){
 header{padding:0 13px}
@@ -49,9 +53,11 @@ main{margin:22px auto;padding:0 12px}
 .heading h1{font-size:23px}
 .panel{padding:16px}
 .row{grid-template-columns:1fr}
+.profile{flex-wrap:wrap}
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -60,6 +66,7 @@ main{margin:22px auto;padding:0 12px}
 </header>
 
 <main>
+
 <div class="heading">
 <h1>Creator Studio</h1>
 <p>Manage your XPLAYHUB video collection.</p>
@@ -75,19 +82,21 @@ main{margin:22px auto;padding:0 12px}
 </div>
 
 <div class="notice">
-<strong>Admin Creator Only</strong><br>
-XPLAYHUB is configured for one official creator account. Real upload permission must be enforced through secure server-side authentication before publishing.
+<strong>Official Admin Upload</strong><br>
+Only the authorized XPLAYHUB Admin account can upload videos. Upload only content you own or are authorized to distribute.
 </div>
 
 <form id="uploadForm">
+
 <div class="panel">
 <h2>01 — Select Video</h2>
+
 <div class="upload-area">
 <div class="symbol">▶</div>
 <strong>Choose Video File</strong>
-<p>Select a video you own or are authorized to distribute.</p>
+<p>MP4, WebM or MOV. Maximum 500 MB.</p>
 <label class="file-btn" for="videoFile">Select Video</label>
-<input type="file" id="videoFile" accept="video/mp4,video/webm,video/quicktime">
+<input type="file" id="videoFile" accept="video/mp4,video/webm,video/quicktime" required>
 <div class="preview" id="videoPreview">
 <video id="previewPlayer" controls></video>
 <p id="videoName"></p>
@@ -98,9 +107,9 @@ XPLAYHUB is configured for one official creator account. Real upload permission 
 <div class="upload-area">
 <div class="symbol">▧</div>
 <strong>Select Thumbnail Image</strong>
-<p>JPG, PNG or WebP image</p>
+<p>JPG, PNG or WebP. Maximum 5 MB.</p>
 <label class="file-btn" for="thumbnailFile">Select Thumbnail</label>
-<input type="file" id="thumbnailFile" accept="image/png,image/jpeg,image/webp">
+<input type="file" id="thumbnailFile" accept="image/png,image/jpeg,image/webp" required>
 <div class="preview" id="imagePreview">
 <img id="previewImage" alt="Thumbnail preview">
 <p id="imageName"></p>
@@ -127,6 +136,7 @@ XPLAYHUB is configured for one official creator account. Real upload permission 
 <option value="Premium">Premium</option>
 </select>
 </div>
+
 <div>
 <label for="category">Video Category</label>
 <select id="category" required>
@@ -139,7 +149,7 @@ XPLAYHUB is configured for one official creator account. Real upload permission 
 </div>
 
 <label for="duration">Video Duration</label>
-<input id="duration" type="text" placeholder="Example: 12:45">
+<input id="duration" type="text" maxlength="20" placeholder="Example: 12:45">
 </div>
 
 <div class="panel">
@@ -150,38 +160,302 @@ XPLAYHUB is configured for one official creator account. Real upload permission 
 <input type="text" value="XPLAYHUB ✓ Verified" readonly>
 </div>
 
-<button class="upload-btn" type="submit">Upload Video</button>
+<button class="upload-btn" id="uploadButton" type="submit">
+Upload Video
+</button>
+
+<div class="progress-wrap" id="progressWrap">
+<div class="progress-bar" id="progressBar"></div>
+</div>
+
+<p id="status">Checking Firebase Admin access...</p>
+
 </form>
-<p id="status" style="color:#aaa;font-size:12px;line-height:1.6;margin-top:15px;text-align:center"></p>
 </main>
 
 <footer>© 2026 XPLAYHUB · Official Creator Studio</footer>
 
-<script>
-const videoFile=document.getElementById('videoFile');
-const thumbnailFile=document.getElementById('thumbnailFile');
+<script type="module">
 
-videoFile.addEventListener('change',()=>{
- const file=videoFile.files[0];
- if(!file)return;
- document.getElementById('previewPlayer').src=URL.createObjectURL(file);
- document.getElementById('videoName').textContent=file.name;
- document.getElementById('videoPreview').style.display='block';
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+
+import {
+getAuth,
+onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+import {
+getFirestore,
+collection,
+addDoc,
+serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+import {
+getStorage,
+ref,
+uploadBytesResumable,
+getDownloadURL
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js";
+
+// XPLAYHUB FIREBASE CONFIGURATION
+const firebaseConfig = {
+apiKey: "AIzaSyA6DnFp7WklbuArXuVxPT80eIJdIz1FHEw",
+authDomain: "xplayhub-f10db.firebaseapp.com",
+projectId: "xplayhub-f10db",
+storageBucket: "xplayhub-f10db.firebasestorage.app",
+messagingSenderId: "343723805138",
+appId: "1:343723805138:web:b06423ee59e5b03377600b",
+measurementId: "G-HL3JFS2JR6"
+};
+
+const ADMIN_UID = "e6A5GN3MwNXRjeP3HNwrFFCMt9F3";
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const storage = getStorage(app);
+
+const form = document.getElementById("uploadForm");
+const videoInput = document.getElementById("videoFile");
+const thumbnailInput = document.getElementById("thumbnailFile");
+const button = document.getElementById("uploadButton");
+const statusBox = document.getElementById("status");
+const progressWrap = document.getElementById("progressWrap");
+const progressBar = document.getElementById("progressBar");
+
+let authorizedAdmin = false;
+let uploading = false;
+
+function showStatus(message, color="#aaa"){
+statusBox.textContent = message;
+statusBox.style.color = color;
+}
+
+function safeFileName(name){
+return name.replace(/[^a-zA-Z0-9._-]/g,"_").slice(-100);
+}
+
+// Video preview
+videoInput.addEventListener("change",()=>{
+const file = videoInput.files[0];
+if(!file)return;
+
+if(file.size > 500 * 1024 * 1024){
+alert("Video must be 500 MB or smaller.");
+videoInput.value="";
+return;
+}
+
+const oldUrl = document.getElementById("previewPlayer").dataset.url;
+if(oldUrl)URL.revokeObjectURL(oldUrl);
+
+const url = URL.createObjectURL(file);
+const player = document.getElementById("previewPlayer");
+player.src = url;
+player.dataset.url = url;
+
+document.getElementById("videoName").textContent = file.name;
+document.getElementById("videoPreview").style.display="block";
 });
 
-thumbnailFile.addEventListener('change',()=>{
- const file=thumbnailFile.files[0];
- if(!file)return;
- document.getElementById('previewImage').src=URL.createObjectURL(file);
- document.getElementById('imageName').textContent=file.name;
- document.getElementById('imagePreview').style.display='block';
+// Thumbnail preview
+thumbnailInput.addEventListener("change",()=>{
+const file = thumbnailInput.files[0];
+if(!file)return;
+
+if(file.size > 5 * 1024 * 1024){
+alert("Thumbnail must be 5 MB or smaller.");
+thumbnailInput.value="";
+return;
+}
+
+const oldUrl = document.getElementById("previewImage").dataset.url;
+if(oldUrl)URL.revokeObjectURL(oldUrl);
+
+const url = URL.createObjectURL(file);
+const image = document.getElementById("previewImage");
+image.src = url;
+image.dataset.url = url;
+
+document.getElementById("imageName").textContent = file.name;
+document.getElementById("imagePreview").style.display="block";
 });
 
-document.getElementById('uploadForm').addEventListener('submit',e=>{
- e.preventDefault();
- document.getElementById('status').textContent=
- 'Upload is not connected yet. Secure Admin authentication, video storage and server-side upload permission must be configured before publishing.';
+// Verify Admin account
+onAuthStateChanged(auth,(user)=>{
+if(user && user.uid === ADMIN_UID){
+authorizedAdmin = true;
+showStatus("Admin verified. You can upload videos.","#70df9a");
+button.disabled = false;
+}else{
+authorizedAdmin = false;
+button.disabled = true;
+
+if(user){
+showStatus("Access denied. This account is not the authorized XPLAYHUB Admin.","#ff8795");
+}else{
+showStatus("Admin login required. Login page will be added in the final stage.","#e7c68c");
+}
+}
 });
+
+function uploadFile(file,path){
+return new Promise((resolve,reject)=>{
+
+const fileRef = ref(storage,path);
+
+const task = uploadBytesResumable(fileRef,file,{
+contentType:file.type
+});
+
+task.on("state_changed",
+snapshot=>{
+const progress = snapshot.bytesTransferred / snapshot.totalBytes;
+progressBar.style.width = (progress * 100) + "%";
+},
+error=>reject(error),
+async()=>{
+try{
+const url = await getDownloadURL(task.snapshot.ref);
+resolve({
+url,
+path
+});
+}catch(error){
+reject(error);
+}
+}
+);
+});
+}
+
+form.addEventListener("submit",async(event)=>{
+event.preventDefault();
+
+if(uploading)return;
+
+const user = auth.currentUser;
+
+if(!user || user.uid !== ADMIN_UID || !authorizedAdmin){
+showStatus("Only the authenticated XPLAYHUB Admin can upload.","#ff8795");
+return;
+}
+
+const video = videoInput.files[0];
+const thumbnail = thumbnailInput.files[0];
+
+if(!video || !thumbnail){
+showStatus("Please select both video and thumbnail.","#ff8795");
+return;
+}
+
+if(video.size > 500 * 1024 * 1024){
+showStatus("Video exceeds 500 MB limit.","#ff8795");
+return;
+}
+
+if(thumbnail.size > 5 * 1024 * 1024){
+showStatus("Thumbnail exceeds 5 MB limit.","#ff8795");
+return;
+}
+
+const title = document.getElementById("title").value.trim();
+const description = document.getElementById("description").value.trim();
+const quality = document.getElementById("quality").value;
+const category = document.getElementById("category").value;
+const duration = document.getElementById("duration").value.trim();
+
+if(!title || !description || !quality || !category){
+showStatus("Please complete all required information.","#ff8795");
+return;
+}
+
+if(!video.type.startsWith("video/") ||
+!thumbnail.type.startsWith("image/")){
+showStatus("Invalid video or thumbnail file type.","#ff8795");
+return;
+}
+
+uploading = true;
+button.disabled = true;
+button.textContent = "Uploading...";
+progressWrap.style.display="block";
+progressBar.style.width="0%";
+
+const id = crypto.randomUUID();
+const videoPath = "videos/" + id + "_" + safeFileName(video.name);
+const thumbnailPath = "thumbnails/" + id + "_" + safeFileName(thumbnail.name);
+
+try{
+
+showStatus("Uploading video to Firebase Storage...");
+
+const videoResult = await uploadFile(video,videoPath);
+
+showStatus("Uploading thumbnail...");
+
+const thumbnailResult = await uploadFile(thumbnail,thumbnailPath);
+
+showStatus("Saving video information to Firestore...");
+
+const docRef = await addDoc(collection(db,"videos"),{
+
+title,
+description,
+quality,
+category,
+duration,
+
+creatorName:"XPLAYHUB",
+creatorVerified:true,
+creatorUid:ADMIN_UID,
+
+videoUrl:videoResult.url,
+videoPath:videoResult.path,
+
+thumbnailUrl:thumbnailResult.url,
+thumbnailPath:thumbnailResult.path,
+
+published:false,
+createdAt:serverTimestamp(),
+updatedAt:serverTimestamp()
+
+});
+
+showStatus(
+"Video uploaded successfully! Video ID: " + docRef.id +
+". It is saved as Unpublished.",
+"#70df9a"
+);
+
+form.reset();
+
+document.getElementById("videoPreview").style.display="none";
+document.getElementById("imagePreview").style.display="none";
+
+progressBar.style.width="100%";
+button.textContent="Upload Another Video";
+
+}catch(error){
+
+console.error(error);
+
+showStatus(
+"Upload failed: " + (error.message || "Please check Firebase rules and connection."),
+"#ff8795"
+);
+
+button.textContent="Try Again";
+
+}finally{
+uploading=false;
+button.disabled=!authorizedAdmin;
+}
+
+});
+
 </script>
 
 </body>
