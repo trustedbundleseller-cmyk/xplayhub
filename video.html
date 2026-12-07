@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Video Details | XPLAYHUB</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#101010;color:#fff;font-family:Arial,sans-serif}
+header{height:65px;background:#181818;border-bottom:1px solid #292929;display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:sticky;top:0;z-index:5}
+.logo{font-size:25px;font-weight:900;color:#ff3030;letter-spacing:1px}
+.logo span{color:white}
+header a{color:#fff;text-decoration:none;background:#292929;padding:10px 17px;border-radius:7px}
+main{max-width:1150px;margin:28px auto;padding:0 18px}
+.player{width:100%;aspect-ratio:16/9;background:#050505;border:1px solid #333;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#aaa;text-align:center;padding:20px}
+.player-content{max-width:400px}
+.play{font-size:55px;color:#ff3030;margin-bottom:12px}
+.player p{font-size:14px;line-height:1.6}
+h1{font-size:25px;margin:22px 0 12px}
+.meta{color:#999;font-size:14px;margin-bottom:20px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+.actions button,.subscribe{border:0;background:#292929;color:#fff;padding:11px 17px;border-radius:7px;cursor:pointer;font-size:14px}
+.actions button:hover{background:#444}
+.creator{display:flex;align-items:center;gap:13px;background:#1b1b1b;padding:17px;border-radius:10px;margin-bottom:25px}
+.avatar{width:48px;height:48px;border-radius:50%;background:#ff3030;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:20px}
+.creator-info{flex:1}
+.creator-info strong{display:block;margin-bottom:5px}
+.creator-info small{color:#999}
+.subscribe{background:#ff3030;font-weight:bold}
+.description{background:#1b1b1b;padding:18px;border-radius:10px;line-height:1.7;color:#ccc;margin-bottom:28px}
+h2{font-size:20px;margin-bottom:16px}
+.comments{background:#1b1b1b;padding:18px;border-radius:10px;margin-bottom:28px}
+.comments input{width:100%;padding:13px;background:#101010;border:1px solid #383838;border-radius:7px;color:#fff;margin:12px 0}
+.comments button{background:#ff3030;color:white;border:0;padding:11px 18px;border-radius:7px}
+.related{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.related-card{background:#1b1b1b;border-radius:9px;overflow:hidden}
+.thumb{height:125px;background:#292929;display:flex;align-items:center;justify-content:center;color:#ff3030;font-size:30px}
+.related-card div:last-child{padding:13px}
+.related-card p{font-weight:bold;margin-bottom:7px}
+.related-card small{color:#999}
+footer{text-align:center;padding:28px;color:#777;border-top:1px solid #292929;margin-top:40px}
+@media(max-width:700px){
+ header{padding:0 15px}
+ .logo{font-size:21px}
+ main{margin:18px auto;padding:0 12px}
+ h1{font-size:20px}
+ .related{grid-template-columns:repeat(2,1fr);gap:10px}
+ .thumb{height:100px}
+ .creator{padding:13px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">XPLAY<span>HUB</span></div>
+ <a href="index.html">← Back to Videos</a>
+</header>
+
+<main>
+ <div class="player">
+  <div class="player-content">
+   <div class="play">▶</div>
+   <strong>VIDEO PLAYER</strong>
+   <p>Your authorized video will appear here after video hosting is connected.</p>
+  </div>
+ </div>
+
+ <h1>Premium Video Title</h1>
+ <div class="meta">12.5K Views · Premium Video · XPLAYHUB</div>
+
+ <div class="actions">
+  <button onclick="likeVideo(this)">♡ Like <span>0</span></button>
+  <button onclick="favoriteVideo(this)">☆ Favourite</button>
+  <button onclick="reportVideo()">⚑ Report</button>
+ </div>
+
+ <div class="creator">
+  <div class="avatar">X</div>
+  <div class="creator-info">
+   <strong>XPLAYHUB Creator</strong>
+   <small>Video Creator</small>
+  </div>
+  <button class="subscribe" onclick="subscribe()">Subscribe</button>
+ </div>
+
+ <div class="description">
+  <strong>About this video</strong>
+  <p style="margin-top:9px">This is a sample video description. The creator's video information and details will appear here when connected.</p>
+ </div>
+
+ <section class="comments">
+  <h2>Comments</h2>
+  <p style="color:#999;font-size:14px">Comments will be available after account and database setup.</p>
+  <input type="text" placeholder="Write a comment..." disabled>
+  <button disabled>Post Comment</button>
+ </section>
+
+ <h2>Related Videos</h2>
+ <div class="related">
+  <div class="related-card">
+   <div class="thumb">▶</div>
+   <div><p>Related Video 01</p><small>Creator · Premium</small></div>
+  </div>
+  <div class="related-card">
+   <div class="thumb">▶</div>
+   <div><p>Related Video 02</p><small>Creator · HD</small></div>
+  </div>
+  <div class="related-card">
+   <div class="thumb">▶</div>
+   <div><p>Related Video 03</p><small>Creator · 4K</small></div>
+  </div>
+ </div>
+</main>
+
+<footer>© 2026 XPLAYHUB. All Rights Reserved.</footer>
+
+<script>
+function likeVideo(button){
+ const count=button.querySelector("span");
+ const liked=button.dataset.liked==="yes";
+ button.dataset.liked=liked?"no":"yes";
+ button.firstChild.textContent=liked?"♡ Like ":"♥ Liked ";
+ count.textContent=liked?"0":"1";
+}
+function favoriteVideo(button){
+ button.textContent=button.dataset.saved==="yes"?"☆ Favourite":"★ Saved";
+ button.dataset.saved=button.dataset.saved==="yes"?"no":"yes";
+}
+function subscribe(){
+ alert("Login and subscription system will be connected in the next step.");
+}
+function reportVideo(){
+ alert("Report feature will be connected after backend setup.");
+}
+</script>
+
+</body>
+</html>
