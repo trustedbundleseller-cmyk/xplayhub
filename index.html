@@ -7,11 +7,13 @@
 <meta name="theme-color" content="#090909">
 <meta name="description" content="XPLAYHUB premium video membership platform">
 <title>XPLAYHUB - Premium Videos</title>
+
 <style>
 :root{--bg:#090909;--panel:#151515;--line:#2b2b2b;--text:#f5f5f5;--muted:#999;--red:#ef3347}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
-button,input{font:inherit}button{cursor:pointer}
+button,input{font:inherit}
+button{cursor:pointer}
 .topbar{height:68px;display:flex;align-items:center;gap:22px;padding:0 4%;border-bottom:1px solid var(--line);position:sticky;top:0;background:#090909;z-index:20}
 .brand{display:flex;align-items:center;gap:10px;color:white;text-decoration:none;font-size:27px;font-weight:900;white-space:nowrap}
 .brand-mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(145deg,#ff5363,#a90019);display:grid;place-items:center}
@@ -59,7 +61,7 @@ main{padding:25px 3vw 70px;min-width:0}
 .mini-avatar{width:30px;height:30px;flex:0 0 30px;border-radius:50%;background:#383838;display:grid;place-items:center;color:#ddd;font-size:12px}
 .video-info h3{font-size:12px;line-height:1.4;margin:0 0 5px}
 .video-info p{font-size:10px;color:#929292;margin:0;line-height:1.5}
-.empty{display:none;color:#999;padding:35px 0;text-align:center}
+.empty{display:none;color:#999;padding:35px 0;text-align:center;line-height:1.6;overflow-wrap:anywhere}
 footer{border-top:1px solid var(--line);padding:25px 4%;color:#777;font-size:11px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
 .modal{position:fixed;inset:0;background:#000c;z-index:50;display:none;place-items:center;padding:20px}
 .modal.show{display:grid}
@@ -70,25 +72,43 @@ footer{border-top:1px solid var(--line);padding:25px 4%;color:#777;font-size:11p
 .modal-box .join{width:100%;margin-top:10px}
 @media(max-width:1100px){.video-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.layout{grid-template-columns:190px minmax(0,1fr)}}
 @media(max-width:760px){
-.topbar{height:59px;padding:0 14px;gap:12px}.brand{font-size:23px}.brand-mark{width:30px;height:30px}
-.topbar>.search{display:none}.actions{margin-left:auto}.join{padding:10px 13px;font-size:12px}
-.mobile-search{display:flex;margin:13px 0 4px}.mobile-search.search{max-width:none}
-.layout{display:block}.sidebar{display:none}main{padding:17px 13px 50px}
-.welcome{margin-top:6px}.welcome h1{font-size:23px}.member-pill{font-size:10px;padding:8px 10px}
+.topbar{height:59px;padding:0 14px;gap:12px}
+.brand{font-size:23px}
+.brand-mark{width:30px;height:30px}
+.topbar>.search{display:none}
+.actions{margin-left:auto}
+.join{padding:10px 13px;font-size:12px}
+.mobile-search{display:flex;margin:13px 0 4px}
+.mobile-search.search{max-width:none}
+.layout{display:block}
+.sidebar{display:none}
+main{padding:17px 13px 50px}
+.welcome{margin-top:6px}
+.welcome h1{font-size:23px}
+.member-pill{font-size:10px;padding:8px 10px}
 .video-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 10px}
-.thumb{border-radius:7px}.video-info{gap:7px}.video-info h3{font-size:11px}.video-info p{font-size:9px}
+.thumb{border-radius:7px}
+.video-info{gap:7px}
+.video-info h3{font-size:11px}
+.video-info p{font-size:9px}
 }
 @media(max-width:380px){.member-pill{display:none}.video-grid{gap:15px 8px}.brand{font-size:21px}}
 </style>
 </head>
+
 <body>
 
 <header class="topbar">
-<a class="brand" href="index.html"><span class="brand-mark"></span><span>XPLAYHUB<span class="brand-dot">.</span></span></a>
+<a class="brand" href="index.html">
+<span class="brand-mark"></span>
+<span>XPLAYHUB<span class="brand-dot">.</span></span>
+</a>
+
 <form class="search" id="searchForm">
 <input id="searchInput" type="search" placeholder="Search videos..." aria-label="Search">
 <button aria-label="Search">⌕</button>
 </form>
+
 <div class="actions">
 <button class="icon-btn" id="profileBtn" aria-label="Profile">♙</button>
 <button class="icon-btn" id="menuBtn" aria-label="Menu">☰</button>
@@ -97,15 +117,18 @@ footer{border-top:1px solid var(--line);padding:25px 4%;color:#777;font-size:11p
 </header>
 
 <div class="layout">
+
 <aside class="sidebar">
 <div class="side-label">Discover</div>
 <a class="side-link active" href="index.html"><span class="side-icon">⌂</span>Home</a>
 <a class="side-link" href="#videos"><span class="side-icon">▣</span>Videos</a>
 <a class="side-link" href="#videos" data-filter-link="Popular"><span class="side-icon">♨</span>Popular</a>
 <a class="side-link" href="#videos" data-filter-link="4K"><span class="side-icon">▤</span>4K Videos</a>
+
 <div class="side-label" style="margin-top:28px">Your account</div>
 <a class="side-link" href="#" id="sideProfile"><span class="side-icon">♙</span>My Profile</a>
 <a class="side-link" href="#" id="sideMembership"><span class="side-icon">✦</span>Membership</a>
+
 <div class="side-join">
 <strong>Unlock XPLAYHUB Premium</strong>
 <p>Get access to members-only videos and premium collections.</p>
@@ -114,12 +137,17 @@ footer{border-top:1px solid var(--line);padding:25px 4%;color:#777;font-size:11p
 </aside>
 
 <main>
+
 <div class="mobile-search search">
 <input id="mobileSearchInput" type="search" placeholder="Search videos...">
 <button id="mobileSearchBtn" type="button">⌕</button>
 </div>
+
 <section class="welcome">
-<div><h1>Discover Videos</h1><p>Explore videos on XPLAYHUB.</p></div>
+<div>
+<h1>Discover Videos</h1>
+<p>Explore videos on XPLAYHUB.</p>
+</div>
 <div class="member-pill">✦ PREMIUM MEMBERSHIP · ₹99</div>
 </section>
 
@@ -146,6 +174,7 @@ footer{border-top:1px solid var(--line);padding:25px 4%;color:#777;font-size:11p
 <div class="video-grid" id="videoGrid"></div>
 <div class="empty" id="emptyState">Loading videos...</div>
 </section>
+
 </main>
 </div>
 
@@ -166,6 +195,7 @@ footer{border-top:1px solid var(--line);padding:25px 4%;color:#777;font-size:11p
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+
 import {
   getFirestore,
   collection,
@@ -198,21 +228,24 @@ let term = "";
 function openModal() {
   document.getElementById("membershipModal").classList.add("show");
 }
+
 function closeModal() {
   document.getElementById("membershipModal").classList.remove("show");
 }
 
 ["joinBtn","sideJoin","sideMembership","profileBtn","sideProfile"].forEach(id => {
-  document.getElementById(id).addEventListener("click", event => {
+  document.getElementById(id)?.addEventListener("click", event => {
     event.preventDefault();
     openModal();
   });
 });
 
 document.getElementById("closeModal").addEventListener("click", closeModal);
+
 document.getElementById("membershipModal").addEventListener("click", event => {
   if (event.target.id === "membershipModal") closeModal();
 });
+
 document.getElementById("continueBtn").addEventListener("click", () => {
   alert("Demo only. Account registration and secure payment are not connected yet.");
 });
@@ -225,7 +258,6 @@ function makeCard(video) {
   card.dataset.creator = video.creatorName || "XPLAYHUB";
   card.dataset.quality = video.quality || "HD";
   card.dataset.category = video.category || "";
-  card.dataset.duration = video.duration || "";
   card.dataset.id = video.id;
 
   const thumb = document.createElement("div");
@@ -240,9 +272,9 @@ function makeCard(video) {
     thumb.appendChild(image);
   }
 
-  const qualityBadge = document.createElement("span");
-  qualityBadge.className = "quality";
-  qualityBadge.textContent = video.quality || "HD";
+  const badge = document.createElement("span");
+  badge.className = "quality";
+  badge.textContent = video.quality || "HD";
 
   const play = document.createElement("span");
   play.className = "thumb-symbol";
@@ -252,7 +284,7 @@ function makeCard(video) {
   duration.className = "duration";
   duration.textContent = video.duration || "";
 
-  thumb.append(qualityBadge, play, duration);
+  thumb.append(badge, play, duration);
 
   const info = document.createElement("div");
   info.className = "video-info";
@@ -262,6 +294,7 @@ function makeCard(video) {
   avatar.textContent = (video.creatorName || "X").charAt(0).toUpperCase();
 
   const text = document.createElement("div");
+
   const title = document.createElement("h3");
   title.textContent = video.title || "Untitled video";
 
@@ -272,28 +305,22 @@ function makeCard(video) {
   info.append(avatar, text);
   card.append(thumb, info);
 
-  card.addEventListener("click", () => openVideo(video));
-  return card;
-}
-
-function openVideo(video) {
-  const params = new URLSearchParams({
-    id: video.id,
-    title: video.title || "",
-    creator: video.creatorName || "XPLAYHUB",
-    quality: video.quality || "HD",
-    duration: video.duration || ""
+  card.addEventListener("click", () => {
+    const params = new URLSearchParams({id: video.id});
+    window.location.href = "video.html?" + params.toString();
   });
 
-  window.location.href = "video.html?" + params.toString();
+  return card;
 }
 
 function update() {
   let shown = 0;
 
   [...grid.children].forEach(card => {
-    const title = (card.dataset.title + " " + card.dataset.creator).toLowerCase();
-    const matchesTerm = title.includes(term);
+    const searchText =
+      (card.dataset.title + " " + card.dataset.creator).toLowerCase();
+
+    const matchesTerm = searchText.includes(term);
 
     const matchesCategory =
       category === "All" ||
@@ -305,22 +332,23 @@ function update() {
       card.dataset.quality.toLowerCase() === quality.toLowerCase();
 
     const visible = matchesTerm && matchesCategory && matchesQuality;
+
     card.style.display = visible ? "" : "none";
     if (visible) shown++;
   });
 
   emptyState.style.display = shown ? "none" : "block";
-  if (!shown) emptyState.textContent =
-    videos.length ? "No videos match your search." : "No published videos available yet.";
+
+  if (!shown) {
+    emptyState.textContent = videos.length
+      ? "No videos match your search."
+      : "No published videos available yet.";
+  }
 }
 
 function renderVideos() {
   grid.innerHTML = "";
-
-  videos.forEach(video => {
-    grid.appendChild(makeCard(video));
-  });
-
+  videos.forEach(video => grid.appendChild(makeCard(video)));
   update();
 }
 
@@ -348,18 +376,22 @@ async function loadPublishedVideos() {
     });
 
     renderVideos();
+
   } catch (error) {
     console.error("Firebase videos error:", error);
     grid.innerHTML = "";
     emptyState.style.display = "block";
     emptyState.textContent =
-      "Could not load videos. Please check Firebase Firestore rules and connection.";
+      "Firebase error: " + (error.code || error.message);
   }
 }
 
 document.querySelectorAll(".cat").forEach(button => {
   button.addEventListener("click", () => {
-    document.querySelectorAll(".cat").forEach(item => item.classList.remove("active"));
+    document.querySelectorAll(".cat").forEach(item =>
+      item.classList.remove("active")
+    );
+
     button.classList.add("active");
     category = button.dataset.category;
     update();
@@ -368,7 +400,10 @@ document.querySelectorAll(".cat").forEach(button => {
 
 document.querySelectorAll(".filter").forEach(button => {
   button.addEventListener("click", () => {
-    document.querySelectorAll(".filter").forEach(item => item.classList.remove("active"));
+    document.querySelectorAll(".filter").forEach(item =>
+      item.classList.remove("active")
+    );
+
     button.classList.add("active");
     quality = button.dataset.quality;
     update();
@@ -380,7 +415,6 @@ function setSearch(value) {
   document.getElementById("searchInput").value = value;
   document.getElementById("mobileSearchInput").value = value;
   update();
-  document.getElementById("videos").scrollIntoView({behavior:"smooth"});
 }
 
 document.getElementById("searchForm").addEventListener("submit", event => {
@@ -406,14 +440,20 @@ document.getElementById("mobileSearchInput").addEventListener("keydown", event =
 document.querySelectorAll("[data-filter-link]").forEach(link => {
   link.addEventListener("click", () => {
     category = link.dataset.filterLink;
+
     document.querySelectorAll(".cat").forEach(button => {
-      button.classList.toggle("active", button.dataset.category === category);
+      button.classList.toggle(
+        "active",
+        button.dataset.category === category
+      );
     });
+
     update();
   });
 });
 
 loadPublishedVideos();
 </script>
+
 </body>
 </html>
