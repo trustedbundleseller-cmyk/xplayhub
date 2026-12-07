@@ -1,0 +1,240 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>Admin Dashboard | XPLAYHUB</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b0b0b;color:#fff;font-family:Arial,sans-serif}
+header{height:65px;background:#151515;border-bottom:1px solid #303030;display:flex;align-items:center;justify-content:space-between;padding:0 4%;position:sticky;top:0;z-index:5}
+.logo{font-size:24px;font-weight:900;color:white;text-decoration:none}
+.logo span{color:#f2384e}
+.verified{color:#54b8ff;font-weight:bold;font-size:13px}
+header a.back{background:#292929;color:white;text-decoration:none;padding:10px 14px;border-radius:7px;font-size:13px}
+.layout{display:grid;grid-template-columns:225px 1fr;max-width:1500px;margin:auto;min-height:calc(100vh - 65px)}
+aside{background:#121212;border-right:1px solid #303030;padding:24px 15px}
+.admin-profile{background:#1d1d1d;border:1px solid #333;padding:15px;border-radius:10px;margin-bottom:25px}
+.avatar{width:42px;height:42px;border-radius:50%;background:#e83249;display:grid;place-items:center;font-weight:bold;font-size:20px;margin-bottom:10px}
+.admin-profile strong{display:block;margin-bottom:6px}
+.admin-profile small{color:#aaa;font-size:11px}
+.nav-title{font-size:10px;color:#777;letter-spacing:1.5px;margin:20px 10px 10px}
+.nav-link{display:block;color:#bbb;text-decoration:none;padding:12px;border-radius:8px;font-size:13px;margin:3px 0}
+.nav-link.active,.nav-link:hover{background:#30151b;color:white}
+main{padding:28px 3%;min-width:0}
+.heading{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:25px;flex-wrap:wrap}
+.heading h1{font-size:26px;margin:0 0 7px}
+.heading p{color:#999;font-size:13px;margin:0}
+.primary{background:#e83249;color:white;border:0;border-radius:7px;padding:12px 17px;font-weight:bold;text-decoration:none;font-size:13px;cursor:pointer}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:27px}
+.stat{background:#191919;border:1px solid #303030;border-radius:10px;padding:18px}
+.stat small{color:#999;font-size:12px}
+.stat strong{display:block;font-size:27px;margin-top:12px}
+.stat .accent{color:#ff5367}
+.panel{background:#171717;border:1px solid #303030;border-radius:11px;padding:20px;margin-bottom:23px}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.panel h2{font-size:18px;margin:0}
+.search{background:#0c0c0c;border:1px solid #383838;color:white;padding:10px 12px;border-radius:7px;width:min(260px,100%)}
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:700px}
+th,td{text-align:left;padding:14px 12px;border-bottom:1px solid #303030;font-size:12px}
+th{color:#999;font-weight:normal}
+td{color:#ddd}
+.video-name{font-weight:bold;color:white}
+.creator{color:#aaa;font-size:11px;margin-top:5px}
+.status{display:inline-block;padding:5px 8px;border-radius:20px;font-size:10px;font-weight:bold}
+.published{background:#123522;color:#70df9a}
+.unpublished{background:#3c3014;color:#f3d078}
+.action-btn{border:1px solid #444;background:#252525;color:white;padding:7px 9px;border-radius:5px;margin:2px;font-size:11px;cursor:pointer}
+.action-btn.delete{border-color:#76303a;color:#ff8795}
+.empty{text-align:center;color:#888;padding:28px}
+.note{background:#261e10;border:1px solid #5d4926;color:#e6c88e;border-radius:9px;padding:14px;font-size:12px;line-height:1.7;margin-bottom:20px}
+footer{text-align:center;color:#777;font-size:11px;padding:25px;border-top:1px solid #303030}
+@media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){
+header{padding:0 13px}.logo{font-size:20px}
+.layout{display:block}
+aside{display:none}
+main{padding:20px 12px}
+.heading h1{font-size:22px}
+.stats{gap:9px}
+.stat{padding:14px}
+.stat strong{font-size:23px}
+.panel{padding:14px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<a class="logo" href="index.html">XPLAY<span>HUB</span> <span class="verified">✓</span></a>
+<a class="back" href="index.html">View Website ↗</a>
+</header>
+
+<div class="layout">
+<aside>
+<div class="admin-profile">
+<div class="avatar">X</div>
+<strong>XPLAYHUB <span class="verified">✓</span></strong>
+<small>Official Creator · Admin</small>
+</div>
+<div class="nav-title">ADMIN MENU</div>
+<a class="nav-link active" href="#dashboard">▦ Dashboard</a>
+<a class="nav-link" href="#videos">▶ Manage Videos</a>
+<a class="nav-link" href="creator-upload.html">＋ Upload Video</a>
+<div class="nav-title">WEBSITE</div>
+<a class="nav-link" href="index.html">⌂ Homepage</a>
+</aside>
+
+<main id="dashboard">
+<div class="heading">
+<div>
+<h1>Admin Dashboard</h1>
+<p>Manage your XPLAYHUB video collection.</p>
+</div>
+<a class="primary" href="creator-upload.html">＋ Upload Video</a>
+</div>
+
+<div class="note">
+<strong>Admin Control Center</strong><br>
+Official Creator: XPLAYHUB ✓ Verified. Upload, edit, delete and publishing controls are shown here. Secure Admin-only access requires backend authentication and database rules before deployment.
+</div>
+
+<section class="stats">
+<div class="stat"><small>Total Videos</small><strong id="totalVideos">0</strong></div>
+<div class="stat"><small>Published</small><strong class="accent" id="publishedVideos">0</strong></div>
+<div class="stat"><small>Unpublished</small><strong id="unpublishedVideos">0</strong></div>
+<div class="stat"><small>Creator Accounts</small><strong>1</strong></div>
+</section>
+
+<section class="panel" id="videos">
+<div class="panel-head">
+<h2>Manage Videos</h2>
+<input class="search" id="searchInput" type="search" placeholder="Search videos...">
+</div>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>VIDEO DETAILS</th>
+<th>QUALITY</th>
+<th>STATUS</th>
+<th>ACTIONS</th>
+</tr>
+</thead>
+<tbody id="videoTable"></tbody>
+</table>
+<div class="empty" id="emptyState">No videos added yet.</div>
+</div>
+</section>
+</main>
+</div>
+
+<footer>© 2026 XPLAYHUB · Admin Dashboard</footer>
+
+<script>
+/* DEMO DATA ONLY: connect a secure database before using real content. */
+let videos=[
+{id:1,title:"Behind the Scenes — Studio Session",creator:"XPLAYHUB",quality:"4K",published:true},
+{id:2,title:"Creative Moments — New Collection",creator:"XPLAYHUB",quality:"HD",published:true},
+{id:3,title:"The Weekend Edit — Full Feature",creator:"XPLAYHUB",quality:"Premium",published:false}
+];
+
+const table=document.getElementById('videoTable');
+const searchInput=document.getElementById('searchInput');
+
+function updateStats(){
+document.getElementById('totalVideos').textContent=videos.length;
+document.getElementById('publishedVideos').textContent=videos.filter(v=>v.published).length;
+document.getElementById('unpublishedVideos').textContent=videos.filter(v=>!v.published).length;
+}
+
+function renderVideos(){
+table.innerHTML='';
+const query=searchInput.value.trim().toLowerCase();
+const filtered=videos.filter(v=>v.title.toLowerCase().includes(query));
+
+document.getElementById('emptyState').style.display=filtered.length?'none':'block';
+
+filtered.forEach(video=>{
+const row=document.createElement('tr');
+
+const details=document.createElement('td');
+const name=document.createElement('div');
+name.className='video-name';
+name.textContent=video.title;
+const creator=document.createElement('div');
+creator.className='creator';
+creator.textContent=video.creator+' ✓ Verified';
+details.append(name,creator);
+
+const quality=document.createElement('td');
+quality.textContent=video.quality;
+
+const status=document.createElement('td');
+const badge=document.createElement('span');
+badge.className='status '+(video.published?'published':'unpublished');
+badge.textContent=video.published?'Published':'Unpublished';
+status.appendChild(badge);
+
+const actions=document.createElement('td');
+
+const edit=document.createElement('button');
+edit.className='action-btn';
+edit.textContent='Edit';
+edit.onclick=()=>editVideo(video.id);
+
+const toggle=document.createElement('button');
+toggle.className='action-btn';
+toggle.textContent=video.published?'Unpublish':'Publish';
+toggle.onclick=()=>toggleVideo(video.id);
+
+const del=document.createElement('button');
+del.className='action-btn delete';
+del.textContent='Delete';
+del.onclick=()=>deleteVideo(video.id);
+
+actions.append(edit,toggle,del);
+row.append(details,quality,status,actions);
+table.appendChild(row);
+});
+updateStats();
+}
+
+function editVideo(id){
+const video=videos.find(v=>v.id===id);
+if(!video)return;
+const title=prompt('Edit video title:',video.title);
+if(title===null)return;
+if(!title.trim()){alert('Video title cannot be empty.');return;}
+video.title=title.trim();
+const quality=prompt('Enter quality: HD, 4K or Premium',video.quality);
+if(quality!==null&&['HD','4K','Premium'].includes(quality.trim())){
+video.quality=quality.trim();
+}
+renderVideos();
+}
+
+function toggleVideo(id){
+const video=videos.find(v=>v.id===id);
+if(!video)return;
+video.published=!video.published;
+renderVideos();
+}
+
+function deleteVideo(id){
+const video=videos.find(v=>v.id===id);
+if(!video)return;
+if(!confirm('Are you sure you want to permanently delete "'+video.title+'"?'))return;
+videos=videos.filter(v=>v.id!==id);
+renderVideos();
+}
+
+searchInput.addEventListener('input',renderVideos);
+renderVideos();
+</script>
+</body>
+</html>
