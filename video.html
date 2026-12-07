@@ -4,6 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101010">
 <title>Video Details | XPLAYHUB</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -41,100 +42,136 @@ h2{font-size:20px;margin-bottom:16px}
 .related-card small{color:#999}
 footer{text-align:center;padding:28px;color:#777;border-top:1px solid #292929;margin-top:40px}
 @media(max-width:700px){
- header{padding:0 15px}
- .logo{font-size:21px}
- main{margin:18px auto;padding:0 12px}
- h1{font-size:20px}
- .related{grid-template-columns:repeat(2,1fr);gap:10px}
- .thumb{height:100px}
- .creator{padding:13px}
+header{padding:0 15px}
+.logo{font-size:21px}
+main{margin:18px auto;padding:0 12px}
+h1{font-size:20px}
+.related{grid-template-columns:repeat(2,1fr);gap:10px}
+.thumb{height:100px}
+.creator{padding:13px}
 }
 </style>
 </head>
 <body>
 
 <header>
- <div class="logo">XPLAY<span>HUB</span></div>
- <a href="index.html">← Back to Videos</a>
+<a href="index.html" style="text-decoration:none">
+<div class="logo">XPLAY<span>HUB</span></div>
+</a>
+<a href="index.html">← Back to Videos</a>
 </header>
 
 <main>
- <div class="player">
-  <div class="player-content">
-   <div class="play">▶</div>
-   <strong>VIDEO PLAYER</strong>
-   <p>Your authorized video will appear here after video hosting is connected.</p>
-  </div>
- </div>
+<div class="player">
+<div class="player-content">
+<div class="play">▶</div>
+<strong>VIDEO PLAYER</strong>
+<p>Your authorized video will appear here after secure video hosting is connected.</p>
+</div>
+</div>
 
- <h1>Premium Video Title</h1>
- <div class="meta">12.5K Views · Premium Video · XPLAYHUB</div>
+<h1 id="videoTitle">Premium Video Title</h1>
+<div class="meta" id="videoMeta">XPLAYHUB</div>
 
- <div class="actions">
-  <button onclick="likeVideo(this)">♡ Like <span>0</span></button>
-  <button onclick="favoriteVideo(this)">☆ Favourite</button>
-  <button onclick="reportVideo()">⚑ Report</button>
- </div>
+<div class="actions">
+<button onclick="likeVideo(this)">♡ Like <span>0</span></button>
+<button onclick="favoriteVideo(this)">☆ Favourite</button>
+<button onclick="reportVideo()">⚑ Report</button>
+</div>
 
- <div class="creator">
-  <div class="avatar">X</div>
-  <div class="creator-info">
-   <strong>XPLAYHUB Creator</strong>
-   <small>Video Creator</small>
-  </div>
-  <button class="subscribe" onclick="subscribe()">Subscribe</button>
- </div>
+<div class="creator">
+<div class="avatar" id="creatorAvatar">X</div>
+<div class="creator-info">
+<strong id="creatorName">XPLAYHUB Creator</strong>
+<small>Video Creator</small>
+</div>
+<button class="subscribe" onclick="subscribe()">Subscribe</button>
+</div>
 
- <div class="description">
-  <strong>About this video</strong>
-  <p style="margin-top:9px">This is a sample video description. The creator's video information and details will appear here when connected.</p>
- </div>
+<div class="description">
+<strong>About this video</strong>
+<p style="margin-top:9px" id="videoDescription">Video information and details will appear here.</p>
+</div>
 
- <section class="comments">
-  <h2>Comments</h2>
-  <p style="color:#999;font-size:14px">Comments will be available after account and database setup.</p>
-  <input type="text" placeholder="Write a comment..." disabled>
-  <button disabled>Post Comment</button>
- </section>
+<section class="comments">
+<h2>Comments</h2>
+<p style="color:#999;font-size:14px">Comments will be available after account and database setup.</p>
+<input type="text" placeholder="Write a comment..." disabled>
+<button disabled>Post Comment</button>
+</section>
 
- <h2>Related Videos</h2>
- <div class="related">
-  <div class="related-card">
-   <div class="thumb">▶</div>
-   <div><p>Related Video 01</p><small>Creator · Premium</small></div>
-  </div>
-  <div class="related-card">
-   <div class="thumb">▶</div>
-   <div><p>Related Video 02</p><small>Creator · HD</small></div>
-  </div>
-  <div class="related-card">
-   <div class="thumb">▶</div>
-   <div><p>Related Video 03</p><small>Creator · 4K</small></div>
-  </div>
- </div>
+<h2>Related Videos</h2>
+<div class="related">
+<div class="related-card">
+<div class="thumb">▶</div>
+<div><p>Related Video 01</p><small>Creator · Premium</small></div>
+</div>
+<div class="related-card">
+<div class="thumb">▶</div>
+<div><p>Related Video 02</p><small>Creator · HD</small></div>
+</div>
+<div class="related-card">
+<div class="thumb">▶</div>
+<div><p>Related Video 03</p><small>Creator · 4K</small></div>
+</div>
+</div>
 </main>
 
 <footer>© 2026 XPLAYHUB. All Rights Reserved.</footer>
 
 <script>
+const params=new URLSearchParams(window.location.search);
+
+const title=params.get('title');
+const creator=params.get('creator');
+const quality=params.get('quality');
+const duration=params.get('duration');
+const views=params.get('views');
+
+if(title){
+document.getElementById('videoTitle').textContent=title;
+document.title=title+' | XPLAYHUB';
+}
+
+if(creator){
+document.getElementById('creatorName').textContent=creator;
+document.getElementById('creatorAvatar').textContent=creator.charAt(0).toUpperCase();
+}
+
+if(quality||duration||views){
+const details=[];
+if(views)details.push(views+' Views');
+if(duration)details.push(duration);
+if(quality)details.push(quality+' Video');
+details.push('XPLAYHUB');
+document.getElementById('videoMeta').textContent=details.join(' · ');
+}
+
+document.getElementById('videoDescription').textContent=
+(title?title+'. ':'')+
+'This is a sample video detail page. The actual authorized video and full description will be connected after video hosting is configured.';
+
 function likeVideo(button){
- const count=button.querySelector("span");
- const liked=button.dataset.liked==="yes";
- button.dataset.liked=liked?"no":"yes";
- button.firstChild.textContent=liked?"♡ Like ":"♥ Liked ";
- count.textContent=liked?"0":"1";
+const count=button.querySelector('span');
+const liked=button.dataset.liked==='yes';
+button.dataset.liked=liked?'no':'yes';
+button.firstChild.textContent=liked?'♡ Like ':'♥ Liked ';
+count.textContent=liked?'0':'1';
 }
+
 function favoriteVideo(button){
- button.textContent=button.dataset.saved==="yes"?"☆ Favourite":"★ Saved";
- button.dataset.saved=button.dataset.saved==="yes"?"no":"yes";
+const saved=button.dataset.saved==='yes';
+button.dataset.saved=saved?'no':'yes';
+button.textContent=saved?'☆ Favourite':'★ Saved';
 }
+
 function subscribe(){
- alert("Login and subscription system will be connected in the next step.");
+alert('Login and subscription system will be connected in the next step.');
 }
+
 function reportVideo(){
- alert("Report feature will be connected after backend setup.");
+alert('Report feature will be connected after backend setup.');
 }
 </script>
-
 </body>
 </html>
