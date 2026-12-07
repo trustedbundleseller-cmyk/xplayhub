@@ -50,10 +50,11 @@ main{padding:25px 3vw 70px;min-width:0}
 .video-card{min-width:0;cursor:pointer}
 .video-card:hover .thumb{border-color:var(--red);transform:translateY(-2px)}
 .thumb{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:linear-gradient(135deg,#343434,#171717);border:1px solid #303030;display:grid;place-items:center;transition:.2s}
-.thumb:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 70% 25%,#73313b88,transparent 42%),linear-gradient(135deg,transparent,#0008)}
-.thumb-symbol{position:relative;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#ffffff20;border:1px solid #ffffff55;color:white;font-size:19px}
-.duration{position:absolute;right:8px;bottom:8px;background:#000c;color:white;padding:4px 6px;border-radius:4px;font-size:10px}
-.quality{position:absolute;left:8px;top:8px;background:#d82d42;color:white;font-size:9px;font-weight:bold;padding:4px 6px;border-radius:4px}
+.thumb:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 70% 25%,#73313b55,transparent 42%),linear-gradient(135deg,transparent,#0005);z-index:1;pointer-events:none}
+.thumb img{position:absolute;width:100%;height:100%;inset:0;object-fit:cover}
+.thumb-symbol{position:relative;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#ffffff20;border:1px solid #ffffff55;color:white;font-size:19px;z-index:2}
+.duration{position:absolute;right:8px;bottom:8px;background:#000c;color:white;padding:4px 6px;border-radius:4px;font-size:10px;z-index:2}
+.quality{position:absolute;left:8px;top:8px;background:#d82d42;color:white;font-size:9px;font-weight:bold;padding:4px 6px;border-radius:4px;z-index:2}
 .video-info{display:flex;gap:9px;padding-top:10px}
 .mini-avatar{width:30px;height:30px;flex:0 0 30px;border-radius:50%;background:#383838;display:grid;place-items:center;color:#ddd;font-size:12px}
 .video-info h3{font-size:12px;line-height:1.4;margin:0 0 5px}
@@ -81,6 +82,7 @@ footer{border-top:1px solid var(--line);padding:25px 4%;color:#777;font-size:11p
 </style>
 </head>
 <body>
+
 <header class="topbar">
 <a class="brand" href="index.html"><span class="brand-mark"></span><span>XPLAYHUB<span class="brand-dot">.</span></span></a>
 <form class="search" id="searchForm">
@@ -114,7 +116,7 @@ footer{border-top:1px solid var(--line);padding:25px 4%;color:#777;font-size:11p
 <main>
 <div class="mobile-search search">
 <input id="mobileSearchInput" type="search" placeholder="Search videos...">
-<button id="mobileSearchBtn">⌕</button>
+<button id="mobileSearchBtn" type="button">⌕</button>
 </div>
 <section class="welcome">
 <div><h1>Discover Videos</h1><p>Explore videos on XPLAYHUB.</p></div>
@@ -141,41 +143,8 @@ footer{border-top:1px solid var(--line);padding:25px 4%;color:#777;font-size:11p
 </div>
 </div>
 
-<div class="video-grid" id="videoGrid">
-<article class="video-card" data-title="Behind the Scenes — Studio Session" data-creator="Alex Studio" data-quality="4K" data-category="Popular" data-duration="12:48" data-views="24.8K">
-<div class="thumb"><span class="quality">4K</span><span class="thumb-symbol">▶</span><span class="duration">12:48</span></div>
-<div class="video-info"><div class="mini-avatar">A</div><div><h3>Behind the Scenes — Studio Session</h3><p>Alex Studio · 24.8K views</p></div></div>
-</article>
-<article class="video-card" data-title="Creative Moments — New Collection" data-creator="Maya Films" data-quality="HD" data-category="Latest" data-duration="08:32" data-views="18.2K">
-<div class="thumb"><span class="quality">HD</span><span class="thumb-symbol">▶</span><span class="duration">08:32</span></div>
-<div class="video-info"><div class="mini-avatar">M</div><div><h3>Creative Moments — New Collection</h3><p>Maya Films · 18.2K views</p></div></div>
-</article>
-<article class="video-card" data-title="The Weekend Edit — Full Feature" data-creator="Jay Media" data-quality="Premium" data-category="Popular" data-duration="16:05" data-views="12.6K">
-<div class="thumb"><span class="quality">PREMIUM</span><span class="thumb-symbol">▶</span><span class="duration">16:05</span></div>
-<div class="video-info"><div class="mini-avatar">J</div><div><h3>The Weekend Edit — Full Feature</h3><p>Jay Media · 12.6K views</p></div></div>
-</article>
-<article class="video-card" data-title="Nova — A Visual Story" data-creator="Nova Creator" data-quality="4K" data-category="Latest" data-duration="10:17" data-views="9.4K">
-<div class="thumb"><span class="quality">4K</span><span class="thumb-symbol">▶</span><span class="duration">10:17</span></div>
-<div class="video-info"><div class="mini-avatar">N</div><div><h3>Nova — A Visual Story</h3><p>Nova Creator · 9.4K views</p></div></div>
-</article>
-<article class="video-card" data-title="A Day in the Studio" data-creator="Riya Studio" data-quality="HD" data-category="Latest" data-duration="07:54" data-views="8.1K">
-<div class="thumb"><span class="quality">HD</span><span class="thumb-symbol">▶</span><span class="duration">07:54</span></div>
-<div class="video-info"><div class="mini-avatar">R</div><div><h3>A Day in the Studio</h3><p>Riya Studio · 8.1K views</p></div></div>
-</article>
-<article class="video-card" data-title="Creator Spotlight — Collection" data-creator="Kiran Films" data-quality="Premium" data-category="Popular" data-duration="14:21" data-views="7.7K">
-<div class="thumb"><span class="quality">PREMIUM</span><span class="thumb-symbol">▶</span><span class="duration">14:21</span></div>
-<div class="video-info"><div class="mini-avatar">K</div><div><h3>Creator Spotlight — Collection</h3><p>Kiran Films · 7.7K views</p></div></div>
-</article>
-<article class="video-card" data-title="The Making of a Short Film" data-creator="Sky Media" data-quality="4K" data-category="Latest" data-duration="11:09" data-views="6.3K">
-<div class="thumb"><span class="quality">4K</span><span class="thumb-symbol">▶</span><span class="duration">11:09</span></div>
-<div class="video-info"><div class="mini-avatar">S</div><div><h3>The Making of a Short Film</h3><p>Sky Media · 6.3K views</p></div></div>
-</article>
-<article class="video-card" data-title="Premium Creator Selection" data-creator="Alex Studio" data-quality="Premium" data-category="Popular" data-duration="19:42" data-views="5.9K">
-<div class="thumb"><span class="quality">PREMIUM</span><span class="thumb-symbol">▶</span><span class="duration">19:42</span></div>
-<div class="video-info"><div class="mini-avatar">A</div><div><h3>Premium Creator Selection</h3><p>Alex Studio · 5.9K views</p></div></div>
-</article>
-</div>
-<div class="empty" id="emptyState">No videos match your search.</div>
+<div class="video-grid" id="videoGrid"></div>
+<div class="empty" id="emptyState">Loading videos...</div>
 </section>
 </main>
 </div>
@@ -195,96 +164,256 @@ footer{border-top:1px solid var(--line);padding:25px 4%;color:#777;font-size:11p
 </div>
 </div>
 
-<script>
-const modal=document.getElementById('membershipModal');
-function openModal(){modal.classList.add('show')}
-function closeModal(){modal.classList.remove('show')}
-['joinBtn','sideJoin','sideMembership','profileBtn','sideProfile'].forEach(id=>{
-document.getElementById(id).addEventListener('click',e=>{e.preventDefault();openModal()});
-});
-document.getElementById('closeModal').addEventListener('click',closeModal);
-modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
-document.getElementById('continueBtn').addEventListener('click',()=>{
-alert('Demo only. Account registration and secure payment are not connected yet.');
-});
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {
+  getFirestore,
+  collection,
+  getDocs,
+  query,
+  where
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-const cards=[...document.querySelectorAll('.video-card')];
-let category='All',quality='All',term='';
+const firebaseConfig = {
+  apiKey: "AIzaSyA6DnFp7WklbuArXuVxPT80eIJdIz1FHEw",
+  authDomain: "xplayhub-f10db.firebaseapp.com",
+  projectId: "xplayhub-f10db",
+  storageBucket: "xplayhub-f10db.firebasestorage.app",
+  messagingSenderId: "343723805138",
+  appId: "1:343723805138:web:b06423ee59e5b03377600b",
+  measurementId: "G-HL3JFS2JR6"
+};
 
-function openVideo(card){
-const params=new URLSearchParams({
-title:card.dataset.title,
-creator:card.dataset.creator,
-quality:card.dataset.quality,
-duration:card.dataset.duration,
-views:card.dataset.views
-});
-window.location.href='video.html?'+params.toString();
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+const grid = document.getElementById("videoGrid");
+const emptyState = document.getElementById("emptyState");
+
+let videos = [];
+let category = "All";
+let quality = "All";
+let term = "";
+
+function openModal() {
+  document.getElementById("membershipModal").classList.add("show");
+}
+function closeModal() {
+  document.getElementById("membershipModal").classList.remove("show");
 }
 
-cards.forEach(card=>{
-card.addEventListener('click',()=>openVideo(card));
+["joinBtn","sideJoin","sideMembership","profileBtn","sideProfile"].forEach(id => {
+  document.getElementById(id).addEventListener("click", event => {
+    event.preventDefault();
+    openModal();
+  });
 });
 
-function update(){
-let shown=0;
-cards.forEach(card=>{
-const matchesTerm=(card.dataset.title+' '+card.dataset.creator).toLowerCase().includes(term);
-const matchesCategory=category==='All'||card.dataset.category===category||card.dataset.quality===category;
-const matchesQuality=quality==='All'||card.dataset.quality===quality;
-const visible=matchesTerm&&matchesCategory&&matchesQuality;
-card.style.display=visible?'':'none';
-if(visible)shown++;
+document.getElementById("closeModal").addEventListener("click", closeModal);
+document.getElementById("membershipModal").addEventListener("click", event => {
+  if (event.target.id === "membershipModal") closeModal();
 });
-document.getElementById('emptyState').style.display=shown?'none':'block';
+document.getElementById("continueBtn").addEventListener("click", () => {
+  alert("Demo only. Account registration and secure payment are not connected yet.");
+});
+
+function makeCard(video) {
+  const card = document.createElement("article");
+  card.className = "video-card";
+
+  card.dataset.title = video.title || "";
+  card.dataset.creator = video.creatorName || "XPLAYHUB";
+  card.dataset.quality = video.quality || "HD";
+  card.dataset.category = video.category || "";
+  card.dataset.duration = video.duration || "";
+  card.dataset.id = video.id;
+
+  const thumb = document.createElement("div");
+  thumb.className = "thumb";
+
+  if (video.thumbnailUrl) {
+    const image = document.createElement("img");
+    image.src = video.thumbnailUrl;
+    image.alt = video.title || "Video thumbnail";
+    image.loading = "lazy";
+    image.onerror = () => image.remove();
+    thumb.appendChild(image);
+  }
+
+  const qualityBadge = document.createElement("span");
+  qualityBadge.className = "quality";
+  qualityBadge.textContent = video.quality || "HD";
+
+  const play = document.createElement("span");
+  play.className = "thumb-symbol";
+  play.textContent = "▶";
+
+  const duration = document.createElement("span");
+  duration.className = "duration";
+  duration.textContent = video.duration || "";
+
+  thumb.append(qualityBadge, play, duration);
+
+  const info = document.createElement("div");
+  info.className = "video-info";
+
+  const avatar = document.createElement("div");
+  avatar.className = "mini-avatar";
+  avatar.textContent = (video.creatorName || "X").charAt(0).toUpperCase();
+
+  const text = document.createElement("div");
+  const title = document.createElement("h3");
+  title.textContent = video.title || "Untitled video";
+
+  const creator = document.createElement("p");
+  creator.textContent = video.creatorName || "XPLAYHUB";
+
+  text.append(title, creator);
+  info.append(avatar, text);
+  card.append(thumb, info);
+
+  card.addEventListener("click", () => openVideo(video));
+  return card;
 }
 
-document.querySelectorAll('.cat').forEach(btn=>{
-btn.addEventListener('click',()=>{
-document.querySelectorAll('.cat').forEach(b=>b.classList.remove('active'));
-btn.classList.add('active');
-category=btn.dataset.category;
-update();
-});
-});
+function openVideo(video) {
+  const params = new URLSearchParams({
+    id: video.id,
+    title: video.title || "",
+    creator: video.creatorName || "XPLAYHUB",
+    quality: video.quality || "HD",
+    duration: video.duration || ""
+  });
 
-document.querySelectorAll('.filter').forEach(btn=>{
-btn.addEventListener('click',()=>{
-document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));
-btn.classList.add('active');
-quality=btn.dataset.quality;
-update();
-});
-});
-
-function setSearch(value){
-term=value.trim().toLowerCase();
-update();
-document.getElementById('videos').scrollIntoView({behavior:'smooth'});
+  window.location.href = "video.html?" + params.toString();
 }
-document.getElementById('searchForm').addEventListener('submit',e=>{
-e.preventDefault();
-setSearch(document.getElementById('searchInput').value);
+
+function update() {
+  let shown = 0;
+
+  [...grid.children].forEach(card => {
+    const title = (card.dataset.title + " " + card.dataset.creator).toLowerCase();
+    const matchesTerm = title.includes(term);
+
+    const matchesCategory =
+      category === "All" ||
+      card.dataset.category.toLowerCase() === category.toLowerCase() ||
+      card.dataset.quality.toLowerCase() === category.toLowerCase();
+
+    const matchesQuality =
+      quality === "All" ||
+      card.dataset.quality.toLowerCase() === quality.toLowerCase();
+
+    const visible = matchesTerm && matchesCategory && matchesQuality;
+    card.style.display = visible ? "" : "none";
+    if (visible) shown++;
+  });
+
+  emptyState.style.display = shown ? "none" : "block";
+  if (!shown) emptyState.textContent =
+    videos.length ? "No videos match your search." : "No published videos available yet.";
+}
+
+function renderVideos() {
+  grid.innerHTML = "";
+
+  videos.forEach(video => {
+    grid.appendChild(makeCard(video));
+  });
+
+  update();
+}
+
+async function loadPublishedVideos() {
+  emptyState.style.display = "block";
+  emptyState.textContent = "Loading videos from XPLAYHUB...";
+
+  try {
+    const publishedQuery = query(
+      collection(db, "videos"),
+      where("published", "==", true)
+    );
+
+    const snapshot = await getDocs(publishedQuery);
+
+    videos = snapshot.docs.map(item => ({
+      id: item.id,
+      ...item.data()
+    }));
+
+    videos.sort((a, b) => {
+      const dateA = a.createdAt?.toMillis?.() || 0;
+      const dateB = b.createdAt?.toMillis?.() || 0;
+      return dateB - dateA;
+    });
+
+    renderVideos();
+  } catch (error) {
+    console.error("Firebase videos error:", error);
+    grid.innerHTML = "";
+    emptyState.style.display = "block";
+    emptyState.textContent =
+      "Could not load videos. Please check Firebase Firestore rules and connection.";
+  }
+}
+
+document.querySelectorAll(".cat").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".cat").forEach(item => item.classList.remove("active"));
+    button.classList.add("active");
+    category = button.dataset.category;
+    update();
+  });
 });
-document.getElementById('mobileSearchBtn').addEventListener('click',()=>{
-setSearch(document.getElementById('mobileSearchInput').value);
+
+document.querySelectorAll(".filter").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".filter").forEach(item => item.classList.remove("active"));
+    button.classList.add("active");
+    quality = button.dataset.quality;
+    update();
+  });
 });
-document.getElementById('mobileSearchInput').addEventListener('keydown',e=>{
-if(e.key==='Enter')setSearch(e.target.value);
+
+function setSearch(value) {
+  term = value.trim().toLowerCase();
+  document.getElementById("searchInput").value = value;
+  document.getElementById("mobileSearchInput").value = value;
+  update();
+  document.getElementById("videos").scrollIntoView({behavior:"smooth"});
+}
+
+document.getElementById("searchForm").addEventListener("submit", event => {
+  event.preventDefault();
+  setSearch(document.getElementById("searchInput").value);
 });
-document.getElementById('searchInput').addEventListener('input',e=>{
-term=e.target.value.trim().toLowerCase();
-update();
+
+document.getElementById("searchInput").addEventListener("input", event => {
+  setSearch(event.target.value);
 });
-document.querySelectorAll('[data-filter-link]').forEach(a=>{
-a.addEventListener('click',()=>{
-category=a.dataset.filterLink;
-document.querySelectorAll('.cat').forEach(b=>{
-b.classList.toggle('active',b.dataset.category===category);
+
+document.getElementById("mobileSearchBtn").addEventListener("click", () => {
+  setSearch(document.getElementById("mobileSearchInput").value);
 });
-update();
+
+document.getElementById("mobileSearchInput").addEventListener("keydown", event => {
+  if (event.key === "Enter") {
+    event.preventDefault();
+    setSearch(event.target.value);
+  }
 });
+
+document.querySelectorAll("[data-filter-link]").forEach(link => {
+  link.addEventListener("click", () => {
+    category = link.dataset.filterLink;
+    document.querySelectorAll(".cat").forEach(button => {
+      button.classList.toggle("active", button.dataset.category === category);
+    });
+    update();
+  });
 });
+
+loadPublishedVideos();
 </script>
 </body>
 </html>
