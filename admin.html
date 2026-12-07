@@ -49,8 +49,13 @@ td{color:#ddd}
 .unpublished{background:#3c3014;color:#f3d078}
 .action-btn{border:1px solid #444;background:#252525;color:white;padding:7px 9px;border-radius:5px;margin:2px;font-size:11px;cursor:pointer}
 .action-btn.delete{border-color:#76303a;color:#ff8795}
+.action-btn:disabled,.primary:disabled{opacity:.45;cursor:not-allowed}
 .empty{text-align:center;color:#888;padding:28px}
 .note{background:#261e10;border:1px solid #5d4926;color:#e6c88e;border-radius:9px;padding:14px;font-size:12px;line-height:1.7;margin-bottom:20px}
+.message{display:none;padding:14px;border-radius:8px;margin-bottom:18px;font-size:13px;line-height:1.6}
+.message.error{display:block;background:#35191d;border:1px solid #71313b;color:#ffabb5}
+.message.info{display:block;background:#17232c;border:1px solid #34566c;color:#b8dfff}
+.message.success{display:block;background:#153020;border:1px solid #286341;color:#9be7b6}
 footer{text-align:center;color:#777;font-size:11px;padding:25px;border-top:1px solid #303030}
 @media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:650px){
@@ -99,8 +104,10 @@ main{padding:20px 12px}
 
 <div class="note">
 <strong>Admin Control Center</strong><br>
-Official Creator: XPLAYHUB ✓ Verified. Upload, edit, delete and publishing controls are shown here. Secure Admin-only access requires backend authentication and database rules before deployment.
+Official Creator: XPLAYHUB ✓ Verified. Only the authorized Admin account can manage videos.
 </div>
+
+<div id="message" class="message info">Checking Admin access...</div>
 
 <section class="stats">
 <div class="stat"><small>Total Videos</small><strong id="totalVideos">0</strong></div>
@@ -112,7 +119,7 @@ Official Creator: XPLAYHUB ✓ Verified. Upload, edit, delete and publishing con
 <section class="panel" id="videos">
 <div class="panel-head">
 <h2>Manage Videos</h2>
-<input class="search" id="searchInput" type="search" placeholder="Search videos...">
+<input class="search" id="searchInput" type="search" placeholder="Search videos..." disabled>
 </div>
 
 <div class="table-wrap">
@@ -127,7 +134,7 @@ Official Creator: XPLAYHUB ✓ Verified. Upload, edit, delete and publishing con
 </thead>
 <tbody id="videoTable"></tbody>
 </table>
-<div class="empty" id="emptyState">No videos added yet.</div>
+<div class="empty" id="emptyState">Waiting for Admin access...</div>
 </div>
 </section>
 </main>
@@ -135,106 +142,344 @@ Official Creator: XPLAYHUB ✓ Verified. Upload, edit, delete and publishing con
 
 <footer>© 2026 XPLAYHUB · Admin Dashboard</footer>
 
-<script>
-/* DEMO DATA ONLY: connect a secure database before using real content. */
-let videos=[
-{id:1,title:"Behind the Scenes — Studio Session",creator:"XPLAYHUB",quality:"4K",published:true},
-{id:2,title:"Creative Moments — New Collection",creator:"XPLAYHUB",quality:"HD",published:true},
-{id:3,title:"The Weekend Edit — Full Feature",creator:"XPLAYHUB",quality:"Premium",published:false}
-];
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {
+  getAuth,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {
+  getFirestore,
+  collection,
+  getDocs,
+  doc,
+  updateDoc,
+  deleteDoc,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import {
+  getStorage,
+  ref,
+  deleteObject
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js";
 
-const table=document.getElementById('videoTable');
-const searchInput=document.getElementById('searchInput');
+const firebaseConfig = {
+  apiKey: "AIzaSyA6DnFp7WklbuArXuVxPT80eIJdIz1FHEw",
+  authDomain: "xplayhub-f10db.firebaseapp.com",
+  projectId: "xplayhub-f10db",
+  storageBucket: "xplayhub-f10db.firebasestorage.app",
+  messagingSenderId: "343723805138",
+  appId: "1:343723805138:web:b06423ee59e5b03377600b",
+  measurementId: "G-HL3JFS2JR6"
+};
 
-function updateStats(){
-document.getElementById('totalVideos').textContent=videos.length;
-document.getElementById('publishedVideos').textContent=videos.filter(v=>v.published).length;
-document.getElementById('unpublishedVideos').textContent=videos.filter(v=>!v.published).length;
+const ADMIN_UID = "e6A5GN3MwNXRjeP3HNwrFFCMt9F3";
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const storage = getStorage(app);
+
+const table = document.getElementById("videoTable");
+const searchInput = document.getElementById("searchInput");
+const emptyState = document.getElementById("emptyState");
+const messageBox = document.getElementById("message");
+
+let videos = [];
+let isAdmin = false;
+
+function showMessage(message, type = "info") {
+  messageBox.textContent = message;
+  messageBox.className = "message " + type;
 }
 
-function renderVideos(){
-table.innerHTML='';
-const query=searchInput.value.trim().toLowerCase();
-const filtered=videos.filter(v=>v.title.toLowerCase().includes(query));
+function updateStats() {
+  document.getElementById("totalVideos").textContent = videos.length;
+  document.getElementById("publishedVideos").textContent =
+    videos.filter(v => v.published === true).length;
+  document.getElementById("unpublishedVideos").textContent =
+    videos.filter(v => v.published !== true).length;
+}
 
-document.getElementById('emptyState').style.display=filtered.length?'none':'block';
+function setActionsEnabled(enabled) {
+  searchInput.disabled = !enabled;
+}
 
-filtered.forEach(video=>{
-const row=document.createElement('tr');
+function renderVideos() {
+  table.innerHTML = "";
 
-const details=document.createElement('td');
-const name=document.createElement('div');
-name.className='video-name';
-name.textContent=video.title;
-const creator=document.createElement('div');
-creator.className='creator';
-creator.textContent=video.creator+' ✓ Verified';
-details.append(name,creator);
+  const query = searchInput.value.trim().toLowerCase();
+  const filtered = videos.filter(video =>
+    String(video.title || "").toLowerCase().includes(query)
+  );
 
-const quality=document.createElement('td');
-quality.textContent=video.quality;
+  emptyState.style.display = filtered.length ? "none" : "block";
 
-const status=document.createElement('td');
-const badge=document.createElement('span');
-badge.className='status '+(video.published?'published':'unpublished');
-badge.textContent=video.published?'Published':'Unpublished';
-status.appendChild(badge);
+  if (!filtered.length) {
+    emptyState.textContent = videos.length
+      ? "No matching videos found."
+      : "No videos added yet.";
+  }
 
-const actions=document.createElement('td');
+  filtered.forEach(video => {
+    const row = document.createElement("tr");
 
-const edit=document.createElement('button');
-edit.className='action-btn';
-edit.textContent='Edit';
-edit.onclick=()=>editVideo(video.id);
+    const details = document.createElement("td");
+    const name = document.createElement("div");
+    name.className = "video-name";
+    name.textContent = video.title || "Untitled video";
 
-const toggle=document.createElement('button');
-toggle.className='action-btn';
-toggle.textContent=video.published?'Unpublish':'Publish';
-toggle.onclick=()=>toggleVideo(video.id);
+    const creator = document.createElement("div");
+    creator.className = "creator";
+    creator.textContent = (video.creatorName || "XPLAYHUB") +
+      (video.creatorVerified ? " ✓ Verified" : "");
 
-const del=document.createElement('button');
-del.className='action-btn delete';
-del.textContent='Delete';
-del.onclick=()=>deleteVideo(video.id);
+    details.append(name, creator);
 
-actions.append(edit,toggle,del);
-row.append(details,quality,status,actions);
-table.appendChild(row);
+    const quality = document.createElement("td");
+    quality.textContent = video.quality || "HD";
+
+    const status = document.createElement("td");
+    const badge = document.createElement("span");
+    badge.className = "status " +
+      (video.published === true ? "published" : "unpublished");
+    badge.textContent =
+      video.published === true ? "Published" : "Unpublished";
+    status.appendChild(badge);
+
+    const actions = document.createElement("td");
+
+    const edit = document.createElement("button");
+    edit.className = "action-btn";
+    edit.textContent = "Edit";
+    edit.onclick = () => editVideo(video.id);
+
+    const toggle = document.createElement("button");
+    toggle.className = "action-btn";
+    toggle.textContent =
+      video.published === true ? "Unpublish" : "Publish";
+    toggle.onclick = () => toggleVideo(video.id);
+
+    const del = document.createElement("button");
+    del.className = "action-btn delete";
+    del.textContent = "Delete";
+    del.onclick = () => deleteVideo(video.id);
+
+    actions.append(edit, toggle, del);
+    row.append(details, quality, status, actions);
+    table.appendChild(row);
+  });
+
+  updateStats();
+}
+
+async function loadVideos() {
+  if (!isAdmin) return;
+
+  showMessage("Loading videos from Firebase...", "info");
+  emptyState.textContent = "Loading videos...";
+
+  try {
+    const snapshot = await getDocs(collection(db, "videos"));
+
+    videos = snapshot.docs.map(item => ({
+      id: item.id,
+      ...item.data()
+    }));
+
+    videos.sort((a, b) => {
+      const timeA = a.createdAt?.toMillis?.() || 0;
+      const timeB = b.createdAt?.toMillis?.() || 0;
+      return timeB - timeA;
+    });
+
+    renderVideos();
+    showMessage("Firebase connected. Video collection loaded.", "success");
+  } catch (error) {
+    console.error("Load videos error:", error);
+    videos = [];
+    renderVideos();
+    showMessage(
+      "Could not load videos. Check Firestore rules and Firebase connection. " +
+      error.message,
+      "error"
+    );
+  }
+}
+
+async function editVideo(id) {
+  if (!isAdmin) return;
+
+  const video = videos.find(v => v.id === id);
+  if (!video) return;
+
+  const title = prompt("Edit video title:", video.title || "");
+  if (title === null) return;
+
+  if (!title.trim()) {
+    alert("Video title cannot be empty.");
+    return;
+  }
+
+  const description = prompt(
+    "Edit description:",
+    video.description || ""
+  );
+  if (description === null) return;
+
+  const quality = prompt(
+    "Enter quality: HD, 4K or Premium",
+    video.quality || "HD"
+  );
+  if (quality === null) return;
+
+  const cleanQuality = quality.trim();
+  if (!["HD", "4K", "Premium"].includes(cleanQuality)) {
+    alert("Quality must be HD, 4K or Premium.");
+    return;
+  }
+
+  const category = prompt(
+    "Edit category:",
+    video.category || "All"
+  );
+  if (category === null) return;
+
+  const duration = prompt(
+    "Edit duration:",
+    video.duration || ""
+  );
+  if (duration === null) return;
+
+  try {
+    await updateDoc(doc(db, "videos", id), {
+      title: title.trim(),
+      description: description.trim(),
+      quality: cleanQuality,
+      category: category.trim(),
+      duration: duration.trim(),
+      updatedAt: serverTimestamp()
+    });
+
+    showMessage("Video details updated successfully.", "success");
+    await loadVideos();
+  } catch (error) {
+    console.error("Edit video error:", error);
+    showMessage("Could not update video: " + error.message, "error");
+  }
+}
+
+async function toggleVideo(id) {
+  if (!isAdmin) return;
+
+  const video = videos.find(v => v.id === id);
+  if (!video) return;
+
+  const nextStatus = video.published !== true;
+  const action = nextStatus ? "publish" : "unpublish";
+
+  if (!confirm("Are you sure you want to " + action + " this video?")) {
+    return;
+  }
+
+  try {
+    await updateDoc(doc(db, "videos", id), {
+      published: nextStatus,
+      updatedAt: serverTimestamp()
+    });
+
+    showMessage(
+      nextStatus ? "Video published." : "Video unpublished.",
+      "success"
+    );
+    await loadVideos();
+  } catch (error) {
+    console.error("Publish update error:", error);
+    showMessage("Could not change publish status: " + error.message, "error");
+  }
+}
+
+async function removeStorageFile(path) {
+  if (!path) return;
+
+  try {
+    await deleteObject(ref(storage, path));
+  } catch (error) {
+    if (error.code !== "storage/object-not-found") {
+      throw error;
+    }
+  }
+}
+
+async function deleteVideo(id) {
+  if (!isAdmin) return;
+
+  const video = videos.find(v => v.id === id);
+  if (!video) return;
+
+  if (!confirm(
+    'Permanently delete "' + (video.title || "this video") +
+    '" and its stored files? This cannot be undone.'
+  )) {
+    return;
+  }
+
+  try {
+    await deleteDoc(doc(db, "videos", id));
+
+    let fileWarning = "";
+
+    try {
+      await removeStorageFile(video.videoPath);
+      await removeStorageFile(video.thumbnailPath);
+    } catch (storageError) {
+      console.error("Storage delete error:", storageError);
+      fileWarning =
+        " The database record was deleted, but one or more storage files " +
+        "could not be deleted: " + storageError.message;
+    }
+
+    showMessage("Video record deleted." + fileWarning, fileWarning ? "error" : "success");
+    await loadVideos();
+  } catch (error) {
+    console.error("Delete video error:", error);
+    showMessage("Could not delete video: " + error.message, "error");
+  }
+}
+
+searchInput.addEventListener("input", renderVideos);
+
+onAuthStateChanged(auth, async user => {
+  if (!user) {
+    isAdmin = false;
+    videos = [];
+    table.innerHTML = "";
+    updateStats();
+    setActionsEnabled(false);
+    emptyState.textContent = "Admin login required.";
+    showMessage(
+      "Admin login required. Login page will be added in the final step. " +
+      "No video management actions are available while signed out.",
+      "error"
+    );
+    return;
+  }
+
+  if (user.uid !== ADMIN_UID) {
+    isAdmin = false;
+    videos = [];
+    table.innerHTML = "";
+    updateStats();
+    setActionsEnabled(false);
+    emptyState.textContent = "Access denied.";
+    showMessage("Access denied. This account is not the XPLAYHUB Admin.", "error");
+    return;
+  }
+
+  isAdmin = true;
+  setActionsEnabled(true);
+  await loadVideos();
 });
-updateStats();
-}
-
-function editVideo(id){
-const video=videos.find(v=>v.id===id);
-if(!video)return;
-const title=prompt('Edit video title:',video.title);
-if(title===null)return;
-if(!title.trim()){alert('Video title cannot be empty.');return;}
-video.title=title.trim();
-const quality=prompt('Enter quality: HD, 4K or Premium',video.quality);
-if(quality!==null&&['HD','4K','Premium'].includes(quality.trim())){
-video.quality=quality.trim();
-}
-renderVideos();
-}
-
-function toggleVideo(id){
-const video=videos.find(v=>v.id===id);
-if(!video)return;
-video.published=!video.published;
-renderVideos();
-}
-
-function deleteVideo(id){
-const video=videos.find(v=>v.id===id);
-if(!video)return;
-if(!confirm('Are you sure you want to permanently delete "'+video.title+'"?'))return;
-videos=videos.filter(v=>v.id!==id);
-renderVideos();
-}
-
-searchInput.addEventListener('input',renderVideos);
-renderVideos();
 </script>
 </body>
 </html>
