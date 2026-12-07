@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>Creator Studio | XPLAYHUB</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b0b0b;color:#fff;font-family:Arial,sans-serif}
+header{height:65px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;background:#151515;border-bottom:1px solid #303030}
+.logo{font-size:24px;font-weight:900;color:#fff;text-decoration:none}
+.logo span{color:#f2384e}
+.verified{color:#4aa9ff;font-size:13px;font-weight:bold}
+.back{color:#fff;text-decoration:none;background:#292929;padding:10px 14px;border-radius:7px;font-size:13px}
+main{max-width:950px;margin:30px auto;padding:0 16px}
+.heading{margin-bottom:24px}
+.heading h1{font-size:27px;margin:0 0 8px}
+.heading p{color:#999;font-size:13px}
+.profile{display:flex;align-items:center;gap:14px;background:#181818;border:1px solid #303030;border-radius:12px;padding:17px;margin-bottom:25px}
+.avatar{width:52px;height:52px;border-radius:50%;background:#e83249;display:grid;place-items:center;font-size:23px;font-weight:bold}
+.profile-info{flex:1}
+.profile-info strong{display:block;font-size:16px;margin-bottom:6px}
+.profile-info small{color:#aaa}
+.badge{display:inline-block;background:#10263a;color:#63b9ff;padding:5px 9px;border-radius:20px;font-size:11px;font-weight:bold}
+.panel{background:#171717;border:1px solid #303030;border-radius:12px;padding:22px;margin-bottom:20px}
+.panel h2{font-size:18px;margin:0 0 20px}
+label{display:block;font-size:13px;color:#ddd;margin:16px 0 8px}
+input,textarea,select{width:100%;padding:13px;background:#0c0c0c;border:1px solid #393939;border-radius:8px;color:#fff;outline:none}
+input:focus,textarea:focus,select:focus{border-color:#e83249}
+textarea{min-height:110px;resize:vertical}
+.upload-area{border:1px dashed #555;border-radius:10px;padding:25px 15px;text-align:center;background:#101010}
+.upload-area .symbol{font-size:35px;color:#f2384e;margin-bottom:10px}
+.upload-area p{font-size:12px;color:#999;line-height:1.6}
+.file-btn{display:inline-block;background:#292929;padding:11px 17px;border-radius:7px;margin-top:7px;font-size:13px;cursor:pointer}
+input[type=file]{display:none}
+.preview{display:none;margin-top:14px}
+.preview video,.preview img{max-width:100%;max-height:300px;border-radius:8px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.notice{padding:14px;background:#251b10;border:1px solid #60451c;color:#e7c68c;border-radius:9px;font-size:12px;line-height:1.7;margin-bottom:20px}
+.upload-btn{width:100%;padding:15px;border:0;border-radius:8px;background:#e83249;color:#fff;font-size:15px;font-weight:bold;cursor:pointer}
+.upload-btn:disabled{opacity:.55;cursor:not-allowed}
+footer{text-align:center;color:#777;font-size:11px;padding:28px;border-top:1px solid #292929;margin-top:40px}
+@media(max-width:600px){
+header{padding:0 13px}
+.logo{font-size:21px}
+main{margin:22px auto;padding:0 12px}
+.heading h1{font-size:23px}
+.panel{padding:16px}
+.row{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header>
+<a href="index.html" class="logo">XPLAY<span>HUB</span> <span class="verified">✓</span></a>
+<a href="index.html" class="back">← Back to Website</a>
+</header>
+
+<main>
+<div class="heading">
+<h1>Creator Studio</h1>
+<p>Manage your XPLAYHUB video collection.</p>
+</div>
+
+<div class="profile">
+<div class="avatar">X</div>
+<div class="profile-info">
+<strong>XPLAYHUB <span class="verified">✓</span></strong>
+<small>Official Website Creator · Admin</small>
+</div>
+<span class="badge">✓ VERIFIED</span>
+</div>
+
+<div class="notice">
+<strong>Admin Creator Only</strong><br>
+XPLAYHUB is configured for one official creator account. Real upload permission must be enforced through secure server-side authentication before publishing.
+</div>
+
+<form id="uploadForm">
+<div class="panel">
+<h2>01 — Select Video</h2>
+<div class="upload-area">
+<div class="symbol">▶</div>
+<strong>Choose Video File</strong>
+<p>Select a video you own or are authorized to distribute.</p>
+<label class="file-btn" for="videoFile">Select Video</label>
+<input type="file" id="videoFile" accept="video/mp4,video/webm,video/quicktime">
+<div class="preview" id="videoPreview">
+<video id="previewPlayer" controls></video>
+<p id="videoName"></p>
+</div>
+</div>
+
+<label for="thumbnailFile">Video Thumbnail</label>
+<div class="upload-area">
+<div class="symbol">▧</div>
+<strong>Select Thumbnail Image</strong>
+<p>JPG, PNG or WebP image</p>
+<label class="file-btn" for="thumbnailFile">Select Thumbnail</label>
+<input type="file" id="thumbnailFile" accept="image/png,image/jpeg,image/webp">
+<div class="preview" id="imagePreview">
+<img id="previewImage" alt="Thumbnail preview">
+<p id="imageName"></p>
+</div>
+</div>
+</div>
+
+<div class="panel">
+<h2>02 — Video Information</h2>
+
+<label for="title">Video Title</label>
+<input id="title" type="text" maxlength="100" placeholder="Enter video title" required>
+
+<label for="description">Video Description</label>
+<textarea id="description" maxlength="2000" placeholder="Write video description..." required></textarea>
+
+<div class="row">
+<div>
+<label for="quality">Video Quality</label>
+<select id="quality" required>
+<option value="">Select quality</option>
+<option value="HD">HD</option>
+<option value="4K">4K</option>
+<option value="Premium">Premium</option>
+</select>
+</div>
+<div>
+<label for="category">Video Category</label>
+<select id="category" required>
+<option value="">Select category</option>
+<option value="Popular">Popular</option>
+<option value="Latest">Latest</option>
+<option value="Premium">Premium</option>
+</select>
+</div>
+</div>
+
+<label for="duration">Video Duration</label>
+<input id="duration" type="text" placeholder="Example: 12:45">
+</div>
+
+<div class="panel">
+<h2>03 — Creator Details</h2>
+<label>Creator Name</label>
+<input type="text" value="XPLAYHUB ✓ Verified" readonly>
+<label>Website</label>
+<input type="text" value="XPLAYHUB ✓ Verified" readonly>
+</div>
+
+<button class="upload-btn" type="submit">Upload Video</button>
+</form>
+<p id="status" style="color:#aaa;font-size:12px;line-height:1.6;margin-top:15px;text-align:center"></p>
+</main>
+
+<footer>© 2026 XPLAYHUB · Official Creator Studio</footer>
+
+<script>
+const videoFile=document.getElementById('videoFile');
+const thumbnailFile=document.getElementById('thumbnailFile');
+
+videoFile.addEventListener('change',()=>{
+ const file=videoFile.files[0];
+ if(!file)return;
+ document.getElementById('previewPlayer').src=URL.createObjectURL(file);
+ document.getElementById('videoName').textContent=file.name;
+ document.getElementById('videoPreview').style.display='block';
+});
+
+thumbnailFile.addEventListener('change',()=>{
+ const file=thumbnailFile.files[0];
+ if(!file)return;
+ document.getElementById('previewImage').src=URL.createObjectURL(file);
+ document.getElementById('imageName').textContent=file.name;
+ document.getElementById('imagePreview').style.display='block';
+});
+
+document.getElementById('uploadForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ document.getElementById('status').textContent=
+ 'Upload is not connected yet. Secure Admin authentication, video storage and server-side upload permission must be configured before publishing.';
+});
+</script>
+
+</body>
+</html>
