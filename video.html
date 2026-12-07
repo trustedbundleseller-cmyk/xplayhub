@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101010">
 <title>Video Details | XPLAYHUB</title>
+
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:#101010;color:#fff;font-family:Arial,sans-serif}
@@ -14,8 +15,9 @@ header{height:65px;background:#181818;border-bottom:1px solid #292929;display:fl
 .logo span{color:white}
 header a{color:#fff;text-decoration:none;background:#292929;padding:10px 17px;border-radius:7px}
 main{max-width:1150px;margin:28px auto;padding:0 18px}
-.player{width:100%;aspect-ratio:16/9;background:#050505;border:1px solid #333;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#aaa;text-align:center;padding:20px}
-.player-content{max-width:400px}
+.player{width:100%;aspect-ratio:16/9;background:#050505;border:1px solid #333;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#aaa;text-align:center;overflow:hidden}
+.player video{width:100%;height:100%;object-fit:contain;background:#000}
+.player-content{max-width:400px;padding:20px}
 .play{font-size:55px;color:#ff3030;margin-bottom:12px}
 .player p{font-size:14px;line-height:1.6}
 h1{font-size:25px;margin:22px 0 12px}
@@ -28,12 +30,14 @@ h1{font-size:25px;margin:22px 0 12px}
 .creator-info{flex:1}
 .creator-info strong{display:block;margin-bottom:5px}
 .creator-info small{color:#999}
+.verified{color:#ff3030;font-size:12px;margin-left:5px}
 .subscribe{background:#ff3030;font-weight:bold}
 .description{background:#1b1b1b;padding:18px;border-radius:10px;line-height:1.7;color:#ccc;margin-bottom:28px}
 h2{font-size:20px;margin-bottom:16px}
 .comments{background:#1b1b1b;padding:18px;border-radius:10px;margin-bottom:28px}
 .comments input{width:100%;padding:13px;background:#101010;border:1px solid #383838;border-radius:7px;color:#fff;margin:12px 0}
 .comments button{background:#ff3030;color:white;border:0;padding:11px 18px;border-radius:7px}
+.status{background:#1b1b1b;border:1px solid #333;padding:18px;border-radius:10px;color:#bbb;text-align:center;line-height:1.6}
 .related{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .related-card{background:#1b1b1b;border-radius:9px;overflow:hidden}
 .thumb{height:125px;background:#292929;display:flex;align-items:center;justify-content:center;color:#ff3030;font-size:30px}
@@ -52,25 +56,31 @@ h1{font-size:20px}
 }
 </style>
 </head>
+
 <body>
 
 <header>
-<a href="index.html" style="text-decoration:none">
+<a href="index.html">
 <div class="logo">XPLAY<span>HUB</span></div>
 </a>
 <a href="index.html">← Back to Videos</a>
 </header>
 
 <main>
-<div class="player">
-<div class="player-content">
+
+<div class="player" id="playerBox">
+<div class="player-content" id="playerMessage">
 <div class="play">▶</div>
-<strong>VIDEO PLAYER</strong>
-<p>Your authorized video will appear here after secure video hosting is connected.</p>
-</div>
+<strong>LOADING VIDEO...</strong>
+<p>Please wait while the video is loading.</p>
 </div>
 
-<h1 id="videoTitle">Premium Video Title</h1>
+<video id="videoPlayer" controls playsinline preload="metadata" style="display:none">
+Your browser does not support HTML video.
+</video>
+</div>
+
+<h1 id="videoTitle">Loading video...</h1>
 <div class="meta" id="videoMeta">XPLAYHUB</div>
 
 <div class="actions">
@@ -82,7 +92,10 @@ h1{font-size:20px}
 <div class="creator">
 <div class="avatar" id="creatorAvatar">X</div>
 <div class="creator-info">
-<strong id="creatorName">XPLAYHUB Creator</strong>
+<strong>
+<span id="creatorName">XPLAYHUB</span>
+<span class="verified" id="verifiedBadge" style="display:none">✓ Verified</span>
+</strong>
 <small>Video Creator</small>
 </div>
 <button class="subscribe" onclick="subscribe()">Subscribe</button>
@@ -90,7 +103,7 @@ h1{font-size:20px}
 
 <div class="description">
 <strong>About this video</strong>
-<p style="margin-top:9px" id="videoDescription">Video information and details will appear here.</p>
+<p style="margin-top:9px" id="videoDescription">Loading video information...</p>
 </div>
 
 <section class="comments">
@@ -101,77 +114,193 @@ h1{font-size:20px}
 </section>
 
 <h2>Related Videos</h2>
-<div class="related">
-<div class="related-card">
-<div class="thumb">▶</div>
-<div><p>Related Video 01</p><small>Creator · Premium</small></div>
+<div class="status" id="relatedMessage">
+Related videos will appear here when more videos are published.
 </div>
-<div class="related-card">
-<div class="thumb">▶</div>
-<div><p>Related Video 02</p><small>Creator · HD</small></div>
-</div>
-<div class="related-card">
-<div class="thumb">▶</div>
-<div><p>Related Video 03</p><small>Creator · 4K</small></div>
-</div>
-</div>
+
 </main>
 
 <footer>© 2026 XPLAYHUB. All Rights Reserved.</footer>
 
-<script>
-const params=new URLSearchParams(window.location.search);
+<script type="module">
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 
-const title=params.get('title');
-const creator=params.get('creator');
-const quality=params.get('quality');
-const duration=params.get('duration');
-const views=params.get('views');
+import { getFirestore, doc, getDoc }
+from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-if(title){
-document.getElementById('videoTitle').textContent=title;
-document.title=title+' | XPLAYHUB';
+const firebaseConfig = {
+  apiKey: "AIzaSyA6DnFp7WklbuArXuVxPT80eIJdIz1FHEw",
+  authDomain: "xplayhub-f10db.firebaseapp.com",
+  projectId: "xplayhub-f10db",
+  storageBucket: "xplayhub-f10db.firebasestorage.app",
+  messagingSenderId: "343723805138",
+  appId: "1:343723805138:web:b06423ee59e5b03377600b",
+  measurementId: "G-HL3JFS2JR6"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+const params = new URLSearchParams(window.location.search);
+const videoId = params.get("id");
+
+const titleElement = document.getElementById("videoTitle");
+const metaElement = document.getElementById("videoMeta");
+const creatorElement = document.getElementById("creatorName");
+const avatarElement = document.getElementById("creatorAvatar");
+const descriptionElement = document.getElementById("videoDescription");
+const playerMessage = document.getElementById("playerMessage");
+const videoPlayer = document.getElementById("videoPlayer");
+const verifiedBadge = document.getElementById("verifiedBadge");
+
+function showPlayerMessage(title, message) {
+  videoPlayer.style.display = "none";
+  videoPlayer.removeAttribute("src");
+  videoPlayer.load();
+
+  playerMessage.style.display = "block";
+  playerMessage.innerHTML = "";
+
+  const heading = document.createElement("strong");
+  heading.textContent = title;
+
+  const paragraph = document.createElement("p");
+  paragraph.textContent = message;
+  paragraph.style.marginTop = "12px";
+
+  playerMessage.appendChild(heading);
+  playerMessage.appendChild(paragraph);
 }
 
-if(creator){
-document.getElementById('creatorName').textContent=creator;
-document.getElementById('creatorAvatar').textContent=creator.charAt(0).toUpperCase();
+function setVideoDetails(data) {
+  titleElement.textContent = data.title || "Untitled Video";
+  document.title = (data.title || "Video") + " | XPLAYHUB";
+
+  const creator = data.creatorName || "XPLAYHUB";
+  creatorElement.textContent = creator;
+  avatarElement.textContent = creator.charAt(0).toUpperCase();
+
+  descriptionElement.textContent =
+    data.description || "No description available.";
+
+  const details = [];
+
+  if (data.duration) details.push(data.duration);
+  if (data.quality) details.push(data.quality + " Video");
+
+  details.push("XPLAYHUB");
+
+  metaElement.textContent = details.join(" · ");
+
+  verifiedBadge.style.display =
+    data.creatorVerified === true ? "inline" : "none";
 }
 
-if(quality||duration||views){
-const details=[];
-if(views)details.push(views+' Views');
-if(duration)details.push(duration);
-if(quality)details.push(quality+' Video');
-details.push('XPLAYHUB');
-document.getElementById('videoMeta').textContent=details.join(' · ');
+async function loadVideo() {
+  if (!videoId) {
+    titleElement.textContent = "Video not found";
+    descriptionElement.textContent = "No video ID was provided.";
+    showPlayerMessage(
+      "VIDEO UNAVAILABLE",
+      "Please return to the homepage and select a video."
+    );
+    return;
+  }
+
+  try {
+    const videoRef = doc(db, "videos", videoId);
+    const videoSnapshot = await getDoc(videoRef);
+
+    if (!videoSnapshot.exists()) {
+      titleElement.textContent = "Video not found";
+      descriptionElement.textContent = "This video does not exist.";
+      showPlayerMessage(
+        "VIDEO NOT FOUND",
+        "This video may have been removed."
+      );
+      return;
+    }
+
+    const data = videoSnapshot.data();
+
+    if (data.published !== true) {
+      titleElement.textContent = "Video unavailable";
+      descriptionElement.textContent =
+        "This video is not currently available.";
+      showPlayerMessage(
+        "VIDEO UNAVAILABLE",
+        "This video has not been published or is no longer available."
+      );
+      return;
+    }
+
+    setVideoDetails(data);
+
+    if (!data.videoUrl) {
+      showPlayerMessage(
+        "VIDEO SOURCE MISSING",
+        "The video file URL has not been added yet."
+      );
+      return;
+    }
+
+    if (data.thumbnailUrl) {
+      videoPlayer.poster = data.thumbnailUrl;
+    }
+
+    videoPlayer.src = data.videoUrl;
+    videoPlayer.style.display = "block";
+    playerMessage.style.display = "none";
+    videoPlayer.load();
+
+    videoPlayer.addEventListener("error", () => {
+      showPlayerMessage(
+        "VIDEO PLAYBACK ERROR",
+        "The video could not be played. Please check the video hosting settings."
+      );
+    }, { once: true });
+
+  } catch (error) {
+    console.error("Video loading error:", error);
+
+    titleElement.textContent = "Unable to load video";
+    descriptionElement.textContent =
+      "Please try again later.";
+
+    showPlayerMessage(
+      "CONNECTION ERROR",
+      "Could not load the video. Check your internet connection and Firebase settings."
+    );
+  }
 }
 
-document.getElementById('videoDescription').textContent=
-(title?title+'. ':'')+
-'This is a sample video detail page. The actual authorized video and full description will be connected after video hosting is configured.';
+window.likeVideo = function(button) {
+  const count = button.querySelector("span");
+  const liked = button.dataset.liked === "yes";
 
-function likeVideo(button){
-const count=button.querySelector('span');
-const liked=button.dataset.liked==='yes';
-button.dataset.liked=liked?'no':'yes';
-button.firstChild.textContent=liked?'♡ Like ':'♥ Liked ';
-count.textContent=liked?'0':'1';
-}
+  button.dataset.liked = liked ? "no" : "yes";
+  button.firstChild.textContent = liked ? "♡ Like " : "♥ Liked ";
+  count.textContent = liked ? "0" : "1";
+};
 
-function favoriteVideo(button){
-const saved=button.dataset.saved==='yes';
-button.dataset.saved=saved?'no':'yes';
-button.textContent=saved?'☆ Favourite':'★ Saved';
-}
+window.favoriteVideo = function(button) {
+  const saved = button.dataset.saved === "yes";
 
-function subscribe(){
-alert('Login and subscription system will be connected in the next step.');
-}
+  button.dataset.saved = saved ? "no" : "yes";
+  button.textContent = saved ? "☆ Favourite" : "★ Saved";
+};
 
-function reportVideo(){
-alert('Report feature will be connected after backend setup.');
-}
+window.subscribe = function() {
+  alert("Subscription and account system will be connected in the final setup.");
+};
+
+window.reportVideo = function() {
+  alert("Report feature will be connected after backend setup.");
+};
+
+loadVideo();
 </script>
+
 </body>
 </html>
