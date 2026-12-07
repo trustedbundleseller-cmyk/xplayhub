@@ -8,14 +8,10 @@
 <meta name="description" content="XPLAYHUB premium video membership platform">
 <title>XPLAYHUB - Premium Videos</title>
 <style>
-:root {
- --bg:#090909;--panel:#151515;--line:#2b2b2b;
- --text:#f5f5f5;--muted:#999;--red:#ef3347;
-}
+:root{--bg:#090909;--panel:#151515;--line:#2b2b2b;--text:#f5f5f5;--muted:#999;--red:#ef3347}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
-button,input{font:inherit}
-button{cursor:pointer}
+button,input{font:inherit}button{cursor:pointer}
 .topbar{height:68px;display:flex;align-items:center;gap:22px;padding:0 4%;border-bottom:1px solid var(--line);position:sticky;top:0;background:#090909;z-index:20}
 .brand{display:flex;align-items:center;gap:10px;color:white;text-decoration:none;font-size:27px;font-weight:900;white-space:nowrap}
 .brand-mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(145deg,#ff5363,#a90019);display:grid;place-items:center}
@@ -52,7 +48,8 @@ main{padding:25px 3vw 70px;min-width:0}
 .filter.active{color:white;border-color:#9e2635;background:#31151a}
 .video-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 15px;margin-top:17px}
 .video-card{min-width:0;cursor:pointer}
-.thumb{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:linear-gradient(135deg,#343434,#171717);border:1px solid #303030;display:grid;place-items:center}
+.video-card:hover .thumb{border-color:var(--red);transform:translateY(-2px)}
+.thumb{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:linear-gradient(135deg,#343434,#171717);border:1px solid #303030;display:grid;place-items:center;transition:.2s}
 .thumb:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 70% 25%,#73313b88,transparent 42%),linear-gradient(135deg,transparent,#0008)}
 .thumb-symbol{position:relative;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#ffffff20;border:1px solid #ffffff55;color:white;font-size:19px}
 .duration{position:absolute;right:8px;bottom:8px;background:#000c;color:white;padding:4px 6px;border-radius:4px;font-size:10px}
@@ -72,224 +69,222 @@ footer{border-top:1px solid var(--line);padding:25px 4%;color:#777;font-size:11p
 .modal-box .join{width:100%;margin-top:10px}
 @media(max-width:1100px){.video-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.layout{grid-template-columns:190px minmax(0,1fr)}}
 @media(max-width:760px){
- .topbar{height:59px;padding:0 14px;gap:12px}
- .brand{font-size:23px}.brand-mark{width:30px;height:30px}
- .topbar>.search{display:none}.actions{margin-left:auto}
- .join{padding:10px 13px;font-size:12px}
- .mobile-search{display:flex;margin:13px 0 4px}
- .mobile-search.search{max-width:none}
- .layout{display:block}.sidebar{display:none}
- main{padding:17px 13px 50px}
- .welcome{margin-top:6px}.welcome h1{font-size:23px}
- .member-pill{font-size:10px;padding:8px 10px}
- .video-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 10px}
- .thumb{border-radius:7px}
- .video-info{gap:7px}.video-info h3{font-size:11px}.video-info p{font-size:9px}
+.topbar{height:59px;padding:0 14px;gap:12px}.brand{font-size:23px}.brand-mark{width:30px;height:30px}
+.topbar>.search{display:none}.actions{margin-left:auto}.join{padding:10px 13px;font-size:12px}
+.mobile-search{display:flex;margin:13px 0 4px}.mobile-search.search{max-width:none}
+.layout{display:block}.sidebar{display:none}main{padding:17px 13px 50px}
+.welcome{margin-top:6px}.welcome h1{font-size:23px}.member-pill{font-size:10px;padding:8px 10px}
+.video-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 10px}
+.thumb{border-radius:7px}.video-info{gap:7px}.video-info h3{font-size:11px}.video-info p{font-size:9px}
 }
 @media(max-width:380px){.member-pill{display:none}.video-grid{gap:15px 8px}.brand{font-size:21px}}
 </style>
 </head>
 <body>
 <header class="topbar">
- <a class="brand" href="#"><span class="brand-mark"></span><span>XPLAYHUB<span class="brand-dot">.</span></span></a>
- <form class="search" id="searchForm">
-  <input id="searchInput" type="search" placeholder="Search videos..." aria-label="Search">
-  <button aria-label="Search">⌕</button>
- </form>
- <div class="actions">
-  <button class="icon-btn" id="profileBtn" aria-label="Profile">♙</button>
-  <button class="icon-btn" id="menuBtn" aria-label="Menu">☰</button>
-  <button class="join" id="joinBtn">JOIN ₹99</button>
- </div>
+<a class="brand" href="index.html"><span class="brand-mark"></span><span>XPLAYHUB<span class="brand-dot">.</span></span></a>
+<form class="search" id="searchForm">
+<input id="searchInput" type="search" placeholder="Search videos..." aria-label="Search">
+<button aria-label="Search">⌕</button>
+</form>
+<div class="actions">
+<button class="icon-btn" id="profileBtn" aria-label="Profile">♙</button>
+<button class="icon-btn" id="menuBtn" aria-label="Menu">☰</button>
+<button class="join" id="joinBtn">JOIN ₹99</button>
+</div>
 </header>
 
 <div class="layout">
 <aside class="sidebar">
- <div class="side-label">Discover</div>
- <a class="side-link active" href="#"><span class="side-icon">⌂</span>Home</a>
- <a class="side-link" href="#videos"><span class="side-icon">▣</span>Videos</a>
- <a class="side-link" href="#videos" data-filter-link="Popular"><span class="side-icon">♨</span>Popular</a>
- <a class="side-link" href="#videos" data-filter-link="4K"><span class="side-icon">▤</span>4K Videos</a>
- <div class="side-label" style="margin-top:28px">Your account</div>
- <a class="side-link" href="#" id="sideProfile"><span class="side-icon">♙</span>My Profile</a>
- <a class="side-link" href="#" id="sideMembership"><span class="side-icon">✦</span>Membership</a>
- <div class="side-join">
-  <strong>Unlock XPLAYHUB Premium</strong>
-  <p>Get access to members-only videos and premium collections.</p>
-  <button id="sideJoin">Join for ₹99</button>
- </div>
+<div class="side-label">Discover</div>
+<a class="side-link active" href="index.html"><span class="side-icon">⌂</span>Home</a>
+<a class="side-link" href="#videos"><span class="side-icon">▣</span>Videos</a>
+<a class="side-link" href="#videos" data-filter-link="Popular"><span class="side-icon">♨</span>Popular</a>
+<a class="side-link" href="#videos" data-filter-link="4K"><span class="side-icon">▤</span>4K Videos</a>
+<div class="side-label" style="margin-top:28px">Your account</div>
+<a class="side-link" href="#" id="sideProfile"><span class="side-icon">♙</span>My Profile</a>
+<a class="side-link" href="#" id="sideMembership"><span class="side-icon">✦</span>Membership</a>
+<div class="side-join">
+<strong>Unlock XPLAYHUB Premium</strong>
+<p>Get access to members-only videos and premium collections.</p>
+<button id="sideJoin">Join for ₹99</button>
+</div>
 </aside>
 
 <main>
- <div class="mobile-search search">
-  <input id="mobileSearchInput" type="search" placeholder="Search videos...">
-  <button id="mobileSearchBtn">⌕</button>
- </div>
+<div class="mobile-search search">
+<input id="mobileSearchInput" type="search" placeholder="Search videos...">
+<button id="mobileSearchBtn">⌕</button>
+</div>
+<section class="welcome">
+<div><h1>Discover Videos</h1><p>Explore videos on XPLAYHUB.</p></div>
+<div class="member-pill">✦ PREMIUM MEMBERSHIP · ₹99</div>
+</section>
 
- <section class="welcome">
-  <div>
-   <h1>Discover Videos</h1>
-   <p>Explore videos on XPLAYHUB.</p>
-  </div>
-  <div class="member-pill">✦ PREMIUM MEMBERSHIP · ₹99</div>
- </section>
+<nav class="categories">
+<button class="cat active" data-category="All">All</button>
+<button class="cat" data-category="Popular">Popular</button>
+<button class="cat" data-category="Latest">Latest</button>
+<button class="cat" data-category="HD">HD</button>
+<button class="cat" data-category="4K">4K</button>
+<button class="cat" data-category="Premium">Premium</button>
+</nav>
 
- <nav class="categories">
-  <button class="cat active" data-category="All">All</button>
-  <button class="cat" data-category="Popular">Popular</button>
-  <button class="cat" data-category="Latest">Latest</button>
-  <button class="cat" data-category="HD">HD</button>
-  <button class="cat" data-category="4K">4K</button>
-  <button class="cat" data-category="Premium">Premium</button>
- </nav>
+<section id="videos">
+<div class="section-head">
+<h2>Videos for You</h2>
+<div class="filters">
+<button class="filter active" data-quality="All">All</button>
+<button class="filter" data-quality="HD">HD</button>
+<button class="filter" data-quality="4K">4K</button>
+<button class="filter" data-quality="Premium">Premium</button>
+</div>
+</div>
 
- <section id="videos">
-  <div class="section-head">
-   <h2>Videos for You</h2>
-   <div class="filters">
-    <button class="filter active" data-quality="All">All</button>
-    <button class="filter" data-quality="HD">HD</button>
-    <button class="filter" data-quality="4K">4K</button>
-    <button class="filter" data-quality="Premium">Premium</button>
-   </div>
-  </div>
-
-  <div class="video-grid" id="videoGrid">
-   <article class="video-card" data-title="Behind the scenes studio session" data-creator="Alex Studio" data-quality="4K" data-category="Popular">
-    <div class="thumb"><span class="quality">4K</span><span class="thumb-symbol">▶</span><span class="duration">12:48</span></div>
-    <div class="video-info"><div class="mini-avatar">A</div><div><h3>Behind the Scenes — Studio Session</h3><p>Alex Studio · 24.8K views</p></div></div>
-   </article>
-   <article class="video-card" data-title="Creative moments collection" data-creator="Maya Films" data-quality="HD" data-category="Latest">
-    <div class="thumb"><span class="quality">HD</span><span class="thumb-symbol">▶</span><span class="duration">08:32</span></div>
-    <div class="video-info"><div class="mini-avatar">M</div><div><h3>Creative Moments — New Collection</h3><p>Maya Films · 18.2K views</p></div></div>
-   </article>
-   <article class="video-card" data-title="The weekend edit" data-creator="Jay Media" data-quality="Premium" data-category="Popular">
-    <div class="thumb"><span class="quality">PREMIUM</span><span class="thumb-symbol">▶</span><span class="duration">16:05</span></div>
-    <div class="video-info"><div class="mini-avatar">J</div><div><h3>The Weekend Edit — Full Feature</h3><p>Jay Media · 12.6K views</p></div></div>
-   </article>
-   <article class="video-card" data-title="Nova visual story" data-creator="Nova Creator" data-quality="4K" data-category="Latest">
-    <div class="thumb"><span class="quality">4K</span><span class="thumb-symbol">▶</span><span class="duration">10:17</span></div>
-    <div class="video-info"><div class="mini-avatar">N</div><div><h3>Nova — A Visual Story</h3><p>Nova Creator · 9.4K views</p></div></div>
-   </article>
-   <article class="video-card" data-title="A day in the studio" data-creator="Riya Studio" data-quality="HD" data-category="Latest">
-    <div class="thumb"><span class="quality">HD</span><span class="thumb-symbol">▶</span><span class="duration">07:54</span></div>
-    <div class="video-info"><div class="mini-avatar">R</div><div><h3>A Day in the Studio</h3><p>Riya Studio · 8.1K views</p></div></div>
-   </article>
-   <article class="video-card" data-title="Creator spotlight collection" data-creator="Kiran Films" data-quality="Premium" data-category="Popular">
-    <div class="thumb"><span class="quality">PREMIUM</span><span class="thumb-symbol">▶</span><span class="duration">14:21</span></div>
-    <div class="video-info"><div class="mini-avatar">K</div><div><h3>Creator Spotlight — Collection</h3><p>Kiran Films · 7.7K views</p></div></div>
-   </article>
-   <article class="video-card" data-title="The making of a short film" data-creator="Sky Media" data-quality="4K" data-category="Latest">
-    <div class="thumb"><span class="quality">4K</span><span class="thumb-symbol">▶</span><span class="duration">11:09</span></div>
-    <div class="video-info"><div class="mini-avatar">S</div><div><h3>The Making of a Short Film</h3><p>Sky Media · 6.3K views</p></div></div>
-   </article>
-   <article class="video-card" data-title="Premium creator selection" data-creator="Alex Studio" data-quality="Premium" data-category="Popular">
-    <div class="thumb"><span class="quality">PREMIUM</span><span class="thumb-symbol">▶</span><span class="duration">19:42</span></div>
-    <div class="video-info"><div class="mini-avatar">A</div><div><h3>Premium Creator Selection</h3><p>Alex Studio · 5.9K views</p></div></div>
-   </article>
-  </div>
-  <div class="empty" id="emptyState">No videos match your search.</div>
- </section>
+<div class="video-grid" id="videoGrid">
+<article class="video-card" data-title="Behind the Scenes — Studio Session" data-creator="Alex Studio" data-quality="4K" data-category="Popular" data-duration="12:48" data-views="24.8K">
+<div class="thumb"><span class="quality">4K</span><span class="thumb-symbol">▶</span><span class="duration">12:48</span></div>
+<div class="video-info"><div class="mini-avatar">A</div><div><h3>Behind the Scenes — Studio Session</h3><p>Alex Studio · 24.8K views</p></div></div>
+</article>
+<article class="video-card" data-title="Creative Moments — New Collection" data-creator="Maya Films" data-quality="HD" data-category="Latest" data-duration="08:32" data-views="18.2K">
+<div class="thumb"><span class="quality">HD</span><span class="thumb-symbol">▶</span><span class="duration">08:32</span></div>
+<div class="video-info"><div class="mini-avatar">M</div><div><h3>Creative Moments — New Collection</h3><p>Maya Films · 18.2K views</p></div></div>
+</article>
+<article class="video-card" data-title="The Weekend Edit — Full Feature" data-creator="Jay Media" data-quality="Premium" data-category="Popular" data-duration="16:05" data-views="12.6K">
+<div class="thumb"><span class="quality">PREMIUM</span><span class="thumb-symbol">▶</span><span class="duration">16:05</span></div>
+<div class="video-info"><div class="mini-avatar">J</div><div><h3>The Weekend Edit — Full Feature</h3><p>Jay Media · 12.6K views</p></div></div>
+</article>
+<article class="video-card" data-title="Nova — A Visual Story" data-creator="Nova Creator" data-quality="4K" data-category="Latest" data-duration="10:17" data-views="9.4K">
+<div class="thumb"><span class="quality">4K</span><span class="thumb-symbol">▶</span><span class="duration">10:17</span></div>
+<div class="video-info"><div class="mini-avatar">N</div><div><h3>Nova — A Visual Story</h3><p>Nova Creator · 9.4K views</p></div></div>
+</article>
+<article class="video-card" data-title="A Day in the Studio" data-creator="Riya Studio" data-quality="HD" data-category="Latest" data-duration="07:54" data-views="8.1K">
+<div class="thumb"><span class="quality">HD</span><span class="thumb-symbol">▶</span><span class="duration">07:54</span></div>
+<div class="video-info"><div class="mini-avatar">R</div><div><h3>A Day in the Studio</h3><p>Riya Studio · 8.1K views</p></div></div>
+</article>
+<article class="video-card" data-title="Creator Spotlight — Collection" data-creator="Kiran Films" data-quality="Premium" data-category="Popular" data-duration="14:21" data-views="7.7K">
+<div class="thumb"><span class="quality">PREMIUM</span><span class="thumb-symbol">▶</span><span class="duration">14:21</span></div>
+<div class="video-info"><div class="mini-avatar">K</div><div><h3>Creator Spotlight — Collection</h3><p>Kiran Films · 7.7K views</p></div></div>
+</article>
+<article class="video-card" data-title="The Making of a Short Film" data-creator="Sky Media" data-quality="4K" data-category="Latest" data-duration="11:09" data-views="6.3K">
+<div class="thumb"><span class="quality">4K</span><span class="thumb-symbol">▶</span><span class="duration">11:09</span></div>
+<div class="video-info"><div class="mini-avatar">S</div><div><h3>The Making of a Short Film</h3><p>Sky Media · 6.3K views</p></div></div>
+</article>
+<article class="video-card" data-title="Premium Creator Selection" data-creator="Alex Studio" data-quality="Premium" data-category="Popular" data-duration="19:42" data-views="5.9K">
+<div class="thumb"><span class="quality">PREMIUM</span><span class="thumb-symbol">▶</span><span class="duration">19:42</span></div>
+<div class="video-info"><div class="mini-avatar">A</div><div><h3>Premium Creator Selection</h3><p>Alex Studio · 5.9K views</p></div></div>
+</article>
+</div>
+<div class="empty" id="emptyState">No videos match your search.</div>
+</section>
 </main>
 </div>
 
 <footer>
- <span>© 2026 XPLAYHUB. All rights reserved.</span>
- <span>About · Contact · Privacy · Terms · Content Guidelines</span>
+<span>© 2026 XPLAYHUB. All rights reserved.</span>
+<span>About · Contact · Privacy · Terms · Content Guidelines</span>
 </footer>
 
 <div class="modal" id="membershipModal">
- <div class="modal-box">
-  <button class="close" id="closeModal">×</button>
-  <h2>Join XPLAYHUB Premium</h2>
-  <p>Membership preview: ₹99. Account creation and secure payment will be connected in a later step. Upload only content you own or are authorized to distribute, with documented consent from everyone appearing in it.</p>
-  <input type="email" placeholder="Email address">
-  <button class="join" id="continueBtn">Continue</button>
- </div>
+<div class="modal-box">
+<button class="close" id="closeModal">×</button>
+<h2>Join XPLAYHUB Premium</h2>
+<p>Membership preview: ₹99. Account creation and secure payment will be connected in a later step. Upload only content you own or are authorized to distribute, with documented consent from everyone appearing in it.</p>
+<input type="email" placeholder="Email address">
+<button class="join" id="continueBtn">Continue</button>
+</div>
 </div>
 
 <script>
 const modal=document.getElementById('membershipModal');
 function openModal(){modal.classList.add('show')}
 function closeModal(){modal.classList.remove('show')}
-
 ['joinBtn','sideJoin','sideMembership','profileBtn','sideProfile'].forEach(id=>{
- document.getElementById(id).addEventListener('click',openModal);
+document.getElementById(id).addEventListener('click',e=>{e.preventDefault();openModal()});
 });
 document.getElementById('closeModal').addEventListener('click',closeModal);
 modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
 document.getElementById('continueBtn').addEventListener('click',()=>{
- alert('Demo only. Account registration and secure payment will be added in the next step.');
+alert('Demo only. Account registration and secure payment are not connected yet.');
 });
 
 const cards=[...document.querySelectorAll('.video-card')];
 let category='All',quality='All',term='';
 
+function openVideo(card){
+const params=new URLSearchParams({
+title:card.dataset.title,
+creator:card.dataset.creator,
+quality:card.dataset.quality,
+duration:card.dataset.duration,
+views:card.dataset.views
+});
+window.location.href='video.html?'+params.toString();
+}
+
+cards.forEach(card=>{
+card.addEventListener('click',()=>openVideo(card));
+});
+
 function update(){
- let shown=0;
- cards.forEach(card=>{
-  const matchesTerm=(card.dataset.title+' '+card.dataset.creator).toLowerCase().includes(term);
-  const matchesCategory=category==='All'||card.dataset.category===category||card.dataset.quality===category;
-  const matchesQuality=quality==='All'||card.dataset.quality===quality;
-  const visible=matchesTerm&&matchesCategory&&matchesQuality;
-  card.style.display=visible?'':'none';
-  if(visible)shown++;
- });
- document.getElementById('emptyState').style.display=shown?'none':'block';
+let shown=0;
+cards.forEach(card=>{
+const matchesTerm=(card.dataset.title+' '+card.dataset.creator).toLowerCase().includes(term);
+const matchesCategory=category==='All'||card.dataset.category===category||card.dataset.quality===category;
+const matchesQuality=quality==='All'||card.dataset.quality===quality;
+const visible=matchesTerm&&matchesCategory&&matchesQuality;
+card.style.display=visible?'':'none';
+if(visible)shown++;
+});
+document.getElementById('emptyState').style.display=shown?'none':'block';
 }
 
 document.querySelectorAll('.cat').forEach(btn=>{
- btn.addEventListener('click',()=>{
-  document.querySelectorAll('.cat').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
-  category=btn.dataset.category;
-  update();
- });
+btn.addEventListener('click',()=>{
+document.querySelectorAll('.cat').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+category=btn.dataset.category;
+update();
+});
 });
 
 document.querySelectorAll('.filter').forEach(btn=>{
- btn.addEventListener('click',()=>{
-  document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
-  quality=btn.dataset.quality;
-  update();
- });
+btn.addEventListener('click',()=>{
+document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+quality=btn.dataset.quality;
+update();
+});
 });
 
 function setSearch(value){
- term=value.trim().toLowerCase();
- update();
- document.getElementById('videos').scrollIntoView({behavior:'smooth'});
+term=value.trim().toLowerCase();
+update();
+document.getElementById('videos').scrollIntoView({behavior:'smooth'});
 }
 document.getElementById('searchForm').addEventListener('submit',e=>{
- e.preventDefault();
- setSearch(document.getElementById('searchInput').value);
+e.preventDefault();
+setSearch(document.getElementById('searchInput').value);
 });
 document.getElementById('mobileSearchBtn').addEventListener('click',()=>{
- setSearch(document.getElementById('mobileSearchInput').value);
+setSearch(document.getElementById('mobileSearchInput').value);
 });
 document.getElementById('mobileSearchInput').addEventListener('keydown',e=>{
- if(e.key==='Enter')setSearch(e.target.value);
+if(e.key==='Enter')setSearch(e.target.value);
 });
 document.getElementById('searchInput').addEventListener('input',e=>{
- term=e.target.value.trim().toLowerCase();
- update();
+term=e.target.value.trim().toLowerCase();
+update();
 });
 document.querySelectorAll('[data-filter-link]').forEach(a=>{
- a.addEventListener('click',()=>{
-  category=a.dataset.filterLink;
-  document.querySelectorAll('.cat').forEach(b=>{
-   b.classList.toggle('active',b.dataset.category===category);
-  });
-  update();
- });
+a.addEventListener('click',()=>{
+category=a.dataset.filterLink;
+document.querySelectorAll('.cat').forEach(b=>{
+b.classList.toggle('active',b.dataset.category===category);
 });
-cards.forEach(card=>{
- card.addEventListener('click',()=>{
-  alert('Video detail page will be connected in the next step. This is a sample preview card.');
- });
+update();
+});
 });
 </script>
 </body>
 </html>
-
