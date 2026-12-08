@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -14,6 +13,15 @@ header{height:65px;background:#151515;border-bottom:1px solid #303030;display:fl
 .logo span{color:#f2384e}
 .verified{color:#54b8ff;font-weight:bold;font-size:13px}
 header a.back{background:#292929;color:white;text-decoration:none;padding:10px 14px;border-radius:7px;font-size:13px}
+button,input{font:inherit}
+.primary{background:#e83249;color:white;border:0;border-radius:7px;padding:12px 17px;font-weight:bold;text-decoration:none;font-size:13px;cursor:pointer}
+.primary:disabled{opacity:.5}
+.login-wrap{max-width:420px;margin:65px auto;padding:20px}
+.login-card{background:#171717;border:1px solid #333;border-radius:13px;padding:26px}
+.login-card h1{font-size:25px;margin:0 0 8px}
+.login-card p{color:#aaa;font-size:13px;line-height:1.6}
+.field{display:block;width:100%;padding:14px;margin:13px 0;background:#0c0c0c;border:1px solid #444;border-radius:7px;color:white}
+.login-card .primary{width:100%;margin-top:8px}
 .layout{display:grid;grid-template-columns:225px 1fr;max-width:1500px;margin:auto;min-height:calc(100vh - 65px)}
 aside{background:#121212;border-right:1px solid #303030;padding:24px 15px}
 .admin-profile{background:#1d1d1d;border:1px solid #333;padding:15px;border-radius:10px;margin-bottom:25px}
@@ -27,7 +35,6 @@ main{padding:28px 3%;min-width:0}
 .heading{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:25px;flex-wrap:wrap}
 .heading h1{font-size:26px;margin:0 0 7px}
 .heading p{color:#999;font-size:13px;margin:0}
-.primary{background:#e83249;color:white;border:0;border-radius:7px;padding:12px 17px;font-weight:bold;text-decoration:none;font-size:13px;cursor:pointer}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:27px}
 .stat{background:#191919;border:1px solid #303030;border-radius:10px;padding:18px}
 .stat small{color:#999;font-size:12px}
@@ -49,10 +56,9 @@ td{color:#ddd}
 .unpublished{background:#3c3014;color:#f3d078}
 .action-btn{border:1px solid #444;background:#252525;color:white;padding:7px 9px;border-radius:5px;margin:2px;font-size:11px;cursor:pointer}
 .action-btn.delete{border-color:#76303a;color:#ff8795}
-.action-btn:disabled,.primary:disabled{opacity:.45;cursor:not-allowed}
 .empty{text-align:center;color:#888;padding:28px}
 .note{background:#261e10;border:1px solid #5d4926;color:#e6c88e;border-radius:9px;padding:14px;font-size:12px;line-height:1.7;margin-bottom:20px}
-.message{display:none;padding:14px;border-radius:8px;margin-bottom:18px;font-size:13px;line-height:1.6}
+.message{display:none;padding:14px;border-radius:8px;margin:15px 0;font-size:13px;line-height:1.6;overflow-wrap:anywhere}
 .message.error{display:block;background:#35191d;border:1px solid #71313b;color:#ffabb5}
 .message.info{display:block;background:#17232c;border:1px solid #34566c;color:#b8dfff}
 .message.success{display:block;background:#153020;border:1px solid #286341;color:#9be7b6}
@@ -60,14 +66,12 @@ footer{text-align:center;color:#777;font-size:11px;padding:25px;border-top:1px s
 @media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:650px){
 header{padding:0 13px}.logo{font-size:20px}
-.layout{display:block}
-aside{display:none}
+.layout{display:block}aside{display:none}
 main{padding:20px 12px}
 .heading h1{font-size:22px}
-.stats{gap:9px}
-.stat{padding:14px}
-.stat strong{font-size:23px}
+.stats{gap:9px}.stat{padding:14px}.stat strong{font-size:23px}
 .panel{padding:14px}
+.login-wrap{margin:35px auto;padding:14px}
 }
 </style>
 </head>
@@ -78,7 +82,22 @@ main{padding:20px 12px}
 <a class="back" href="index.html">View Website ↗</a>
 </header>
 
-<div class="layout">
+<!-- ADMIN LOGIN -->
+<section class="login-wrap" id="loginSection">
+<div class="login-card">
+<h1>Admin Login</h1>
+<p>XPLAYHUB Official Creator Dashboard. Login using your authorized Admin Firebase account.</p>
+<form id="loginForm">
+<input class="field" id="email" type="email" placeholder="Admin Email" autocomplete="username" required>
+<input class="field" id="password" type="password" placeholder="Admin Password" autocomplete="current-password" required>
+<button class="primary" id="loginBtn" type="submit">LOGIN TO DASHBOARD</button>
+</form>
+<div id="loginMessage" class="message" role="alert"></div>
+</div>
+</section>
+
+<!-- DASHBOARD -->
+<div class="layout" id="dashboard" style="display:none">
 <aside>
 <div class="admin-profile">
 <div class="avatar">X</div>
@@ -93,13 +112,16 @@ main{padding:20px 12px}
 <a class="nav-link" href="index.html">⌂ Homepage</a>
 </aside>
 
-<main id="dashboard">
+<main>
 <div class="heading">
 <div>
 <h1>Admin Dashboard</h1>
 <p>Manage your XPLAYHUB video collection.</p>
 </div>
+<div>
 <a class="primary" href="creator-upload.html">＋ Upload Video</a>
+<button class="action-btn" id="logoutBtn">Logout</button>
+</div>
 </div>
 
 <div class="note">
@@ -107,7 +129,7 @@ main{padding:20px 12px}
 Official Creator: XPLAYHUB ✓ Verified. Only the authorized Admin account can manage videos.
 </div>
 
-<div id="message" class="message info">Checking Admin access...</div>
+<div id="message" class="message info">Loading dashboard...</div>
 
 <section class="stats">
 <div class="stat"><small>Total Videos</small><strong id="totalVideos">0</strong></div>
@@ -121,7 +143,6 @@ Official Creator: XPLAYHUB ✓ Verified. Only the authorized Admin account can m
 <h2>Manage Videos</h2>
 <input class="search" id="searchInput" type="search" placeholder="Search videos..." disabled>
 </div>
-
 <div class="table-wrap">
 <table>
 <thead>
@@ -134,7 +155,7 @@ Official Creator: XPLAYHUB ✓ Verified. Only the authorized Admin account can m
 </thead>
 <tbody id="videoTable"></tbody>
 </table>
-<div class="empty" id="emptyState">Waiting for Admin access...</div>
+<div class="empty" id="emptyState">Loading...</div>
 </div>
 </section>
 </main>
@@ -146,7 +167,9 @@ Official Creator: XPLAYHUB ✓ Verified. Only the authorized Admin account can m
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {
   getAuth,
-  onAuthStateChanged
+  onAuthStateChanged,
+  signInWithEmailAndPassword,
+  signOut
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import {
   getFirestore,
@@ -180,6 +203,11 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 const storage = getStorage(app);
 
+const loginSection = document.getElementById("loginSection");
+const dashboard = document.getElementById("dashboard");
+const loginForm = document.getElementById("loginForm");
+const loginBtn = document.getElementById("loginBtn");
+const loginMessage = document.getElementById("loginMessage");
 const table = document.getElementById("videoTable");
 const searchInput = document.getElementById("searchInput");
 const emptyState = document.getElementById("emptyState");
@@ -187,6 +215,11 @@ const messageBox = document.getElementById("message");
 
 let videos = [];
 let isAdmin = false;
+
+function showLoginMessage(message, type = "error") {
+  loginMessage.textContent = message;
+  loginMessage.className = "message " + type;
+}
 
 function showMessage(message, type = "info") {
   messageBox.textContent = message;
@@ -199,10 +232,6 @@ function updateStats() {
     videos.filter(v => v.published === true).length;
   document.getElementById("unpublishedVideos").textContent =
     videos.filter(v => v.published !== true).length;
-}
-
-function setActionsEnabled(enabled) {
-  searchInput.disabled = !enabled;
 }
 
 function renderVideos() {
@@ -218,7 +247,7 @@ function renderVideos() {
   if (!filtered.length) {
     emptyState.textContent = videos.length
       ? "No matching videos found."
-      : "No videos added yet.";
+      : "No videos added yet. Use Upload Video to add your first video.";
   }
 
   filtered.forEach(video => {
@@ -299,11 +328,7 @@ async function loadVideos() {
     console.error("Load videos error:", error);
     videos = [];
     renderVideos();
-    showMessage(
-      "Could not load videos. Check Firestore rules and Firebase connection. " +
-      error.message,
-      "error"
-    );
+    showMessage("Could not load videos: " + error.message, "error");
   }
 }
 
@@ -315,22 +340,15 @@ async function editVideo(id) {
 
   const title = prompt("Edit video title:", video.title || "");
   if (title === null) return;
-
   if (!title.trim()) {
     alert("Video title cannot be empty.");
     return;
   }
 
-  const description = prompt(
-    "Edit description:",
-    video.description || ""
-  );
+  const description = prompt("Edit description:", video.description || "");
   if (description === null) return;
 
-  const quality = prompt(
-    "Enter quality: HD, 4K or Premium",
-    video.quality || "HD"
-  );
+  const quality = prompt("Enter quality: HD, 4K or Premium", video.quality || "HD");
   if (quality === null) return;
 
   const cleanQuality = quality.trim();
@@ -339,16 +357,10 @@ async function editVideo(id) {
     return;
   }
 
-  const category = prompt(
-    "Edit category:",
-    video.category || "All"
-  );
+  const category = prompt("Edit category:", video.category || "All");
   if (category === null) return;
 
-  const duration = prompt(
-    "Edit duration:",
-    video.duration || ""
-  );
+  const duration = prompt("Edit duration:", video.duration || "");
   if (duration === null) return;
 
   try {
@@ -378,9 +390,7 @@ async function toggleVideo(id) {
   const nextStatus = video.published !== true;
   const action = nextStatus ? "publish" : "unpublish";
 
-  if (!confirm("Are you sure you want to " + action + " this video?")) {
-    return;
-  }
+  if (!confirm("Are you sure you want to " + action + " this video?")) return;
 
   try {
     await updateDoc(doc(db, "videos", id), {
@@ -388,10 +398,7 @@ async function toggleVideo(id) {
       updatedAt: serverTimestamp()
     });
 
-    showMessage(
-      nextStatus ? "Video published." : "Video unpublished.",
-      "success"
-    );
+    showMessage(nextStatus ? "Video published." : "Video unpublished.", "success");
     await loadVideos();
   } catch (error) {
     console.error("Publish update error:", error);
@@ -405,9 +412,7 @@ async function removeStorageFile(path) {
   try {
     await deleteObject(ref(storage, path));
   } catch (error) {
-    if (error.code !== "storage/object-not-found") {
-      throw error;
-    }
+    if (error.code !== "storage/object-not-found") throw error;
   }
 }
 
@@ -420,23 +425,19 @@ async function deleteVideo(id) {
   if (!confirm(
     'Permanently delete "' + (video.title || "this video") +
     '" and its stored files? This cannot be undone.'
-  )) {
-    return;
-  }
+  )) return;
 
   try {
     await deleteDoc(doc(db, "videos", id));
 
     let fileWarning = "";
-
     try {
       await removeStorageFile(video.videoPath);
       await removeStorageFile(video.thumbnailPath);
     } catch (storageError) {
       console.error("Storage delete error:", storageError);
-      fileWarning =
-        " The database record was deleted, but one or more storage files " +
-        "could not be deleted: " + storageError.message;
+      fileWarning = " Database record deleted, but a storage file could not be deleted: " +
+        storageError.message;
     }
 
     showMessage("Video record deleted." + fileWarning, fileWarning ? "error" : "success");
@@ -447,6 +448,40 @@ async function deleteVideo(id) {
   }
 }
 
+loginForm.addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  loginBtn.disabled = true;
+  loginBtn.textContent = "LOGGING IN...";
+  showLoginMessage("Checking Admin account...", "info");
+
+  try {
+    const result = await signInWithEmailAndPassword(auth, email, password);
+
+    if (result.user.uid !== ADMIN_UID) {
+      await signOut(auth);
+      showLoginMessage("Access denied. This is not the authorized XPLAYHUB Admin account.");
+    }
+  } catch (error) {
+    console.error("Admin login error:", error);
+    showLoginMessage("Login failed: " + error.message);
+  } finally {
+    loginBtn.disabled = false;
+    loginBtn.textContent = "LOGIN TO DASHBOARD";
+  }
+});
+
+document.getElementById("logoutBtn").addEventListener("click", async () => {
+  try {
+    await signOut(auth);
+  } catch (error) {
+    showMessage("Logout failed: " + error.message, "error");
+  }
+});
+
 searchInput.addEventListener("input", renderVideos);
 
 onAuthStateChanged(auth, async user => {
@@ -455,31 +490,25 @@ onAuthStateChanged(auth, async user => {
     videos = [];
     table.innerHTML = "";
     updateStats();
-    setActionsEnabled(false);
-    emptyState.textContent = "Admin login required.";
-    showMessage(
-      "Admin login required. Login page will be added in the final step. " +
-      "No video management actions are available while signed out.",
-      "error"
-    );
+    dashboard.style.display = "none";
+    loginSection.style.display = "block";
     return;
   }
 
   if (user.uid !== ADMIN_UID) {
     isAdmin = false;
-    videos = [];
-    table.innerHTML = "";
-    updateStats();
-    setActionsEnabled(false);
-    emptyState.textContent = "Access denied.";
-    showMessage("Access denied. This account is not the XPLAYHUB Admin.", "error");
+    await signOut(auth);
+    showLoginMessage("Access denied. This account is not the XPLAYHUB Admin.");
     return;
   }
 
   isAdmin = true;
-  setActionsEnabled(true);
+  loginSection.style.display = "none";
+  dashboard.style.display = "grid";
+  searchInput.disabled = false;
   await loadVideos();
 });
 </script>
 </body>
 </html>
+
