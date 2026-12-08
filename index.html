@@ -65,7 +65,6 @@ footer{border-top:1px solid var(--line);padding:25px 4%;color:#777;font-size:11p
 .modal-box{width:min(440px,100%);background:#171717;border:1px solid #383838;border-radius:16px;padding:24px;position:relative}
 .modal-box p{color:#aaa;font-size:13px;line-height:1.6}
 .close{position:absolute;right:15px;top:12px;background:none;border:0;color:#aaa;font-size:23px}
-.modal-box input{width:100%;padding:13px;margin:8px 0;background:#0d0d0d;border:1px solid #393939;border-radius:8px;color:white}
 .modal-box .join{width:100%;margin-top:10px}
 #paymentMessage{font-size:12px;min-height:20px;color:#ff9aa5}
 @media(max-width:1100px){.video-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.layout{grid-template-columns:190px minmax(0,1fr)}}
@@ -173,85 +172,80 @@ main{padding:17px 13px 50px}
 <div class="modal-box">
 <button class="close" id="closeModal">×</button>
 <h2>Join XPLAYHUB Premium</h2>
-<p>Login or create your account to continue to secure payment. Membership gives access to published premium videos for 30 days after payment verification.</p>
+<p>Login or create your account first. After successful login, you can continue to secure payment.</p>
 <h2 id="subscriptionPrice">₹99 / 30 Days</h2>
-<button class="join" id="payNowBtn">LOGIN / SIGN UP TO CONTINUE</button>
+<button class="join" id="payNowBtn">LOGIN / CREATE ACCOUNT</button>
 <p id="paymentMessage" aria-live="polite"></p>
-<p style="font-size:11px">Your subscription activates only after the payment provider confirms successful payment.</p>
+<p style="font-size:11px">Membership activates only after verified successful payment.</p>
 </div>
 </div>
 
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 
 import {
- getFirestore, collection, getDocs, query, where, doc, getDoc
+ getFirestore,collection,getDocs,query,where,doc,getDoc
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 import {
- getAuth, onAuthStateChanged
+ getAuth,onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 
-const firebaseConfig = {
- apiKey: "AIzaSyA6DnFp7WklbuArXuVxPT80eIJdIz1FHEw",
- authDomain: "xplayhub-f10db.firebaseapp.com",
- projectId: "xplayhub-f10db",
- storageBucket: "xplayhub-f10db.firebasestorage.app",
- messagingSenderId: "343723805138",
- appId: "1:343723805138:web:b06423ee59e5b03377600b",
- measurementId: "G-HL3JFS2JR6"
+const firebaseConfig={
+ apiKey:"AIzaSyA6DnFp7WklbuArXuVxPT80eIJdIz1FHEw",
+ authDomain:"xplayhub-f10db.firebaseapp.com",
+ projectId:"xplayhub-f10db",
+ storageBucket:"xplayhub-f10db.firebasestorage.app",
+ messagingSenderId:"343723805138",
+ appId:"1:343723805138:web:b06423ee59e5b03377600b",
+ measurementId:"G-HL3JFS2JR6"
 };
 
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
-const auth = getAuth(app);
+const app=initializeApp(firebaseConfig);
+const db=getFirestore(app);
+const auth=getAuth(app);
 
-const WORKER_URL = "https://xplayhub-upload.instantwin24.workers.dev";
+const WORKER_URL="https://xplayhub-upload.instantwin24.workers.dev";
 
-const grid = document.getElementById("videoGrid");
-const emptyState = document.getElementById("emptyState");
-const modal = document.getElementById("membershipModal");
-const payButton = document.getElementById("payNowBtn");
-const paymentMessage = document.getElementById("paymentMessage");
+const grid=document.getElementById("videoGrid");
+const emptyState=document.getElementById("emptyState");
+const modal=document.getElementById("membershipModal");
+const payButton=document.getElementById("payNowBtn");
+const paymentMessage=document.getElementById("paymentMessage");
 
-let videos = [];
-let category = "All";
-let quality = "All";
-let term = "";
-let subscriptionEnabled = true;
-let subscriptionPrice = 99;
-let currentUser = null;
-let authReady = false;
-let checkoutStarted = false;
+let videos=[];
+let category="All";
+let quality="All";
+let term="";
+let subscriptionEnabled=true;
+let subscriptionPrice=99;
+let currentUser=null;
+let authReady=false;
+let paymentBusy=false;
 
-function openModal(){
+function openJoin(){
  modal.classList.add("show");
- paymentMessage.textContent = "";
- updateJoinButton();
+ paymentMessage.textContent="";
 }
 
-function closeModal(){
+function closeJoin(){
  modal.classList.remove("show");
 }
 
-function updateJoinButton(){
- if(!authReady) return;
- payButton.textContent = currentUser
-  ? "PAY NOW"
-  : "LOGIN / SIGN UP TO CONTINUE";
+function goToLogin(){
+ location.href="auth.html?return=checkout";
 }
 
 ["joinBtn","sideJoin","sideMembership","profileBtn","sideProfile"].forEach(id=>{
  document.getElementById(id)?.addEventListener("click",event=>{
   event.preventDefault();
-  openModal();
+  goToLogin();
  });
 });
 
-document.getElementById("closeModal").addEventListener("click",closeModal);
-
+document.getElementById("closeModal").addEventListener("click",closeJoin);
 modal.addEventListener("click",event=>{
- if(event.target===modal) closeModal();
+ if(event.target===modal)closeJoin();
 });
 
 async function loadSubscriptionSettings(){
@@ -270,64 +264,64 @@ async function loadSubscriptionSettings(){
   document.querySelector(".member-pill").textContent=
    `✦ PREMIUM MEMBERSHIP · ₹${subscriptionPrice}`;
 
-  document.getElementById("joinBtn").textContent=
-   `JOIN ₹${subscriptionPrice}`;
-
-  document.getElementById("sideJoin").textContent=
-   `Join for ₹${subscriptionPrice}`;
+  document.getElementById("joinBtn").textContent=`JOIN ₹${subscriptionPrice}`;
+  document.getElementById("sideJoin").textContent=`Join for ₹${subscriptionPrice}`;
 
   if(!subscriptionEnabled){
    payButton.disabled=true;
    payButton.textContent="MEMBERSHIP UNAVAILABLE";
-   paymentMessage.textContent="Membership is currently unavailable.";
   }
  }catch(error){
-  console.error("Subscription settings error:",error);
+  console.error("Settings error:",error);
  }
 }
 
-/* Login status */
+/* Firebase login state */
 onAuthStateChanged(auth,user=>{
  currentUser=user;
  authReady=true;
- updateJoinButton();
 
  const params=new URLSearchParams(location.search);
 
  if(params.get("checkout")==="1"){
-  openModal();
-
-  if(user){
-   paymentMessage.textContent="Login successful. You can continue to payment.";
-  }else{
+  if(!user){
    location.replace("auth.html?return=checkout");
+   return;
   }
+
+  openJoin();
+  payButton.textContent="PAY NOW";
+  paymentMessage.textContent="Account verified. Continue to payment.";
+ }else if(user){
+  payButton.textContent="PAY NOW";
+ }else{
+  payButton.textContent="LOGIN / CREATE ACCOUNT";
  }
 });
 
-/* Login then payment */
+/* Only logged-in customer can create payment */
 payButton.addEventListener("click",async()=>{
- if(!subscriptionEnabled){
-  paymentMessage.textContent="Membership is currently unavailable.";
-  return;
- }
-
  if(!authReady){
   paymentMessage.textContent="Please wait...";
   return;
  }
 
  if(!currentUser){
-  location.href="auth.html?return=checkout";
+  goToLogin();
   return;
  }
 
- if(checkoutStarted) return;
- checkoutStarted=true;
+ if(!subscriptionEnabled){
+  paymentMessage.textContent="Membership is unavailable.";
+  return;
+ }
+
+ if(paymentBusy)return;
+ paymentBusy=true;
 
  payButton.disabled=true;
  payButton.textContent="CONNECTING...";
- paymentMessage.textContent="Creating secure payment. Please wait...";
+ paymentMessage.textContent="Creating secure payment...";
 
  try{
   const idToken=await currentUser.getIdToken(true);
@@ -357,26 +351,22 @@ payButton.addEventListener("click",async()=>{
    result.paymentUrl||
    result.data?.paymentUrl;
 
-  if(!cashierUrl){
-   console.error("Worker response:",result);
-   throw new Error("Payment link was not returned by the server.");
-  }
+  if(!cashierUrl)throw new Error("Payment link was not returned.");
 
   const paymentUrl=new URL(cashierUrl);
 
   if(paymentUrl.protocol!=="https:"){
-   throw new Error("Invalid payment URL received.");
+   throw new Error("Invalid payment URL.");
   }
 
-  paymentMessage.textContent="Opening SilkPay...";
   location.assign(paymentUrl.href);
 
  }catch(error){
   console.error("Payment error:",error);
-  paymentMessage.textContent=error.message||"Unable to start payment.";
+  paymentMessage.textContent=error.message||"Payment failed. Try again.";
   payButton.disabled=false;
   payButton.textContent="PAY NOW";
-  checkoutStarted=false;
+  paymentBusy=false;
  }
 });
 
@@ -384,7 +374,7 @@ payButton.addEventListener("click",async()=>{
 function makeCard(video){
  const card=document.createElement("article");
  card.className="video-card";
- card.dataset.title=video.title||"";
+ card.dataset.title=video.title||video.name||"";
  card.dataset.creator=video.creatorName||"XPLAYHUB";
  card.dataset.quality=video.quality||"HD";
  card.dataset.category=video.category||"";
@@ -447,6 +437,7 @@ function update(){
 
  [...grid.children].forEach(card=>{
   const searchText=(card.dataset.title+" "+card.dataset.creator).toLowerCase();
+
   const matchesTerm=searchText.includes(term);
 
   const matchesCategory=
@@ -460,7 +451,7 @@ function update(){
 
   const visible=matchesTerm&&matchesCategory&&matchesQuality;
   card.style.display=visible?"":"none";
-  if(visible) shown++;
+  if(visible)shown++;
  });
 
  emptyState.style.display=shown?"none":"block";
@@ -502,7 +493,6 @@ async function loadPublishedVideos(){
   });
 
   renderVideos();
-
  }catch(error){
   console.error("Firebase videos error:",error);
   grid.innerHTML="";
