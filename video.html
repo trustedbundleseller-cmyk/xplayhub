@@ -16,7 +16,7 @@ header{height:65px;background:#181818;border-bottom:1px solid #292929;display:fl
 header a{color:#fff;text-decoration:none;background:#292929;padding:10px 17px;border-radius:7px}
 main{max-width:1150px;margin:28px auto;padding:0 18px}
 .player{width:100%;aspect-ratio:16/9;background:#050505;border:1px solid #333;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#aaa;text-align:center;overflow:hidden}
-.player video{width:100%;height:100%;object-fit:contain;background:#000}
+.player iframe{width:100%;height:100%;border:0;display:block;background:#000}
 .player-content{max-width:400px;padding:20px}
 .play{font-size:55px;color:#ff3030;margin-bottom:12px}
 .player p{font-size:14px;line-height:1.6}
@@ -38,20 +38,12 @@ h2{font-size:20px;margin-bottom:16px}
 .comments input{width:100%;padding:13px;background:#101010;border:1px solid #383838;border-radius:7px;color:#fff;margin:12px 0}
 .comments button{background:#ff3030;color:white;border:0;padding:11px 18px;border-radius:7px}
 .status{background:#1b1b1b;border:1px solid #333;padding:18px;border-radius:10px;color:#bbb;text-align:center;line-height:1.6}
-.related{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.related-card{background:#1b1b1b;border-radius:9px;overflow:hidden}
-.thumb{height:125px;background:#292929;display:flex;align-items:center;justify-content:center;color:#ff3030;font-size:30px}
-.related-card div:last-child{padding:13px}
-.related-card p{font-weight:bold;margin-bottom:7px}
-.related-card small{color:#999}
 footer{text-align:center;padding:28px;color:#777;border-top:1px solid #292929;margin-top:40px}
 @media(max-width:700px){
 header{padding:0 15px}
 .logo{font-size:21px}
 main{margin:18px auto;padding:0 12px}
 h1{font-size:20px}
-.related{grid-template-columns:repeat(2,1fr);gap:10px}
-.thumb{height:100px}
 .creator{padding:13px}
 }
 </style>
@@ -74,10 +66,6 @@ h1{font-size:20px}
 <strong>LOADING VIDEO...</strong>
 <p>Please wait while the video is loading.</p>
 </div>
-
-<video id="videoPlayer" controls playsinline preload="metadata" style="display:none">
-Your browser does not support HTML video.
-</video>
 </div>
 
 <h1 id="videoTitle">Loading video...</h1>
@@ -123,20 +111,24 @@ Related videos will appear here when more videos are published.
 <footer>© 2026 XPLAYHUB. All Rights Reserved.</footer>
 
 <script type="module">
+
 import { initializeApp }
 from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 
-import { getFirestore, doc, getDoc }
-from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import {
+getFirestore,
+doc,
+getDoc
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyA6DnFp7WklbuArXuVxPT80eIJdIz1FHEw",
-  authDomain: "xplayhub-f10db.firebaseapp.com",
-  projectId: "xplayhub-f10db",
-  storageBucket: "xplayhub-f10db.firebasestorage.app",
-  messagingSenderId: "343723805138",
-  appId: "1:343723805138:web:b06423ee59e5b03377600b",
-  measurementId: "G-HL3JFS2JR6"
+apiKey: "AIzaSyA6DnFp7WklbuArXuVxPT80eIJdIz1FHEw",
+authDomain: "xplayhub-f10db.firebaseapp.com",
+projectId: "xplayhub-f10db",
+storageBucket: "xplayhub-f10db.firebasestorage.app",
+messagingSenderId: "343723805138",
+appId: "1:343723805138:web:b06423ee59e5b03377600b",
+measurementId: "G-HL3JFS2JR6"
 };
 
 const app = initializeApp(firebaseConfig);
@@ -150,156 +142,185 @@ const metaElement = document.getElementById("videoMeta");
 const creatorElement = document.getElementById("creatorName");
 const avatarElement = document.getElementById("creatorAvatar");
 const descriptionElement = document.getElementById("videoDescription");
+const playerBox = document.getElementById("playerBox");
 const playerMessage = document.getElementById("playerMessage");
-const videoPlayer = document.getElementById("videoPlayer");
 const verifiedBadge = document.getElementById("verifiedBadge");
 
-function showPlayerMessage(title, message) {
-  videoPlayer.style.display = "none";
-  videoPlayer.removeAttribute("src");
-  videoPlayer.load();
+function showPlayerMessage(title,message) {
+playerBox.innerHTML = "";
 
-  playerMessage.style.display = "block";
-  playerMessage.innerHTML = "";
+const content = document.createElement("div");
+content.className = "player-content";
 
-  const heading = document.createElement("strong");
-  heading.textContent = title;
+const heading = document.createElement("strong");
+heading.textContent = title;
 
-  const paragraph = document.createElement("p");
-  paragraph.textContent = message;
-  paragraph.style.marginTop = "12px";
+const paragraph = document.createElement("p");
+paragraph.textContent = message;
+paragraph.style.marginTop = "12px";
 
-  playerMessage.appendChild(heading);
-  playerMessage.appendChild(paragraph);
+content.appendChild(heading);
+content.appendChild(paragraph);
+playerBox.appendChild(content);
 }
 
 function setVideoDetails(data) {
-  titleElement.textContent = data.title || "Untitled Video";
-  document.title = (data.title || "Video") + " | XPLAYHUB";
 
-  const creator = data.creatorName || "XPLAYHUB";
-  creatorElement.textContent = creator;
-  avatarElement.textContent = creator.charAt(0).toUpperCase();
+titleElement.textContent = data.title || "Untitled Video";
+document.title = (data.title || "Video") + " | XPLAYHUB";
 
-  descriptionElement.textContent =
-    data.description || "No description available.";
+const creator = data.creatorName || "XPLAYHUB";
 
-  const details = [];
+creatorElement.textContent = creator;
+avatarElement.textContent = creator.charAt(0).toUpperCase();
 
-  if (data.duration) details.push(data.duration);
-  if (data.quality) details.push(data.quality + " Video");
+descriptionElement.textContent =
+data.description || "No description available.";
 
-  details.push("XPLAYHUB");
+const details = [];
 
-  metaElement.textContent = details.join(" · ");
+if(data.duration) details.push(data.duration);
+if(data.quality) details.push(data.quality + " Video");
 
-  verifiedBadge.style.display =
-    data.creatorVerified === true ? "inline" : "none";
+details.push("XPLAYHUB");
+
+metaElement.textContent = details.join(" · ");
+
+verifiedBadge.style.display =
+data.creatorVerified === true ? "inline" : "none";
+}
+
+function playBunnyVideo(data) {
+
+const libraryId = String(data.bunnyLibraryId || "835066");
+const videoGuid = data.bunnyVideoId;
+
+if(!videoGuid) {
+showPlayerMessage(
+"VIDEO SOURCE MISSING",
+"Bunny Stream Video ID is missing from this video record."
+);
+return;
+}
+
+// Use Bunny Stream embed player.
+const iframe = document.createElement("iframe");
+
+iframe.src =
+"https://player.mediadelivery.net/embed/" +
+encodeURIComponent(libraryId) + "/" +
+encodeURIComponent(videoGuid);
+
+iframe.title = data.title || "XPLAYHUB Video";
+
+iframe.allow =
+"accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture;";
+
+iframe.allowFullscreen = true;
+iframe.loading = "eager";
+iframe.referrerPolicy = "origin";
+
+playerBox.innerHTML = "";
+playerBox.appendChild(iframe);
+
 }
 
 async function loadVideo() {
-  if (!videoId) {
-    titleElement.textContent = "Video not found";
-    descriptionElement.textContent = "No video ID was provided.";
-    showPlayerMessage(
-      "VIDEO UNAVAILABLE",
-      "Please return to the homepage and select a video."
-    );
-    return;
-  }
 
-  try {
-    const videoRef = doc(db, "videos", videoId);
-    const videoSnapshot = await getDoc(videoRef);
+if(!videoId) {
+titleElement.textContent = "Video not found";
+descriptionElement.textContent = "No video ID was provided.";
 
-    if (!videoSnapshot.exists()) {
-      titleElement.textContent = "Video not found";
-      descriptionElement.textContent = "This video does not exist.";
-      showPlayerMessage(
-        "VIDEO NOT FOUND",
-        "This video may have been removed."
-      );
-      return;
-    }
+showPlayerMessage(
+"VIDEO UNAVAILABLE",
+"Please return to the homepage and select a video."
+);
+return;
+}
 
-    const data = videoSnapshot.data();
+try {
 
-    if (data.published !== true) {
-      titleElement.textContent = "Video unavailable";
-      descriptionElement.textContent =
-        "This video is not currently available.";
-      showPlayerMessage(
-        "VIDEO UNAVAILABLE",
-        "This video has not been published or is no longer available."
-      );
-      return;
-    }
+const videoRef = doc(db,"videos",videoId);
+const videoSnapshot = await getDoc(videoRef);
 
-    setVideoDetails(data);
+if(!videoSnapshot.exists()) {
 
-    if (!data.videoUrl) {
-      showPlayerMessage(
-        "VIDEO SOURCE MISSING",
-        "The video file URL has not been added yet."
-      );
-      return;
-    }
+titleElement.textContent = "Video not found";
+descriptionElement.textContent = "This video does not exist.";
 
-    if (data.thumbnailUrl) {
-      videoPlayer.poster = data.thumbnailUrl;
-    }
+showPlayerMessage(
+"VIDEO NOT FOUND",
+"This video may have been removed."
+);
 
-    videoPlayer.src = data.videoUrl;
-    videoPlayer.style.display = "block";
-    playerMessage.style.display = "none";
-    videoPlayer.load();
+return;
+}
 
-    videoPlayer.addEventListener("error", () => {
-      showPlayerMessage(
-        "VIDEO PLAYBACK ERROR",
-        "The video could not be played. Please check the video hosting settings."
-      );
-    }, { once: true });
+const data = videoSnapshot.data();
 
-  } catch (error) {
-    console.error("Video loading error:", error);
+if(data.published !== true) {
 
-    titleElement.textContent = "Unable to load video";
-    descriptionElement.textContent =
-      "Please try again later.";
+titleElement.textContent = "Video unavailable";
+descriptionElement.textContent =
+"This video is not currently available.";
 
-    showPlayerMessage(
-      "CONNECTION ERROR",
-      "Could not load the video. Check your internet connection and Firebase settings."
-    );
-  }
+showPlayerMessage(
+"VIDEO UNAVAILABLE",
+"This video has not been published or is no longer available."
+);
+
+return;
+}
+
+setVideoDetails(data);
+playBunnyVideo(data);
+
+} catch(error) {
+
+console.error("Video loading error:",error);
+
+titleElement.textContent = "Unable to load video";
+descriptionElement.textContent = "Please try again later.";
+
+showPlayerMessage(
+"CONNECTION ERROR",
+"Could not load the video. Check your internet connection and Firebase settings."
+);
+
+}
+
 }
 
 window.likeVideo = function(button) {
-  const count = button.querySelector("span");
-  const liked = button.dataset.liked === "yes";
 
-  button.dataset.liked = liked ? "no" : "yes";
-  button.firstChild.textContent = liked ? "♡ Like " : "♥ Liked ";
-  count.textContent = liked ? "0" : "1";
+const count = button.querySelector("span");
+const liked = button.dataset.liked === "yes";
+
+button.dataset.liked = liked ? "no" : "yes";
+button.firstChild.textContent = liked ? "♡ Like " : "♥ Liked ";
+count.textContent = liked ? "0" : "1";
+
 };
 
 window.favoriteVideo = function(button) {
-  const saved = button.dataset.saved === "yes";
 
-  button.dataset.saved = saved ? "no" : "yes";
-  button.textContent = saved ? "☆ Favourite" : "★ Saved";
+const saved = button.dataset.saved === "yes";
+
+button.dataset.saved = saved ? "no" : "yes";
+button.textContent = saved ? "☆ Favourite" : "★ Saved";
+
 };
 
 window.subscribe = function() {
-  alert("Subscription and account system will be connected in the final setup.");
+alert("Subscription and account system will be connected in the final setup.");
 };
 
 window.reportVideo = function() {
-  alert("Report feature will be connected after backend setup.");
+alert("Report feature will be connected after backend setup.");
 };
 
 loadVideo();
+
 </script>
 
 </body>
