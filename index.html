@@ -3,539 +3,399 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090909">
-<title>XPLAYHUB - Premium Videos</title>
+<title>XPLAYHUB - Watch Videos</title>
 
 <style>
-:root{--bg:#090909;--panel:#151515;--line:#2b2b2b;--text:#f5f5f5;--muted:#999;--red:#ef3347}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
-button,input{font:inherit}
-button{cursor:pointer}
-.topbar{height:68px;display:flex;align-items:center;gap:22px;padding:0 4%;border-bottom:1px solid var(--line);position:sticky;top:0;background:#090909;z-index:20}
-.brand{display:flex;align-items:center;gap:10px;color:white;text-decoration:none;font-size:27px;font-weight:900}
-.brand-mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(145deg,#ff5363,#a90019);display:grid;place-items:center}
-.brand-mark:after{content:"";border-left:10px solid white;border-top:6px solid transparent;border-bottom:6px solid transparent}
-.brand-dot{color:var(--red)}
-.search{flex:1;max-width:620px;margin:auto;display:flex;background:#1b1b1b;border:1px solid #303030;border-radius:30px;overflow:hidden}
-.search input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:white;padding:12px 18px}
-.search button{width:52px;border:0;background:#292929;color:white}
-.actions{display:flex;align-items:center;gap:10px}
-.icon-btn{width:40px;height:40px;border:1px solid #303030;border-radius:50%;background:#181818;color:white}
-.join{border:0;border-radius:24px;background:var(--red);color:white;padding:12px 19px;font-weight:bold}
-.mobile-search{display:none}
-.layout{display:grid;grid-template-columns:220px minmax(0,1fr);max-width:1600px;margin:auto}
-.sidebar{padding:24px 16px;border-right:1px solid var(--line);min-height:calc(100vh - 68px)}
-.side-label{font-size:11px;color:#777;text-transform:uppercase;letter-spacing:1.5px;margin:8px 12px 13px}
-.side-link{display:flex;gap:13px;padding:12px;border-radius:9px;color:#ccc;text-decoration:none;font-size:14px;margin:3px 0}
-.side-link:hover,.side-link.active{background:#251316;color:white}
-.side-join{margin-top:25px;padding:17px;background:#211115;border:1px solid #52202a;border-radius:13px}
-.side-join p{font-size:12px;color:#aaa;line-height:1.5}
-.side-join button{width:100%;padding:10px;border:0;border-radius:8px;background:var(--red);color:white;font-weight:bold}
-main{padding:25px 3vw 70px;min-width:0}
-.welcome{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:4px 0 23px}
-.welcome h1{font-size:clamp(22px,3vw,31px);margin:0 0 6px}
-.welcome p{color:var(--muted);margin:0;font-size:13px}
-.member-pill{border:1px solid #52202a;background:#211115;color:#ff9aa5;border-radius:30px;padding:9px 14px;font-size:12px;font-weight:bold}
-.categories{display:flex;gap:9px;overflow:auto;padding:2px 0 20px;scrollbar-width:none}
-.cat{border:1px solid #303030;background:#171717;color:#ccc;padding:9px 16px;border-radius:22px;white-space:nowrap;font-size:13px}
-.cat.active,.cat:hover{background:var(--red);border-color:var(--red);color:white}
-.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px;gap:10px}
-.section-head h2{font-size:19px;margin:0}
-.filters{display:flex;gap:8px;flex-wrap:wrap}
-.filter{padding:7px 13px;border-radius:7px;border:1px solid #333;background:#171717;color:#bbb;font-size:12px}
-.filter.active{color:white;border-color:#9e2635;background:#31151a}
-.video-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 15px;margin-top:17px}
-.video-card{min-width:0;cursor:pointer}
-.video-card:hover .thumb{border-color:var(--red);transform:translateY(-2px)}
-.thumb{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:linear-gradient(135deg,#343434,#171717);border:1px solid #303030;display:grid;place-items:center;transition:.2s}
-.thumb img{position:absolute;width:100%;height:100%;inset:0;object-fit:cover}
-.thumb-symbol{position:relative;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#ffffff20;border:1px solid #ffffff55;color:white;font-size:19px;z-index:2}
-.duration{position:absolute;right:8px;bottom:8px;background:#000c;color:white;padding:4px 6px;border-radius:4px;font-size:10px;z-index:2}
-.quality{position:absolute;left:8px;top:8px;background:#d82d42;color:white;font-size:9px;font-weight:bold;padding:4px 6px;border-radius:4px;z-index:2}
-.video-info{display:flex;gap:9px;padding-top:10px}
-.mini-avatar{width:30px;height:30px;flex:0 0 30px;border-radius:50%;background:#383838;display:grid;place-items:center;color:#ddd;font-size:12px}
-.video-info h3{font-size:12px;line-height:1.4;margin:0 0 5px}
-.video-info p{font-size:10px;color:#929292;margin:0;line-height:1.5}
-.empty{display:none;color:#999;padding:35px 0;text-align:center;line-height:1.6;overflow-wrap:anywhere}
-footer{border-top:1px solid var(--line);padding:25px 4%;color:#777;font-size:11px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-.modal{position:fixed;inset:0;background:#000c;z-index:50;display:none;place-items:center;padding:20px}
-.modal.show{display:grid}
-.modal-box{width:min(440px,100%);background:#171717;border:1px solid #383838;border-radius:16px;padding:24px;position:relative}
-.modal-box p{color:#aaa;font-size:13px;line-height:1.6}
-.close{position:absolute;right:15px;top:12px;background:none;border:0;color:#aaa;font-size:23px}
-.modal-box input{width:100%;padding:13px;margin:8px 0;background:#0d0d0d;border:1px solid #393939;border-radius:8px;color:white}
-.modal-box .join{width:100%;margin-top:10px}
-#paymentMessage{font-size:12px;min-height:20px;color:#ff9aa5}
-@media(max-width:1100px){.video-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.layout{grid-template-columns:190px minmax(0,1fr)}}
-@media(max-width:760px){
-.topbar{height:59px;padding:0 14px;gap:12px}
-.brand{font-size:23px}.brand-mark{width:30px;height:30px}
-.topbar>.search{display:none}.actions{margin-left:auto}
-.join{padding:10px 13px;font-size:12px}
-.mobile-search{display:flex;margin:13px 0 4px}
-.layout{display:block}.sidebar{display:none}
-main{padding:17px 13px 50px}
-.welcome{margin-top:6px}.welcome h1{font-size:23px}
-.member-pill{font-size:10px;padding:8px 10px}
-.video-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 10px}
-.thumb{border-radius:7px}.video-info{gap:7px}
-.video-info h3{font-size:11px}.video-info p{font-size:9px}
+body{
+ margin:0;background:#090909;color:#fff;
+ font-family:Arial,sans-serif;
 }
-@media(max-width:380px){.member-pill{display:none}.brand{font-size:21px}}
+header{
+ background:#111;padding:16px;
+ display:flex;align-items:center;justify-content:space-between;
+ border-bottom:1px solid #292929;
+ position:sticky;top:0;z-index:10;
+}
+.logo{font-size:24px;font-weight:900;letter-spacing:1px}
+.logo span{color:#ed1c24}
+.join-top{
+ background:#e50914;color:#fff;border:0;
+ padding:11px 16px;border-radius:7px;font-weight:bold;
+}
+.hero{
+ padding:35px 18px;text-align:center;
+ background:linear-gradient(135deg,#210507,#090909 70%);
+}
+.hero h1{font-size:29px;margin:5px 0 12px}
+.hero p{color:#bbb;font-size:14px;line-height:1.6}
+.join-main{
+ background:#e50914;color:#fff;border:0;
+ padding:14px 28px;border-radius:7px;
+ font-size:15px;font-weight:bold;margin-top:12px;
+}
+.search-wrap{padding:18px}
+.search-wrap input{
+ width:100%;padding:14px;background:#171717;
+ border:1px solid #333;border-radius:8px;
+ color:white;font-size:15px;outline:none;
+}
+.section-title{padding:0 18px;font-size:20px}
+.grid{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:12px;padding:15px;
+}
+.video-card{
+ background:#171717;border:1px solid #292929;
+ border-radius:9px;overflow:hidden;cursor:pointer;
+}
+.thumb{
+ width:100%;aspect-ratio:16/10;object-fit:cover;
+ display:block;background:#222;
+}
+.video-info{padding:11px}
+.video-title{
+ font-size:14px;font-weight:bold;line-height:1.4;
+ margin:0 0 6px;
+}
+.video-desc{
+ color:#aaa;font-size:12px;line-height:1.4;
+}
+.empty{
+ text-align:center;color:#aaa;padding:35px 15px;
+ grid-column:1/-1;
+}
+footer{
+ padding:25px 15px;text-align:center;
+ color:#888;font-size:12px;border-top:1px solid #292929;
+ line-height:2;
+}
+footer a{color:#aaa;text-decoration:none;margin:0 5px}
+.modal{
+ display:none;position:fixed;inset:0;
+ background:#000d;z-index:30;
+ align-items:center;justify-content:center;padding:18px;
+}
+.modal-box{
+ width:100%;max-width:390px;background:#171717;
+ border:1px solid #333;border-radius:13px;
+ padding:23px;text-align:center;
+}
+.modal-box h2{margin:0 0 10px}
+.modal-box p{color:#bbb;font-size:14px;line-height:1.5}
+.price{font-size:32px;font-weight:bold;color:#ff3038;margin:15px}
+.pay-btn{
+ width:100%;padding:15px;border:0;border-radius:8px;
+ background:#e50914;color:white;font-weight:bold;
+ font-size:15px;margin-top:10px;
+}
+.close-btn{
+ width:100%;padding:12px;background:#292929;
+ color:#fff;border:0;border-radius:8px;margin-top:9px;
+}
+.status{font-size:13px;color:#ffb4b4;margin-top:12px;line-height:1.5}
+@media(min-width:700px){
+ .grid{grid-template-columns:repeat(4,minmax(0,1fr));padding:20px}
+ .hero{padding:55px}
+ .hero h1{font-size:38px}
+}
 </style>
 </head>
 
 <body>
 
-<header class="topbar">
-<a class="brand" href="index.html">
-<span class="brand-mark"></span>
-<span>XPLAYHUB<span class="brand-dot">.</span></span>
-</a>
-
-<form class="search" id="searchForm">
-<input id="searchInput" type="search" placeholder="Search videos..." aria-label="Search">
-<button aria-label="Search">⌕</button>
-</form>
-
-<div class="actions">
-<button class="icon-btn" id="profileBtn" aria-label="Profile">♙</button>
-<button class="join" id="joinBtn">JOIN ₹99</button>
-</div>
+<header>
+ <div class="logo">XPLAY<span>HUB</span></div>
+ <button class="join-top" id="topJoin">JOIN ₹99</button>
 </header>
 
-<div class="layout">
-<aside class="sidebar">
-<div class="side-label">Discover</div>
-<a class="side-link active" href="index.html">⌂ Home</a>
-<a class="side-link" href="#videos">▣ Videos</a>
-<a class="side-link" href="#videos" data-filter-link="Popular">♨ Popular</a>
-<a class="side-link" href="#videos" data-filter-link="4K">▤ 4K Videos</a>
-
-<div class="side-label" style="margin-top:28px">Your account</div>
-<a class="side-link" href="#" id="sideProfile">♙ My Profile</a>
-<a class="side-link" href="#" id="sideMembership">✦ Membership</a>
-
-<div class="side-join">
-<strong>Unlock XPLAYHUB Premium</strong>
-<p>Get access to members-only videos and premium collections.</p>
-<button id="sideJoin">Join for ₹99</button>
-</div>
-</aside>
-
-<main>
-<div class="mobile-search search">
-<input id="mobileSearchInput" type="search" placeholder="Search videos...">
-<button id="mobileSearchBtn" type="button">⌕</button>
-</div>
-
-<section class="welcome">
-<div>
-<h1>Discover Videos</h1>
-<p>Explore videos on XPLAYHUB.</p>
-</div>
-<div class="member-pill">✦ PREMIUM MEMBERSHIP · ₹99</div>
+<section class="hero">
+ <h1>Welcome to XPLAYHUB</h1>
+ <p>Explore videos and enjoy premium access with one membership.</p>
+ <button class="join-main" id="heroJoin">JOIN NOW ₹99</button>
 </section>
 
-<nav class="categories">
-<button class="cat active" data-category="All">All</button>
-<button class="cat" data-category="Popular">Popular</button>
-<button class="cat" data-category="Latest">Latest</button>
-<button class="cat" data-category="HD">HD</button>
-<button class="cat" data-category="4K">4K</button>
-<button class="cat" data-category="Premium">Premium</button>
-</nav>
+<div class="search-wrap">
+ <input id="searchInput" type="search" placeholder="Search videos...">
+</div>
 
-<section id="videos">
-<div class="section-head">
-<h2>Videos for You</h2>
-<div class="filters">
-<button class="filter active" data-quality="All">All</button>
-<button class="filter" data-quality="HD">HD</button>
-<button class="filter" data-quality="4K">4K</button>
-<button class="filter" data-quality="Premium">Premium</button>
-</div>
-</div>
-<div class="video-grid" id="videoGrid"></div>
-<div class="empty" id="emptyState">Loading videos...</div>
-</section>
-</main>
+<h2 class="section-title">Latest Videos</h2>
+
+<div class="grid" id="videoGrid">
+ <div class="empty">Loading videos...</div>
 </div>
 
 <footer>
-<span>© 2026 XPLAYHUB. All rights reserved.</span>
-<span>About · Contact · Privacy · Terms · Content Guidelines</span>
+ <div>
+  <a href="#">About</a> |
+  <a href="#">Contact</a> |
+  <a href="#">Privacy Policy</a> |
+  <a href="#">Terms</a>
+ </div>
+ © 2026 XPLAYHUB. All rights reserved.
 </footer>
 
-<div class="modal" id="membershipModal">
-<div class="modal-box">
-<button class="close" id="closeModal">×</button>
-<h2>Join XPLAYHUB Premium</h2>
-<p>Enter your email address to continue to secure payment. Membership gives access to published premium videos for 30 days after payment verification.</p>
-<h2 id="subscriptionPrice">₹99 / 30 Days</h2>
-<input type="email" id="paymentEmail" placeholder="Enter your email address" autocomplete="email">
-<button class="join" id="payNowBtn">PAY NOW</button>
-<p id="paymentMessage" aria-live="polite"></p>
-<p style="font-size:11px">Your subscription activates only after the payment provider confirms successful payment.</p>
-</div>
+<div class="modal" id="joinModal">
+ <div class="modal-box">
+  <h2>Join XPLAYHUB</h2>
+  <p>Get premium access to all published videos.</p>
+  <div class="price" id="priceText">₹99</div>
+  <p>Membership duration: 30 days</p>
+  <button class="pay-btn" id="payNowBtn">PAY NOW</button>
+  <div class="status" id="paymentStatus"></div>
+  <button class="close-btn" id="closeModal">CLOSE</button>
+ </div>
 </div>
 
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {initializeApp}
+ from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 
 import {
-  getFirestore, collection, getDocs, query, where, doc, getDoc
+ getFirestore,collection,query,where,getDocs,doc,getDoc
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
+import {
+ getAuth,onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
 const firebaseConfig = {
-  apiKey: "AIzaSyA6DnFp7WklbuArXuVxPT80eIJdIz1FHEw",
-  authDomain: "xplayhub-f10db.firebaseapp.com",
-  projectId: "xplayhub-f10db",
-  storageBucket: "xplayhub-f10db.firebasestorage.app",
-  messagingSenderId: "343723805138",
-  appId: "1:343723805138:web:b06423ee59e5b03377600b",
-  measurementId: "G-HL3JFS2JR6"
+ apiKey: "AIzaSyA6DnFp7WklbuArXuVxPT80eIJdIz1FHEw",
+ authDomain: "xplayhub-f10db.firebaseapp.com",
+ projectId: "xplayhub-f10db",
+ storageBucket: "xplayhub-f10db.firebasestorage.app",
+ messagingSenderId: "343723805138",
+ appId: "1:343723805138:web:b06423ee59e5b03377600b",
+ measurementId: "G-HL3JFS2JR6"
 };
 
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
+const auth = getAuth(app);
 
-/* Cloudflare Worker */
-const WORKER_URL = "https://xplayhub-upload.instantwin24.workers.dev";
+const WORKER_URL =
+ "https://xplayhub-upload.instantwin24.workers.dev";
 
 const grid = document.getElementById("videoGrid");
-const emptyState = document.getElementById("emptyState");
-const modal = document.getElementById("membershipModal");
-const emailInput = document.getElementById("paymentEmail");
+const searchInput = document.getElementById("searchInput");
+const modal = document.getElementById("joinModal");
+const statusBox = document.getElementById("paymentStatus");
 const payButton = document.getElementById("payNowBtn");
-const paymentMessage = document.getElementById("paymentMessage");
 
-let videos = [];
-let category = "All";
-let quality = "All";
-let term = "";
-let subscriptionEnabled = true;
+let allVideos = [];
 let subscriptionPrice = 99;
+let currentUser = null;
 
-function openModal() {
-  modal.classList.add("show");
-  paymentMessage.textContent = "";
+function escapeHTML(value){
+ return String(value ?? "").replace(/[&<>"']/g, char => ({
+  "&":"&amp;","<":"&lt;",">":"&gt;",
+  '"':"&quot;","'":"&#039;"
+ }[char]));
 }
 
-function closeModal() {
-  modal.classList.remove("show");
+function openJoin(){
+ modal.style.display = "flex";
+ statusBox.textContent = "";
 }
 
-["joinBtn","sideJoin","sideMembership","profileBtn","sideProfile"].forEach(id => {
-  document.getElementById(id)?.addEventListener("click", event => {
-    event.preventDefault();
-    openModal();
-  });
+function closeJoin(){
+ modal.style.display = "none";
+}
+
+document.getElementById("topJoin").addEventListener("click",openJoin);
+document.getElementById("heroJoin").addEventListener("click",openJoin);
+document.getElementById("closeModal").addEventListener("click",closeJoin);
+
+modal.addEventListener("click",event=>{
+ if(event.target === modal) closeJoin();
 });
 
-document.getElementById("closeModal").addEventListener("click", closeModal);
+async function loadSubscriptionSettings(){
+ try{
+  const snap = await getDoc(doc(db,"settings","subscription"));
 
-modal.addEventListener("click", event => {
-  if (event.target === modal) closeModal();
-});
+  if(snap.exists()){
+   const data = snap.data();
 
-/* Load Admin subscription settings */
-async function loadSubscriptionSettings() {
-  try {
-    const snap = await getDoc(doc(db, "settings", "subscription"));
-
-    if (snap.exists()) {
-      const settings = snap.data();
-      subscriptionPrice = Number(settings.price) || 99;
-      subscriptionEnabled = settings.enabled === true;
-    }
-
-    document.getElementById("subscriptionPrice").textContent =
-      `₹${subscriptionPrice} / 30 Days`;
-
-    document.querySelector(".member-pill").textContent =
-      `✦ PREMIUM MEMBERSHIP · ₹${subscriptionPrice}`;
-
-    document.getElementById("joinBtn").textContent =
-      `JOIN ₹${subscriptionPrice}`;
-
-    document.getElementById("sideJoin").textContent =
-      `Join for ₹${subscriptionPrice}`;
-
-    if (!subscriptionEnabled) {
-      payButton.disabled = true;
-      payButton.textContent = "MEMBERSHIP UNAVAILABLE";
-      payButton.style.opacity = ".5";
-      paymentMessage.textContent = "Membership is currently unavailable.";
-    }
-  } catch (error) {
-    console.error("Subscription settings error:", error);
-  }
-}
-
-/* Create payment through Cloudflare Worker */
-payButton.addEventListener("click", async () => {
-  const email = emailInput.value.trim().toLowerCase();
-
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    paymentMessage.textContent = "Please enter a valid email address.";
-    emailInput.focus();
+   if(data.enabled === false){
+    subscriptionPrice = Number(data.price || 99);
+    document.getElementById("priceText").textContent =
+      "Membership unavailable";
+    payButton.disabled = true;
+    payButton.textContent = "NOT AVAILABLE";
     return;
+   }
+
+   subscriptionPrice = Number(data.price || 99);
   }
 
-  if (!subscriptionEnabled) {
-    paymentMessage.textContent = "Membership is currently unavailable.";
-    return;
-  }
+  document.getElementById("priceText").textContent =
+   "₹" + subscriptionPrice;
+ }catch(error){
+  console.error("Subscription settings:",error);
+ }
+}
 
-  payButton.disabled = true;
-  payButton.textContent = "CONNECTING...";
-  paymentMessage.textContent = "Creating secure payment. Please wait...";
+function renderVideos(list){
+ grid.innerHTML = "";
 
-  try {
-    const response = await fetch(WORKER_URL + "/create-subscription-payment", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({ email })
-    });
+ if(!list.length){
+  grid.innerHTML =
+   '<div class="empty">No published videos available yet.</div>';
+  return;
+ }
 
-    const result = await response.json();
+ list.forEach(video=>{
+  const title = video.title || video.name || "Untitled Video";
+  const description = video.description || "";
+  const thumbnail = video.thumbnailUrl || video.thumbnail ||
+                    video.thumbnailURL || "";
 
-    if (!response.ok) {
-      throw new Error(result.error || result.message || "Payment request failed.");
-    }
-
-    const cashierUrl =
-      result.cashierUrl ||
-      result.data?.cashierUrl ||
-      result.paymentUrl ||
-      result.data?.paymentUrl;
-
-    if (!cashierUrl) {
-      console.error("Worker response:", result);
-      throw new Error("Payment link was not returned by the server.");
-    }
-
-    const paymentUrl = new URL(cashierUrl);
-
-    if (paymentUrl.protocol !== "https:") {
-      throw new Error("Invalid payment URL received.");
-    }
-
-    paymentMessage.textContent = "Opening SilkPay...";
-    window.location.assign(paymentUrl.href);
-
-  } catch (error) {
-    console.error("Payment error:", error);
-    paymentMessage.textContent =
-      error.message || "Unable to start payment. Please try again.";
-    payButton.disabled = false;
-    payButton.textContent = "PAY NOW";
-  }
-});
-
-/* Video cards */
-function makeCard(video) {
-  const card = document.createElement("article");
+  const card = document.createElement("div");
   card.className = "video-card";
-  card.dataset.title = video.title || "";
-  card.dataset.creator = video.creatorName || "XPLAYHUB";
-  card.dataset.quality = video.quality || "HD";
-  card.dataset.category = video.category || "";
 
-  const thumb = document.createElement("div");
-  thumb.className = "thumb";
+  card.innerHTML = `
+   <img class="thumb"
+    src="${escapeHTML(thumbnail)}"
+    alt="${escapeHTML(title)}"
+    loading="lazy"
+    onerror="this.style.display='none'">
+   <div class="video-info">
+    <div class="video-title">${escapeHTML(title)}</div>
+    <div class="video-desc">${escapeHTML(description)}</div>
+   </div>
+  `;
 
-  if (video.thumbnailUrl) {
-    const image = document.createElement("img");
-    image.src = video.thumbnailUrl;
-    image.alt = video.title || "Video thumbnail";
-    image.loading = "lazy";
-    image.onerror = () => image.remove();
-    thumb.appendChild(image);
+  card.addEventListener("click",()=>{
+   const videoId = video.id;
+   if(videoId){
+    location.href =
+     "video.html?id=" + encodeURIComponent(videoId);
+   }
+  });
+
+  grid.appendChild(card);
+ });
+}
+
+async function loadVideos(){
+ try{
+  const q = query(
+   collection(db,"videos"),
+   where("published","==",true)
+  );
+
+  const snapshot = await getDocs(q);
+
+  allVideos = snapshot.docs.map(item=>({
+   id:item.id,
+   ...item.data()
+  }));
+
+  renderVideos(allVideos);
+
+ }catch(error){
+  console.error("Video loading error:",error);
+  grid.innerHTML =
+   '<div class="empty">Unable to load videos. Please refresh.</div>';
+ }
+}
+
+searchInput.addEventListener("input",()=>{
+ const term = searchInput.value.trim().toLowerCase();
+
+ const filtered = allVideos.filter(video=>{
+  const title = String(video.title || video.name || "").toLowerCase();
+  const description = String(video.description || "").toLowerCase();
+
+  return title.includes(term) || description.includes(term);
+ });
+
+ renderVideos(filtered);
+});
+
+async function createPayment(){
+ if(!currentUser){
+  location.href = "auth.html?return=checkout";
+  return;
+ }
+
+ payButton.disabled = true;
+ payButton.textContent = "PLEASE WAIT...";
+ statusBox.textContent = "Connecting to secure payment...";
+
+ try{
+  const idToken = await currentUser.getIdToken(true);
+
+  const response = await fetch(
+   WORKER_URL + "/create-subscription-payment",
+   {
+    method:"POST",
+    headers:{
+     "Content-Type":"application/json",
+     "Authorization":"Bearer " + idToken
+    },
+    body:JSON.stringify({
+     uid:currentUser.uid,
+     email:currentUser.email,
+     amount:subscriptionPrice
+    })
+   }
+  );
+
+  const result = await response.json();
+
+  if(!response.ok){
+   throw new Error(
+    result.message || result.error || "Payment request failed."
+   );
   }
 
-  const badge = document.createElement("span");
-  badge.className = "quality";
-  badge.textContent = video.quality || "HD";
+  const cashierUrl =
+   result.cashierUrl ||
+   result.data?.cashierUrl ||
+   result.paymentUrl ||
+   result.data?.paymentUrl;
 
-  const play = document.createElement("span");
-  play.className = "thumb-symbol";
-  play.textContent = "▶";
-
-  const duration = document.createElement("span");
-  duration.className = "duration";
-  duration.textContent = video.duration || "";
-
-  thumb.append(badge, play, duration);
-
-  const info = document.createElement("div");
-  info.className = "video-info";
-
-  const avatar = document.createElement("div");
-  avatar.className = "mini-avatar";
-  avatar.textContent = (video.creatorName || "X").charAt(0).toUpperCase();
-
-  const text = document.createElement("div");
-  const title = document.createElement("h3");
-  title.textContent = video.title || "Untitled video";
-
-  const creator = document.createElement("p");
-  creator.textContent = video.creatorName || "XPLAYHUB";
-
-  text.append(title, creator);
-  info.append(avatar, text);
-  card.append(thumb, info);
-
-  card.addEventListener("click", () => {
-    window.location.href = "video.html?" +
-      new URLSearchParams({id: video.id}).toString();
-  });
-
-  return card;
-}
-
-function update() {
-  let shown = 0;
-
-  [...grid.children].forEach(card => {
-    const searchText =
-      (card.dataset.title + " " + card.dataset.creator).toLowerCase();
-
-    const matchesTerm = searchText.includes(term);
-
-    const matchesCategory =
-      category === "All" ||
-      card.dataset.category.toLowerCase() === category.toLowerCase() ||
-      card.dataset.quality.toLowerCase() === category.toLowerCase();
-
-    const matchesQuality =
-      quality === "All" ||
-      card.dataset.quality.toLowerCase() === quality.toLowerCase();
-
-    const visible = matchesTerm && matchesCategory && matchesQuality;
-    card.style.display = visible ? "" : "none";
-    if (visible) shown++;
-  });
-
-  emptyState.style.display = shown ? "none" : "block";
-
-  if (!shown) {
-    emptyState.textContent = videos.length
-      ? "No videos match your search."
-      : "No published videos available yet.";
+  if(!cashierUrl){
+   throw new Error(
+    result.message || "Payment link was not returned by the server."
+   );
   }
+
+  location.href = cashierUrl;
+
+ }catch(error){
+  console.error("Payment error:",error);
+  statusBox.textContent = error.message || "Payment failed. Please try again.";
+  payButton.disabled = false;
+  payButton.textContent = "PAY NOW";
+ }
 }
 
-function renderVideos() {
-  grid.innerHTML = "";
-  videos.forEach(video => grid.appendChild(makeCard(video)));
-  update();
-}
+payButton.addEventListener("click",createPayment);
 
-async function loadPublishedVideos() {
-  emptyState.style.display = "block";
-  emptyState.textContent = "Loading videos from XPLAYHUB...";
+onAuthStateChanged(auth,user=>{
+ currentUser = user;
 
-  try {
-    const publishedQuery = query(
-      collection(db, "videos"),
-      where("published", "==", true)
-    );
+ const params = new URLSearchParams(location.search);
 
-    const snapshot = await getDocs(publishedQuery);
-
-    videos = snapshot.docs.map(item => ({
-      id: item.id,
-      ...item.data()
-    }));
-
-    videos.sort((a, b) => {
-      const dateA = a.createdAt?.toMillis?.() || 0;
-      const dateB = b.createdAt?.toMillis?.() || 0;
-      return dateB - dateA;
-    });
-
-    renderVideos();
-  } catch (error) {
-    console.error("Firebase videos error:", error);
-    grid.innerHTML = "";
-    emptyState.style.display = "block";
-    emptyState.textContent =
-      "Firebase error: " + (error.code || error.message);
+ if(params.get("checkout") === "1"){
+  if(user){
+   openJoin();
+   statusBox.textContent = "You are logged in. Continue to payment.";
+  }else{
+   location.replace("auth.html?return=checkout");
   }
-}
-
-document.querySelectorAll(".cat").forEach(button => {
-  button.addEventListener("click", () => {
-    document.querySelectorAll(".cat").forEach(item =>
-      item.classList.remove("active")
-    );
-    button.classList.add("active");
-    category = button.dataset.category;
-    update();
-  });
+ }
 });
 
-document.querySelectorAll(".filter").forEach(button => {
-  button.addEventListener("click", () => {
-    document.querySelectorAll(".filter").forEach(item =>
-      item.classList.remove("active")
-    );
-    button.classList.add("active");
-    quality = button.dataset.quality;
-    update();
-  });
-});
-
-function setSearch(value) {
-  term = value.trim().toLowerCase();
-  document.getElementById("searchInput").value = value;
-  document.getElementById("mobileSearchInput").value = value;
-  update();
-}
-
-document.getElementById("searchForm").addEventListener("submit", event => {
-  event.preventDefault();
-  setSearch(document.getElementById("searchInput").value);
-});
-
-document.getElementById("searchInput").addEventListener("input", event => {
-  setSearch(event.target.value);
-});
-
-document.getElementById("mobileSearchBtn").addEventListener("click", () => {
-  setSearch(document.getElementById("mobileSearchInput").value);
-});
-
-document.getElementById("mobileSearchInput").addEventListener("keydown", event => {
-  if (event.key === "Enter") {
-    event.preventDefault();
-    setSearch(event.target.value);
-  }
-});
-
-document.querySelectorAll("[data-filter-link]").forEach(link => {
-  link.addEventListener("click", () => {
-    category = link.dataset.filterLink;
-
-    document.querySelectorAll(".cat").forEach(button => {
-      button.classList.toggle(
-        "active",
-        button.dataset.category === category
-      );
-    });
-
-    update();
-  });
-});
-
-loadSubscriptionSettings();
-loadPublishedVideos();
+await Promise.all([
+ loadSubscriptionSettings(),
+ loadVideos()
+]);
 </script>
 
 </body>
