@@ -1,15 +1,11 @@
+Add madi full code kodi&#x20;
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090909">
-<title>XPLAYHUB - Premium Videos</title>
 
-<style>
+\<!DOCTYPE html> \<html lang="en"> \<head> \<meta charset="UTF-8"> \<meta name="viewport" content="width=device-width, initial-scale=1"> \<meta name="theme-color" content="#090909"> \<title>XPLAYHUB - Premium Videos\</title>
+
+\<style>
 :root{--bg:#090909;--panel:#151515;--line:#2b2b2b;--text:#f5f5f5;--muted:#999;--red:#ef3347}
-*{box-sizing:border-box}
+\*{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
 button,input{font:inherit}
 button{cursor:pointer}
@@ -51,8 +47,8 @@ main{padding:25px 3vw 70px;min-width:0}
 .video-card{min-width:0;cursor:pointer}
 .video-card:hover .thumb{border-color:var(--red);transform:translateY(-2px)}
 .thumb{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:linear-gradient(135deg,#343434,#171717);border:1px solid #303030;display:grid;place-items:center;transition:.2s}
-.thumb img{position:absolute;width:100%;height:100%;inset:0;object-fit:cover;display:block}
-.thumb-symbol{position:relative;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#0008;border:1px solid #ffffff55;color:white;font-size:19px;z-index:2}
+.thumb img{position:absolute;width:100%;height:100%;inset:0;object-fit:cover}
+.thumb-symbol{position:relative;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#ffffff20;border:1px solid #ffffff55;color:white;font-size:19px;z-index:2}
 .duration{position:absolute;right:8px;bottom:8px;background:#000c;color:white;padding:4px 6px;border-radius:4px;font-size:10px;z-index:2}
 .quality{position:absolute;left:8px;top:8px;background:#d82d42;color:white;font-size:9px;font-weight:bold;padding:4px 6px;border-radius:4px;z-index:2}
 .video-info{display:flex;gap:9px;padding-top:10px}
@@ -84,144 +80,137 @@ main{padding:17px 13px 50px}
 .video-info h3{font-size:11px}.video-info p{font-size:9px}
 }
 @media(max-width:380px){.member-pill{display:none}.brand{font-size:21px}.actions{gap:4px}.sell{padding:9px 8px;font-size:9px}.join{padding:9px 9px;font-size:10px}}
-</style>
-</head>
+\</style>
+\</head>
 
-<body>
-<header class="topbar">
-<a class="brand" href="index.html">
-<span class="brand-mark"></span>
-<span>XPLAYHUB<span class="brand-dot">.</span></span>
-</a>
+\<body>
+\<header class="topbar">
+\<a class="brand" href="index.html">
+\<span class="brand-mark">\</span>
+\<span>XPLAYHUB\<span class="brand-dot">.\</span>\</span>
+\</a>
 
-<form class="search" id="searchForm">
-<input id="searchInput" type="search" placeholder="Search videos..." aria-label="Search">
-<button aria-label="Search">⌕</button>
-</form>
+\<form class="search" id="searchForm">
+\<input id="searchInput" type="search" placeholder="Search videos..." aria-label="Search">
+\<button aria-label="Search">⌕\</button>
+\</form>
 
-<div class="actions">
-<button class="icon-btn" id="profileBtn" aria-label="Profile">♙</button>
-<a class="join" id="joinBtn" href="https://t.me/xplayhubb" target="_blank" rel="noopener">JOIN ₹99</a>
-<a class="sell" id="sellBtn" href="https://t.me/xplayhubb" target="_blank" rel="noopener">SELL YOUR VIDEOS</a>
-</div>
-</header>
+\<div class="actions">
+\<button class="icon-btn" id="profileBtn" aria-label="Profile">♙\</button>
+\<a class="join" id="joinBtn" href="[https://t.me/xplayhubb](https://t.me/xplayhubb)" target="\_blank" rel="noopener">JOIN ₹99\</a>
+\<a class="sell" id="sellBtn" href="[https://t.me/xplayhubb](https://t.me/xplayhubb)" target="\_blank" rel="noopener">SELL YOUR VIDEOS\</a>
+\</div>
+\</header>
 
-<div class="layout">
-<aside class="sidebar">
-<div class="side-label">Discover</div>
-<a class="side-link active" href="index.html">⌂ Home</a>
-<a class="side-link" href="#videos">▣ Videos</a>
-<a class="side-link" href="#videos" data-filter-link="Popular">♨ Popular</a>
-<a class="side-link" href="#videos" data-filter-link="4K">▤ 4K Videos</a>
+\<div class="layout">
+\<aside class="sidebar">
+\<div class="side-label">Discover\</div>
+\<a class="side-link active" href="index.html">⌂ Home\</a>
+\<a class="side-link" href="#videos">▣ Videos\</a>
+\<a class="side-link" href="#videos" data-filter-link="Popular">♨ Popular\</a>
+\<a class="side-link" href="#videos" data-filter-link="4K">▤ 4K Videos\</a>
 
-<div class="side-label" style="margin-top:28px">Your account</div>
-<a class="side-link" href="#" id="sideProfile">♙ My Profile</a>
-<a class="side-link" href="#" id="sideMembership">✦ Membership</a>
+\<div class="side-label" style="margin-top:28px">Your account\</div>
+\<a class="side-link" href="#" id="sideProfile">♙ My Profile\</a>
+\<a class="side-link" href="#" id="sideMembership">✦ Membership\</a>
 
-<div class="side-join">
-<strong>Unlock XPLAYHUB Premium</strong>
-<p>Get access to members-only videos and premium collections.</p>
-<button id="sideJoin">Join for ₹99</button>
-</div>
-</aside>
+\<div class="side-join">
+\<strong>Unlock XPLAYHUB Premium\</strong>
+\<p>Get access to members-only videos and premium collections.\</p>
+\<button id="sideJoin">Join for ₹99\</button>
+\</div>
+\</aside>
 
-<main>
-<div class="mobile-search search">
-<input id="mobileSearchInput" type="search" placeholder="Search videos...">
-<button id="mobileSearchBtn" type="button">⌕</button>
-</div>
+\<main>
+\<div class="mobile-search search">
+\<input id="mobileSearchInput" type="search" placeholder="Search videos...">
+\<button id="mobileSearchBtn" type="button">⌕\</button>
+\</div>
 
-<section class="welcome">
-<div>
-<h1>Discover Videos</h1>
-<p>Explore videos on XPLAYHUB.</p>
-</div>
-<div class="member-pill">✦ PREMIUM MEMBERSHIP · ₹99</div>
-</section>
+\<section class="welcome">
+\<div>
+\<h1>Discover Videos\</h1>
+\<p>Explore videos on XPLAYHUB.\</p>
+\</div>
+\<div class="member-pill">✦ PREMIUM MEMBERSHIP · ₹99\</div>
+\</section>
 
-<nav class="categories">
-<button class="cat active" data-category="All">All</button>
-<button class="cat" data-category="Popular">Popular</button>
-<button class="cat" data-category="Latest">Latest</button>
-<button class="cat" data-category="HD">HD</button>
-<button class="cat" data-category="4K">4K</button>
-<button class="cat" data-category="Premium">Premium</button>
-</nav>
+\<nav class="categories">
+\<button class="cat active" data-category="All">All\</button>
+\<button class="cat" data-category="Popular">Popular\</button>
+\<button class="cat" data-category="Latest">Latest\</button>
+\<button class="cat" data-category="HD">HD\</button>
+\<button class="cat" data-category="4K">4K\</button>
+\<button class="cat" data-category="Premium">Premium\</button>
+\</nav>
 
-<section id="videos">
-<div class="section-head">
-<h2>Videos for You</h2>
-<div class="filters">
-<button class="filter active" data-quality="All">All</button>
-<button class="filter" data-quality="HD">HD</button>
-<button class="filter" data-quality="4K">4K</button>
-<button class="filter" data-quality="Premium">Premium</button>
-</div>
-</div>
-<div class="video-grid" id="videoGrid"></div>
-<div class="empty" id="emptyState">Loading videos...</div>
-</section>
-</main>
-</div>
+\<section id="videos">
+\<div class="section-head">
+\<h2>Videos for You\</h2>
+\<div class="filters">
+\<button class="filter active" data-quality="All">All\</button>
+\<button class="filter" data-quality="HD">HD\</button>
+\<button class="filter" data-quality="4K">4K\</button>
+\<button class="filter" data-quality="Premium">Premium\</button>
+\</div>
+\</div>
+\<div class="video-grid" id="videoGrid">\</div>
+\<div class="empty" id="emptyState">Loading videos...\</div>
+\</section>
+\</main>
+\</div>
 
-<footer>
-<span>© 2026 XPLAYHUB. All rights reserved.</span>
-<span>About · Contact · Privacy · Terms · Content Guidelines</span>
-</footer>
+\<footer>
+\<span>© 2026 XPLAYHUB. All rights reserved.\</span>
+\<span>About · Contact · Privacy · Terms · Content Guidelines\</span>
+\</footer>
 
-<div class="modal" id="membershipModal">
-<div class="modal-box">
-<button class="close" id="closeModal">×</button>
-<h2>BUY SUBSCRIPTION</h2>
-<p id="subscriptionPrice">₹99 / 30 Days</p>
-<p>To get access to XPLAYHUB premium videos, contact XPLAYHUB Admin on Telegram.</p>
-<p>Send your registered account email to Admin. After payment verification, Admin will manually activate your 30-day membership.</p>
-<a class="join" href="https://t.me/xplayhubb" target="_blank" rel="noopener">CONTACT ADMIN ON TELEGRAM</a>
-<p style="font-size:11px">Membership is activated only after Admin verification.</p>
-</div>
-</div>
+\<!-- BUY SUBSCRIPTION MODAL -->
+\<div class="modal" id="membershipModal">
+\<div class="modal-box">
+\<button class="close" id="closeModal">×\</button>
+\<h2>BUY SUBSCRIPTION\</h2>
+\<p id="subscriptionPrice">₹99 / 30 Days\</p>
+\<p>To get access to XPLAYHUB premium videos, contact XPLAYHUB Admin on Telegram.\</p>
+\<p>Send your registered account email to Admin. After payment verification, Admin will manually activate your 30-day membership.\</p>
+\<a class="join" href="[https://t.me/xplayhubb](https://t.me/xplayhubb)" target="\_blank" rel="noopener">CONTACT ADMIN ON TELEGRAM\</a>
+\<p style="font-size:11px">Membership is activated only after Admin verification.\</p>
+\</div>
+\</div>
 
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-
-import {
-  getFirestore,
-  collection,
-  getDocs,
-  query,
-  where,
-  doc,
-  getDoc
-} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+\<script type="module">
+import { initializeApp } from "[https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js](https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js)";
 
 import {
-  getAuth,
-  onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+&#x20; getFirestore,
+&#x20; collection,
+&#x20; getDocs,
+&#x20; query,
+&#x20; where,
+&#x20; doc,
+&#x20; getDoc
+} from "[https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js](https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js)";
+
+import {
+&#x20; getAuth,
+&#x20; onAuthStateChanged
+} from "[https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js](https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js)";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyA6DnFp7WklbuArXuVxPT80eIJdIz1FHEw",
-  authDomain: "xplayhub-f10db.firebaseapp.com",
-  projectId: "xplayhub-f10db",
-  storageBucket: "xplayhub-f10db.firebasestorage.app",
-  messagingSenderId: "343723805138",
-  appId: "1:343723805138:web:b06423ee59e5b03377600b",
-  measurementId: "G-HL3JFS2JR6"
+&#x20; apiKey: "AIzaSyA6DnFp7WklbuArXuVxPT80eIJdIz1FHEw",
+&#x20; authDomain: "xplayhub-f10db.firebaseapp.com",
+&#x20; projectId: "xplayhub-f10db",
+&#x20; storageBucket: "xplayhub-f10db.firebasestorage.app",
+&#x20; messagingSenderId: "343723805138",
+&#x20; appId: "1:343723805138:web:b06423ee59e5b03377600b",
+&#x20; measurementId: "G-HL3JFS2JR6"
 };
 
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 const auth = getAuth(app);
 
-const TELEGRAM_URL = "https://t.me/xplayhubb";
-const BUNNY_LIBRARY_ID = "835066";
-
-/*
-  Bunny Stream thumbnail address.
-  This uses the standard Bunny Stream CDN thumbnail path.
-*/
-const BUNNY_CDN_HOST = `vz-${BUNNY_LIBRARY_ID}.b-cdn.net`;
-
+const TELEGRAM_URL = "[https://t.me/xplayhubb](https://t.me/xplayhubb)";
 const grid = document.getElementById("videoGrid");
 const emptyState = document.getElementById("emptyState");
 const modal = document.getElementById("membershipModal");
@@ -235,446 +224,355 @@ let currentUser = null;
 let authReady = false;
 
 function openJoin() {
-  modal.classList.add("show");
+&#x20; modal.classList.add("show");
 }
 
 function closeJoin() {
-  modal.classList.remove("show");
+&#x20; modal.classList.remove("show");
 }
 
 document.getElementById("closeModal").addEventListener("click", closeJoin);
 
 modal.addEventListener("click", event => {
-  if (event.target === modal) closeJoin();
+&#x20; if (event.target === modal) closeJoin();
 });
 
 document.getElementById("sideJoin").addEventListener("click", () => {
-  window.open(TELEGRAM_URL, "_blank", "noopener");
+&#x20; window\.open(TELEGRAM_URL, "\_blank", "noopener");
 });
 
 document.getElementById("sideMembership").addEventListener("click", event => {
-  event.preventDefault();
-  openJoin();
+&#x20; event.preventDefault();
+&#x20; openJoin();
 });
 
 function goToLogin() {
-  location.href = "auth.html";
+&#x20; location.href = "auth.html";
 }
 
 document.getElementById("profileBtn").addEventListener("click", goToLogin);
-
 document.getElementById("sideProfile").addEventListener("click", event => {
-  event.preventDefault();
-  goToLogin();
+&#x20; event.preventDefault();
+&#x20; goToLogin();
 });
 
-/* LOAD SUBSCRIPTION PRICE */
+/\* LOAD SUBSCRIPTION PRICE \*/
 async function loadSubscriptionSettings() {
-  try {
-    const snap = await getDoc(doc(db, "settings", "subscription"));
+&#x20; try {
+&#x20;   const snap = await getDoc(doc(db, "settings", "subscription"));
 
-    if (snap.exists()) {
-      const settings = snap.data();
-      subscriptionPrice = Number(settings.price) || 99;
-    }
+&#x20;   if (snap.exists()) {
+&#x20;     const settings = snap.data();
+&#x20;     subscriptionPrice = Number(settings.price) || 99;
+&#x20;   }
 
-    document.getElementById("subscriptionPrice").textContent =
-      `₹${subscriptionPrice} / 30 Days`;
+&#x20;   document.getElementById("subscriptionPrice").textContent =
+&#x20;     \`₹${subscriptionPrice} / 30 Days\`;
 
-    document.querySelector(".member-pill").textContent =
-      `✦ PREMIUM MEMBERSHIP · ₹${subscriptionPrice}`;
+&#x20;   document.querySelector(".member-pill").textContent =
+&#x20;     \`✦ PREMIUM MEMBERSHIP · ₹${subscriptionPrice}\`;
 
-    document.getElementById("joinBtn").textContent =
-      `JOIN ₹${subscriptionPrice}`;
+&#x20;   document.getElementById("joinBtn").textContent =
+&#x20;     \`JOIN ₹${subscriptionPrice}\`;
 
-    document.getElementById("sideJoin").textContent =
-      `Join for ₹${subscriptionPrice}`;
-
-  } catch (error) {
-    console.error("Subscription settings error:", error);
-  }
+&#x20;   document.getElementById("sideJoin").textContent =
+&#x20;     \`Join for ₹${subscriptionPrice}\`;
+&#x20; } catch (error) {
+&#x20;   console.error("Subscription settings error:", error);
+&#x20; }
 }
 
-/* AUTH STATE */
+/\* AUTH STATE \*/
 onAuthStateChanged(auth, user => {
-  currentUser = user;
-  authReady = true;
+&#x20; currentUser = user;
+&#x20; authReady = true;
 });
 
-/* MEMBERSHIP EXPIRY CHECK */
+/\* MEMBERSHIP EXPIRY CHECK \*/
 function getExpiryMillis(value) {
-  if (!value) return 0;
+&#x20; if (!value) return 0;
 
-  if (typeof value.toMillis === "function") {
-    return value.toMillis();
-  }
+&#x20; if (typeof value.toMillis === "function") {
+&#x20;   return value.toMillis();
+&#x20; }
 
-  if (typeof value.toDate === "function") {
-    return value.toDate().getTime();
-  }
+&#x20; if (typeof value.toDate === "function") {
+&#x20;   return value.toDate().getTime();
+&#x20; }
 
-  if (typeof value === "number") {
-    return value;
-  }
+&#x20; if (typeof value === "number") {
+&#x20;   return value;
+&#x20; }
 
-  const date = new Date(value);
-  return Number.isNaN(date.getTime()) ? 0 : date.getTime();
+&#x20; const date = new Date(value);
+&#x20; return Number.isNaN(date.getTime()) ? 0 : date.getTime();
 }
 
 async function hasActiveMembership() {
-  if (!currentUser) return false;
+&#x20; if (!currentUser) return false;
 
-  const userSnap = await getDoc(doc(db, "users", currentUser.uid));
+&#x20; const userSnap = await getDoc(doc(db, "users", currentUser.uid));
 
-  if (!userSnap.exists()) return false;
+&#x20; if (!userSnap.exists()) return false;
 
-  const userData = userSnap.data();
+&#x20; const userData = userSnap.data();
 
-  if (userData.membershipActive !== true) {
-    return false;
-  }
+&#x20; if (userData.membershipActive !== true) {
+&#x20;   return false;
+&#x20; }
 
-  const expiryTime = getExpiryMillis(userData.membershipExpiry);
+&#x20; const expiryTime = getExpiryMillis(userData.membershipExpiry);
 
-  return expiryTime > Date.now();
+&#x20; return expiryTime > Date.now();
 }
 
-/*
-  GET BUNNY VIDEO ID
-
-  Admin video documents may store the Bunny ID in different fields.
-  The Firestore document ID is used only as a last fallback.
-*/
-function getBunnyVideoId(video) {
-  return (
-    video.bunnyVideoId ||
-    video.bunnyId ||
-    video.videoGuid ||
-    video.guid ||
-    video.videoId ||
-    video.id ||
-    ""
-  );
-}
-
-/*
-  BUILD THUMBNAIL URLS
-
-  Uploaded custom thumbnail gets first priority.
-  If no custom thumbnail exists, try Bunny's automatic thumbnail.
-*/
-function getThumbnailCandidates(video) {
-  const urls = [];
-
-  const customThumbnail =
-    video.thumbnailUrl ||
-    video.thumbnailURL ||
-    video.thumbnail ||
-    video.coverImage ||
-    video.coverUrl ||
-    "";
-
-  if (customThumbnail) {
-    urls.push(customThumbnail);
-  }
-
-  const bunnyId = getBunnyVideoId(video);
-
-  if (bunnyId) {
-    urls.push(
-      `https://${BUNNY_CDN_HOST}/${encodeURIComponent(bunnyId)}/thumbnail.jpg`
-    );
-
-    urls.push(
-      `https://${BUNNY_CDN_HOST}/${encodeURIComponent(bunnyId)}/thumbnail.jpg?width=640`
-    );
-  }
-
-  return [...new Set(urls)];
-}
-
-/*
-  TRY THUMBNAILS ONE BY ONE.
-  If the custom image fails, automatically try Bunny thumbnail.
-*/
-function loadThumbnail(image, video, fallback) {
-  const candidates = getThumbnailCandidates(video);
-  let currentIndex = 0;
-
-  function tryNext() {
-    if (currentIndex >= candidates.length) {
-      image.remove();
-      fallback.style.display = "grid";
-      return;
-    }
-
-    const nextUrl = candidates[currentIndex++];
-    image.src = nextUrl;
-  }
-
-  image.onerror = tryNext;
-
-  image.onload = () => {
-    fallback.style.display = "none";
-  };
-
-  if (candidates.length) {
-    image.style.display = "block";
-    tryNext();
-  } else {
-    image.remove();
-    fallback.style.display = "grid";
-  }
-}
-
-/* VIDEO CARD */
+/\* VIDEO CARD \*/
 function makeCard(video) {
-  const card = document.createElement("article");
-  card.className = "video-card";
-  card.dataset.title = video.title || video.name || "";
-  card.dataset.creator = video.creatorName || "XPLAYHUB";
-  card.dataset.quality = video.quality || "HD";
-  card.dataset.category = video.category || "";
+&#x20; const card = document.createElement("article");
+&#x20; card.className = "video-card";
+&#x20; card.dataset.title = video.title || video.name || "";
+&#x20; card.dataset.creator = video.creatorName || "XPLAYHUB";
+&#x20; card.dataset.quality = video.quality || "HD";
+&#x20; card.dataset.category = video.category || "";
 
-  const thumb = document.createElement("div");
-  thumb.className = "thumb";
+&#x20; const thumb = document.createElement("div");
+&#x20; thumb.className = "thumb";
 
-  const image = document.createElement("img");
-  image.alt = video.title || "Video cover";
-  image.loading = "lazy";
+&#x20; const thumbnailUrl =
+&#x20;   video.thumbnailUrl ||
+&#x20;   video.thumbnail ||
+&#x20;   video.thumbnailURL ||
+&#x20;   "";
 
-  const fallback = document.createElement("span");
-  fallback.className = "thumb-symbol";
-  fallback.textContent = "▶";
-  fallback.style.display = "grid";
+&#x20; if (thumbnailUrl) {
+&#x20;   const image = document.createElement("img");
+&#x20;   image.src = thumbnailUrl;
+&#x20;   image.alt = video.title || "Video thumbnail";
+&#x20;   image.loading = "lazy";
+&#x20;   image.onerror = () => image.remove();
+&#x20;   thumb.appendChild(image);
+&#x20; }
 
-  thumb.appendChild(image);
-  thumb.appendChild(fallback);
+&#x20; const badge = document.createElement("span");
+&#x20; badge.className = "quality";
+&#x20; badge.textContent = video.quality || "HD";
 
-  loadThumbnail(image, video, fallback);
+&#x20; const play = document.createElement("span");
+&#x20; play.className = "thumb-symbol";
+&#x20; play.textContent = "▶";
 
-  const badge = document.createElement("span");
-  badge.className = "quality";
-  badge.textContent = video.quality || "HD";
+&#x20; const duration = document.createElement("span");
+&#x20; duration.className = "duration";
+&#x20; duration.textContent = video.duration || "";
 
-  const play = document.createElement("span");
-  play.className = "thumb-symbol";
-  play.textContent = "▶";
+&#x20; thumb.append(badge, play, duration);
 
-  const duration = document.createElement("span");
-  duration.className = "duration";
-  duration.textContent = video.duration || "";
+&#x20; const info = document.createElement("div");
+&#x20; info.className = "video-info";
 
-  thumb.append(badge, play, duration);
+&#x20; const avatar = document.createElement("div");
+&#x20; avatar.className = "mini-avatar";
+&#x20; avatar.textContent =
+&#x20;   (video.creatorName || "X").charAt(0).toUpperCase();
 
-  const info = document.createElement("div");
-  info.className = "video-info";
+&#x20; const text = document.createElement("div");
 
-  const avatar = document.createElement("div");
-  avatar.className = "mini-avatar";
-  avatar.textContent =
-    (video.creatorName || "X").charAt(0).toUpperCase();
+&#x20; const title = document.createElement("h3");
+&#x20; title.textContent = video.title || video.name || "Untitled video";
 
-  const text = document.createElement("div");
+&#x20; const creator = document.createElement("p");
+&#x20; creator.textContent = video.creatorName || "XPLAYHUB";
 
-  const title = document.createElement("h3");
-  title.textContent = video.title || video.name || "Untitled video";
+&#x20; text.append(title, creator);
+&#x20; info.append(avatar, text);
+&#x20; card.append(thumb, info);
 
-  const creator = document.createElement("p");
-  creator.textContent = video.creatorName || "XPLAYHUB";
+&#x20; /\* CLICK VIDEO: CHECK MEMBERSHIP FIRST \*/
+&#x20; card.addEventListener("click", async () => {
+&#x20;   if (!authReady) {
+&#x20;     openJoin();
+&#x20;     return;
+&#x20;   }
 
-  text.append(title, creator);
-  info.append(avatar, text);
-  card.append(thumb, info);
+&#x20;   if (!currentUser) {
+&#x20;     openJoin();
+&#x20;     return;
+&#x20;   }
 
-  /* CLICK VIDEO: CHECK MEMBERSHIP FIRST */
-  card.addEventListener("click", async () => {
-    if (!authReady) {
-      openJoin();
-      return;
-    }
+&#x20;   card.style.pointerEvents = "none";
 
-    if (!currentUser) {
-      openJoin();
-      return;
-    }
+&#x20;   try {
+&#x20;     const active = await hasActiveMembership();
 
-    card.style.pointerEvents = "none";
+&#x20;     if (active) {
+&#x20;       location.href = "video.html?" +
+&#x20;         new URLSearchParams({ id: video.id });
+&#x20;     } else {
+&#x20;       openJoin();
+&#x20;     }
+&#x20;   } catch (error) {
+&#x20;     console.error("Membership check error:", error);
+&#x20;     openJoin();
+&#x20;   } finally {
+&#x20;     card.style.pointerEvents = "";
+&#x20;   }
+&#x20; });
 
-    try {
-      const active = await hasActiveMembership();
-
-      if (active) {
-        location.href = "video.html?" +
-          new URLSearchParams({ id: video.id });
-      } else {
-        openJoin();
-      }
-
-    } catch (error) {
-      console.error("Membership check error:", error);
-      openJoin();
-
-    } finally {
-      card.style.pointerEvents = "";
-    }
-  });
-
-  return card;
+&#x20; return card;
 }
 
-/* SEARCH AND FILTER */
+/\* SEARCH AND FILTER \*/
 function update() {
-  let shown = 0;
+&#x20; let shown = 0;
 
-  [...grid.children].forEach(card => {
-    const searchText =
-      (card.dataset.title + " " + card.dataset.creator).toLowerCase();
+&#x20; [...grid.children].forEach(card => {
+&#x20;   const searchText =
+&#x20;     (card.dataset.title + " " + card.dataset.creator).toLowerCase();
 
-    const matchesTerm = searchText.includes(term);
+&#x20;   const matchesTerm = searchText.includes(term);
 
-    const matchesCategory =
-      category === "All" ||
-      card.dataset.category.toLowerCase() === category.toLowerCase() ||
-      card.dataset.quality.toLowerCase() === category.toLowerCase();
+&#x20;   const matchesCategory =
+&#x20;     category === "All" ||
+&#x20;     card.dataset.category.toLowerCase() === category.toLowerCase() ||
+&#x20;     card.dataset.quality.toLowerCase() === category.toLowerCase();
 
-    const matchesQuality =
-      quality === "All" ||
-      card.dataset.quality.toLowerCase() === quality.toLowerCase();
+&#x20;   const matchesQuality =
+&#x20;     quality === "All" ||
+&#x20;     card.dataset.quality.toLowerCase() === quality.toLowerCase();
 
-    const visible = matchesTerm && matchesCategory && matchesQuality;
+&#x20;   const visible = matchesTerm && matchesCategory && matchesQuality;
 
-    card.style.display = visible ? "" : "none";
+&#x20;   card.style.display = visible ? "" : "none";
 
-    if (visible) shown++;
-  });
+&#x20;   if (visible) shown++;
+&#x20; });
 
-  emptyState.style.display = shown ? "none" : "block";
+&#x20; emptyState.style.display = shown ? "none" : "block";
 
-  if (!shown) {
-    emptyState.textContent = videos.length
-      ? "No videos match your search."
-      : "No published videos available yet.";
-  }
+&#x20; if (!shown) {
+&#x20;   emptyState.textContent = videos.length
+&#x20;     ? "No videos match your search."
+&#x20;     : "No published videos available yet.";
+&#x20; }
 }
 
 function renderVideos() {
-  grid.innerHTML = "";
-  videos.forEach(video => grid.appendChild(makeCard(video)));
-  update();
+&#x20; grid.innerHTML = "";
+&#x20; videos.forEach(video => grid.appendChild(makeCard(video)));
+&#x20; update();
 }
 
-/* LOAD ADMIN PUBLISHED VIDEOS */
+/\* LOAD ADMIN PUBLISHED VIDEOS \*/
 async function loadPublishedVideos() {
-  emptyState.style.display = "block";
-  emptyState.textContent = "Loading videos from XPLAYHUB...";
+&#x20; emptyState.style.display = "block";
+&#x20; emptyState.textContent = "Loading videos from XPLAYHUB...";
 
-  try {
-    const publishedQuery = query(
-      collection(db, "videos"),
-      where("published", "==", true)
-    );
+&#x20; try {
+&#x20;   const publishedQuery = query(
+&#x20;     collection(db, "videos"),
+&#x20;     where("published", "==", true)
+&#x20;   );
 
-    const snapshot = await getDocs(publishedQuery);
+&#x20;   const snapshot = await getDocs(publishedQuery);
 
-    videos = snapshot.docs.map(item => ({
-      id: item.id,
-      ...item.data()
-    }));
+&#x20;   videos = snapshot.docs.map(item => ({
+&#x20;     id: item.id,
+&#x20;     ...item.data()
+&#x20;   }));
 
-    videos.sort((a, b) => {
-      const dateA = a.createdAt?.toMillis?.() || 0;
-      const dateB = b.createdAt?.toMillis?.() || 0;
-      return dateB - dateA;
-    });
+&#x20;   videos.sort((a, b) => {
+&#x20;     const dateA = a.createdAt?.toMillis?.() || 0;
+&#x20;     const dateB = b.createdAt?.toMillis?.() || 0;
+&#x20;     return dateB - dateA;
+&#x20;   });
 
-    renderVideos();
+&#x20;   renderVideos();
 
-  } catch (error) {
-    console.error("Firebase videos error:", error);
-    grid.innerHTML = "";
-    emptyState.style.display = "block";
-    emptyState.textContent =
-      "Firebase error: " + (error.code || error.message);
-  }
+&#x20; } catch (error) {
+&#x20;   console.error("Firebase videos error:", error);
+&#x20;   grid.innerHTML = "";
+&#x20;   emptyState.style.display = "block";
+&#x20;   emptyState.textContent =
+&#x20;     "Firebase error: " + (error.code || error.message);
+&#x20; }
 }
 
-/* CATEGORY BUTTONS */
+/\* CATEGORY BUTTONS \*/
 document.querySelectorAll(".cat").forEach(button => {
-  button.addEventListener("click", () => {
-    document.querySelectorAll(".cat").forEach(item =>
-      item.classList.remove("active")
-    );
+&#x20; button.addEventListener("click", () => {
+&#x20;   document.querySelectorAll(".cat").forEach(item =>
+&#x20;     item.classList.remove("active")
+&#x20;   );
 
-    button.classList.add("active");
-    category = button.dataset.category;
-    update();
-  });
+&#x20;   button.classList.add("active");
+&#x20;   category = button.dataset.category;
+&#x20;   update();
+&#x20; });
 });
 
-/* QUALITY FILTERS */
+/\* QUALITY FILTERS \*/
 document.querySelectorAll(".filter").forEach(button => {
-  button.addEventListener("click", () => {
-    document.querySelectorAll(".filter").forEach(item =>
-      item.classList.remove("active")
-    );
+&#x20; button.addEventListener("click", () => {
+&#x20;   document.querySelectorAll(".filter").forEach(item =>
+&#x20;     item.classList.remove("active")
+&#x20;   );
 
-    button.classList.add("active");
-    quality = button.dataset.quality;
-    update();
-  });
+&#x20;   button.classList.add("active");
+&#x20;   quality = button.dataset.quality;
+&#x20;   update();
+&#x20; });
 });
 
-/* SEARCH */
+/\* SEARCH \*/
 function setSearch(value) {
-  term = value.trim().toLowerCase();
+&#x20; term = value.trim().toLowerCase();
 
-  document.getElementById("searchInput").value = value;
-  document.getElementById("mobileSearchInput").value = value;
+&#x20; document.getElementById("searchInput").value = value;
+&#x20; document.getElementById("mobileSearchInput").value = value;
 
-  update();
+&#x20; update();
 }
 
 document.getElementById("searchForm").addEventListener("submit", event => {
-  event.preventDefault();
-  setSearch(document.getElementById("searchInput").value);
+&#x20; event.preventDefault();
+&#x20; setSearch(document.getElementById("searchInput").value);
 });
 
 document.getElementById("searchInput").addEventListener("input", event => {
-  setSearch(event.target.value);
+&#x20; setSearch(event.target.value);
 });
 
 document.getElementById("mobileSearchBtn").addEventListener("click", () => {
-  setSearch(document.getElementById("mobileSearchInput").value);
+&#x20; setSearch(document.getElementById("mobileSearchInput").value);
 });
 
 document.getElementById("mobileSearchInput").addEventListener("keydown", event => {
-  if (event.key === "Enter") {
-    event.preventDefault();
-    setSearch(event.target.value);
-  }
+&#x20; if (event.key === "Enter") {
+&#x20;   event.preventDefault();
+&#x20;   setSearch(event.target.value);
+&#x20; }
 });
 
-/* SIDEBAR CATEGORY LINKS */
+/\* SIDEBAR CATEGORY LINKS \*/
 document.querySelectorAll("[data-filter-link]").forEach(link => {
-  link.addEventListener("click", () => {
-    category = link.dataset.filterLink;
+&#x20; link.addEventListener("click", () => {
+&#x20;   category = link.dataset.filterLink;
 
-    document.querySelectorAll(".cat").forEach(button => {
-      button.classList.toggle(
-        "active",
-        button.dataset.category === category
-      );
-    });
+&#x20;   document.querySelectorAll(".cat").forEach(button => {
+&#x20;     button.classList.toggle(
+&#x20;       "active",
+&#x20;       button.dataset.category === category
+&#x20;     );
+&#x20;   });
 
-    update();
-  });
+&#x20;   update();
+&#x20; });
 });
 
-/* START */
+/\* START \*/
 loadSubscriptionSettings();
 loadPublishedVideos();
-</script>
+\</script>
 
-</body>
-</html>
+\</body>
+\</html>
