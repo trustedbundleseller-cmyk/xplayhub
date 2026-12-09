@@ -21,9 +21,10 @@ button{cursor:pointer}
 .search{flex:1;max-width:620px;margin:auto;display:flex;background:#1b1b1b;border:1px solid #303030;border-radius:30px;overflow:hidden}
 .search input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:white;padding:12px 18px}
 .search button{width:52px;border:0;background:#292929;color:white}
-.actions{display:flex;align-items:center;gap:10px}
+.actions{display:flex;align-items:center;gap:8px}
 .icon-btn{width:40px;height:40px;border:1px solid #303030;border-radius:50%;background:#181818;color:white}
-.join{border:0;border-radius:24px;background:var(--red);color:white;padding:12px 19px;font-weight:bold}
+.join{border:0;border-radius:24px;background:var(--red);color:white;padding:12px 19px;font-weight:bold;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.sell{border:0;border-radius:24px;background:#159447;color:white;padding:12px 15px;font-weight:bold;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
 .mobile-search{display:none}
 .layout{display:grid;grid-template-columns:220px minmax(0,1fr);max-width:1600px;margin:auto}
 .sidebar{padding:24px 16px;border-right:1px solid var(--line);min-height:calc(100vh - 68px)}
@@ -66,22 +67,13 @@ footer{border-top:1px solid var(--line);padding:25px 4%;color:#777;font-size:11p
 .modal-box p{color:#aaa;font-size:13px;line-height:1.6}
 .close{position:absolute;right:15px;top:12px;background:none;border:0;color:#aaa;font-size:23px}
 .modal-box .join{width:100%;margin-top:10px}
-#paymentMessage{font-size:12px;min-height:20px;color:#ff9aa5;overflow-wrap:anywhere}
-.payment-field{display:block;width:100%;padding:13px;margin:10px 0;background:#0b0b0b;border:1px solid #3b3b3b;border-radius:8px;color:white}
-.payment-label{display:block;color:#ddd;font-size:12px;margin-top:15px}
-.qr-box{text-align:center;background:#fff;border-radius:12px;padding:12px;margin:15px auto;width:210px;max-width:100%}
-.qr-box img{width:100%;display:block;object-fit:contain}
-.upi-details{background:#242424;border:1px solid #393939;border-radius:9px;padding:13px;margin:12px 0;font-size:13px;line-height:1.8;overflow-wrap:anywhere}
-.copy-btn{background:#333;color:white;border:1px solid #555;border-radius:6px;padding:6px 10px;font-size:11px;margin-left:7px}
-.pay-instructions{background:#211115;border:1px solid #52202a;border-radius:9px;padding:12px;font-size:12px;color:#ffc1c8;line-height:1.7}
-.status-box{background:#202020;border:1px solid #444;border-radius:9px;padding:12px;margin-top:13px;font-size:12px;color:#ddd;line-height:1.7}
-.status-pending{color:#ffd47c}
 @media(max-width:1100px){.video-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.layout{grid-template-columns:190px minmax(0,1fr)}}
 @media(max-width:760px){
-.topbar{height:59px;padding:0 14px;gap:12px}
+.topbar{height:59px;padding:0 10px;gap:9px}
 .brand{font-size:23px}.brand-mark{width:30px;height:30px}
-.topbar>.search{display:none}.actions{margin-left:auto}
-.join{padding:10px 13px;font-size:12px}
+.topbar>.search{display:none}.actions{margin-left:auto;gap:6px}
+.join{padding:10px 11px;font-size:11px}
+.sell{padding:10px 10px;font-size:10px}
 .mobile-search{display:flex;margin:13px 0 4px}
 .layout{display:block}.sidebar{display:none}
 main{padding:17px 13px 50px}
@@ -91,7 +83,7 @@ main{padding:17px 13px 50px}
 .thumb{border-radius:7px}.video-info{gap:7px}
 .video-info h3{font-size:11px}.video-info p{font-size:9px}
 }
-@media(max-width:380px){.member-pill{display:none}.brand{font-size:21px}}
+@media(max-width:380px){.member-pill{display:none}.brand{font-size:21px}.actions{gap:4px}.sell{padding:9px 8px;font-size:9px}.join{padding:9px 9px;font-size:10px}}
 </style>
 </head>
 
@@ -109,7 +101,8 @@ main{padding:17px 13px 50px}
 
 <div class="actions">
 <button class="icon-btn" id="profileBtn" aria-label="Profile">♙</button>
-<button class="join" id="joinBtn">JOIN ₹99</button>
+<a class="join" id="joinBtn" href="https://t.me/xplayhubb" target="_blank" rel="noopener">JOIN ₹99</a>
+<a class="sell" id="sellBtn" href="https://t.me/xplayhubb" target="_blank" rel="noopener">SELL YOUR VIDEOS</a>
 </div>
 </header>
 
@@ -176,51 +169,16 @@ main{padding:17px 13px 50px}
 <span>About · Contact · Privacy · Terms · Content Guidelines</span>
 </footer>
 
-<!-- MANUAL PAYMENT MODAL -->
+<!-- BUY SUBSCRIPTION MODAL -->
 <div class="modal" id="membershipModal">
 <div class="modal-box">
 <button class="close" id="closeModal">×</button>
-
-<h2>Join XPLAYHUB Premium</h2>
-<p>Pay using UPI and submit your payment details. Membership activates only after Admin verification.</p>
-
-<h2 id="subscriptionPrice">₹99 / 30 Days</h2>
-
-<div id="paymentFormArea">
-<div class="pay-instructions">
-1. Scan the QR code using any UPI app.<br>
-2. Pay the exact subscription amount.<br>
-3. Enter your UTR / Reference number.<br>
-4. Upload your payment screenshot and submit.
-</div>
-
-<div class="qr-box" id="qrBox" style="display:none">
-<img id="paymentQr" alt="UPI Payment QR">
-</div>
-
-<div class="upi-details" id="upiDetails">
-Loading UPI payment details...
-</div>
-
-<label class="payment-label" for="payerName">Your Full Name</label>
-<input class="payment-field" id="payerName" maxlength="80" placeholder="Enter your name">
-
-<label class="payment-label" for="payerPhone">10-digit Mobile Number</label>
-<input class="payment-field" id="payerPhone" type="tel" inputmode="numeric" maxlength="10" placeholder="Enter mobile number">
-
-<label class="payment-label" for="utrNumber">UTR / UPI Reference Number</label>
-<input class="payment-field" id="utrNumber" maxlength="40" placeholder="Enter transaction reference number">
-
-<label class="payment-label" for="paymentScreenshot">Payment Screenshot (PNG / JPG / WEBP)</label>
-<input class="payment-field" id="paymentScreenshot" type="file" accept="image/png,image/jpeg,image/webp">
-
-<button class="join" id="submitPaymentBtn" type="button">SUBMIT PAYMENT FOR VERIFICATION</button>
-</div>
-
-<div id="paymentMessage" aria-live="polite"></div>
-<div id="requestStatus" class="status-box" style="display:none"></div>
-
-<p style="font-size:11px">Payment is manually verified by XPLAYHUB Admin. Do not submit fake UTR numbers or screenshots.</p>
+<h2>BUY SUBSCRIPTION</h2>
+<p id="subscriptionPrice">₹99 / 30 Days</p>
+<p>To get access to XPLAYHUB premium videos, contact XPLAYHUB Admin on Telegram.</p>
+<p>Send your registered account email to Admin. After payment verification, Admin will manually activate your 30-day membership.</p>
+<a class="join" href="https://t.me/xplayhubb" target="_blank" rel="noopener">CONTACT ADMIN ON TELEGRAM</a>
+<p style="font-size:11px">Membership is activated only after Admin verification.</p>
 </div>
 </div>
 
@@ -234,23 +192,13 @@ import {
   query,
   where,
   doc,
-  getDoc,
-  setDoc,
-  addDoc,
-  serverTimestamp
+  getDoc
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 import {
   getAuth,
   onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-
-import {
-  getStorage,
-  ref,
-  uploadBytes,
-  getDownloadURL
-} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyA6DnFp7WklbuArXuVxPT80eIJdIz1FHEw",
@@ -265,55 +213,27 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 const auth = getAuth(app);
-const storage = getStorage(app);
 
+const TELEGRAM_URL = "https://t.me/xplayhubb";
 const grid = document.getElementById("videoGrid");
 const emptyState = document.getElementById("emptyState");
 const modal = document.getElementById("membershipModal");
-const payButton = document.getElementById("submitPaymentBtn");
-const paymentMessage = document.getElementById("paymentMessage");
 
 let videos = [];
 let category = "All";
 let quality = "All";
 let term = "";
-let subscriptionEnabled = true;
 let subscriptionPrice = 99;
 let currentUser = null;
 let authReady = false;
-let paymentBusy = false;
-let manualPaymentSettings = null;
-
-function setPaymentMessage(message, color = "#ff9aa5") {
-  paymentMessage.textContent = message;
-  paymentMessage.style.color = color;
-}
 
 function openJoin() {
   modal.classList.add("show");
-  setPaymentMessage("");
-  loadCustomerPaymentDetails();
 }
 
 function closeJoin() {
   modal.classList.remove("show");
 }
-
-function goToLogin() {
-  location.href = "auth.html?return=checkout";
-}
-
-["joinBtn", "sideJoin", "sideMembership", "profileBtn", "sideProfile"].forEach(id => {
-  document.getElementById(id)?.addEventListener("click", event => {
-    event.preventDefault();
-
-    if (currentUser) {
-      openJoin();
-    } else {
-      goToLogin();
-    }
-  });
-});
 
 document.getElementById("closeModal").addEventListener("click", closeJoin);
 
@@ -321,6 +241,26 @@ modal.addEventListener("click", event => {
   if (event.target === modal) closeJoin();
 });
 
+document.getElementById("sideJoin").addEventListener("click", () => {
+  window.open(TELEGRAM_URL, "_blank", "noopener");
+});
+
+document.getElementById("sideMembership").addEventListener("click", event => {
+  event.preventDefault();
+  openJoin();
+});
+
+function goToLogin() {
+  location.href = "auth.html";
+}
+
+document.getElementById("profileBtn").addEventListener("click", goToLogin);
+document.getElementById("sideProfile").addEventListener("click", event => {
+  event.preventDefault();
+  goToLogin();
+});
+
+/* LOAD SUBSCRIPTION PRICE */
 async function loadSubscriptionSettings() {
   try {
     const snap = await getDoc(doc(db, "settings", "subscription"));
@@ -328,7 +268,6 @@ async function loadSubscriptionSettings() {
     if (snap.exists()) {
       const settings = snap.data();
       subscriptionPrice = Number(settings.price) || 99;
-      subscriptionEnabled = settings.enabled === true;
     }
 
     document.getElementById("subscriptionPrice").textContent =
@@ -342,303 +281,56 @@ async function loadSubscriptionSettings() {
 
     document.getElementById("sideJoin").textContent =
       `Join for ₹${subscriptionPrice}`;
-
-    if (!subscriptionEnabled) {
-      payButton.disabled = true;
-      payButton.textContent = "MEMBERSHIP UNAVAILABLE";
-      setPaymentMessage("Membership is currently unavailable.");
-    }
   } catch (error) {
-    console.error("Settings error:", error);
+    console.error("Subscription settings error:", error);
   }
 }
 
-// LOAD ADMIN UPI QR AND DETAILS
-async function loadCustomerPaymentDetails() {
-  const upiDetails = document.getElementById("upiDetails");
-  const qrBox = document.getElementById("qrBox");
-  const qrImage = document.getElementById("paymentQr");
-
-  upiDetails.textContent = "Loading UPI payment details...";
-  qrBox.style.display = "none";
-
-  try {
-    const snap = await getDoc(doc(db, "settings", "manualPayment"));
-
-    if (!snap.exists()) {
-      manualPaymentSettings = null;
-      upiDetails.textContent = "Payment details are not configured yet. Please try again later.";
-      payButton.disabled = true;
-      return;
-    }
-
-    manualPaymentSettings = snap.data();
-
-    if (!manualPaymentSettings.upiId ||
-        !manualPaymentSettings.payeeName ||
-        !manualPaymentSettings.qrImageUrl) {
-      throw new Error("Admin payment settings are incomplete.");
-    }
-
-    qrImage.src = manualPaymentSettings.qrImageUrl;
-    qrImage.onerror = () => {
-      qrBox.style.display = "none";
-      setPaymentMessage("QR image could not load. Please contact support.");
-    };
-
-    qrBox.style.display = "block";
-
-    upiDetails.replaceChildren();
-
-    const payee = document.createElement("div");
-    payee.textContent = "Payee Name: " + manualPaymentSettings.payeeName;
-
-    const upi = document.createElement("div");
-    upi.textContent = "UPI ID: " + manualPaymentSettings.upiId;
-
-    const copy = document.createElement("button");
-    copy.className = "copy-btn";
-    copy.type = "button";
-    copy.textContent = "COPY UPI ID";
-    copy.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(manualPaymentSettings.upiId);
-        copy.textContent = "COPIED";
-      } catch {
-        setPaymentMessage("Please copy the UPI ID manually: " + manualPaymentSettings.upiId);
-      }
-    });
-
-    const amount = document.createElement("div");
-    amount.textContent = "Amount to Pay: ₹" + subscriptionPrice;
-    amount.style.fontWeight = "bold";
-    amount.style.color = "#ff9aa5";
-
-    upiDetails.append(payee, upi, copy, amount);
-
-    payButton.disabled = !subscriptionEnabled;
-  } catch (error) {
-    console.error(error);
-    upiDetails.textContent = "Unable to load payment details: " + error.message;
-    payButton.disabled = true;
-  }
-}
-
-// AUTH STATE
-onAuthStateChanged(auth, async user => {
+/* AUTH STATE */
+onAuthStateChanged(auth, user => {
   currentUser = user;
   authReady = true;
-
-  const params = new URLSearchParams(location.search);
-
-  if (params.get("checkout") === "1") {
-    if (!user) {
-      location.replace("auth.html?return=checkout");
-      return;
-    }
-
-    openJoin();
-  }
-
-  if (user) {
-    try {
-      const userSnap = await getDoc(doc(db, "users", user.uid));
-      const profile = userSnap.exists() ? userSnap.data() : {};
-
-      document.getElementById("payerName").value =
-        profile.name || user.displayName || "";
-
-      document.getElementById("payerPhone").value =
-        profile.phone || "";
-    } catch (error) {
-      console.error("Profile load error:", error);
-    }
-  }
 });
 
-// CHECK EXISTING PAYMENT REQUESTS
-async function checkExistingRequests() {
-  if (!currentUser) return;
+/* MEMBERSHIP EXPIRY CHECK */
+function getExpiryMillis(value) {
+  if (!value) return 0;
 
-  try {
-    const requestsQuery = query(
-      collection(db, "paymentRequests"),
-      where("uid", "==", currentUser.uid)
-    );
-
-    const snapshot = await getDocs(requestsQuery);
-    const requests = snapshot.docs.map(item => ({
-      id: item.id,
-      ...item.data()
-    }));
-
-    requests.sort((a, b) =>
-      (b.createdAt?.toMillis?.() || 0) -
-      (a.createdAt?.toMillis?.() || 0)
-    );
-
-    const latest = requests[0];
-    const statusBox = document.getElementById("requestStatus");
-
-    if (latest && latest.status === "pending") {
-      statusBox.style.display = "block";
-      statusBox.innerHTML = "";
-
-      const title = document.createElement("strong");
-      title.className = "status-pending";
-      title.textContent = "PAYMENT UNDER REVIEW";
-
-      const detail = document.createElement("div");
-      detail.textContent = "Your payment request has been submitted. Please wait for Admin verification.";
-
-      statusBox.append(title, detail);
-    } else if (latest && latest.status === "rejected") {
-      statusBox.style.display = "block";
-      statusBox.textContent =
-        "Your previous payment request was rejected. Reason: " +
-        (latest.adminNote || "Please contact support.");
-    } else if (latest && latest.status === "approved") {
-      statusBox.style.display = "block";
-      statusBox.textContent =
-        "Your payment was approved. Check your membership status.";
-    }
-  } catch (error) {
-    console.error("Payment request status error:", error);
+  if (typeof value.toMillis === "function") {
+    return value.toMillis();
   }
+
+  if (typeof value.toDate === "function") {
+    return value.toDate().getTime();
+  }
+
+  if (typeof value === "number") {
+    return value;
+  }
+
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? 0 : date.getTime();
 }
 
-// SUBMIT MANUAL PAYMENT REQUEST
-payButton.addEventListener("click", async () => {
-  if (!authReady) {
-    setPaymentMessage("Please wait...");
-    return;
+async function hasActiveMembership() {
+  if (!currentUser) return false;
+
+  const userSnap = await getDoc(doc(db, "users", currentUser.uid));
+
+  if (!userSnap.exists()) return false;
+
+  const userData = userSnap.data();
+
+  if (userData.membershipActive !== true) {
+    return false;
   }
 
-  if (!currentUser) {
-    goToLogin();
-    return;
-  }
+  const expiryTime = getExpiryMillis(userData.membershipExpiry);
 
-  if (!subscriptionEnabled) {
-    setPaymentMessage("Membership is currently unavailable.");
-    return;
-  }
+  return expiryTime > Date.now();
+}
 
-  if (!manualPaymentSettings) {
-    await loadCustomerPaymentDetails();
-    if (!manualPaymentSettings) return;
-  }
-
-  if (paymentBusy) return;
-
-  const name = document.getElementById("payerName").value.trim();
-  const phone = document.getElementById("payerPhone").value.trim();
-  const utr = document.getElementById("utrNumber").value.trim();
-  const screenshot = document.getElementById("paymentScreenshot").files[0];
-
-  if (!name || name.length < 2) {
-    setPaymentMessage("Please enter your full name.");
-    return;
-  }
-
-  if (!/^[0-9]{10}$/.test(phone)) {
-    setPaymentMessage("Enter a valid 10-digit mobile number.");
-    return;
-  }
-
-  if (!/^[a-zA-Z0-9]{6,40}$/.test(utr)) {
-    setPaymentMessage("Enter a valid UTR / Reference number (6–40 letters or numbers).");
-    return;
-  }
-
-  if (!screenshot) {
-    setPaymentMessage("Please upload your payment screenshot.");
-    return;
-  }
-
-  if (!["image/png", "image/jpeg", "image/webp"].includes(screenshot.type)) {
-    setPaymentMessage("Only PNG, JPG or WEBP screenshots are allowed.");
-    return;
-  }
-
-  if (screenshot.size > 5 * 1024 * 1024) {
-    setPaymentMessage("Screenshot must be smaller than 5 MB.");
-    return;
-  }
-
-  paymentBusy = true;
-  payButton.disabled = true;
-  payButton.textContent = "SUBMITTING...";
-
-  try {
-    setPaymentMessage("Saving your customer details...");
-
-    const userRef = doc(db, "users", currentUser.uid);
-
-    await setDoc(userRef, {
-      uid: currentUser.uid,
-      name,
-      phone,
-      email: currentUser.email || "",
-      updatedAt: serverTimestamp()
-    }, { merge: true });
-
-    // Create a new request ID before uploading the screenshot.
-    const requestRef = doc(collection(db, "paymentRequests"));
-    const requestId = requestRef.id;
-
-    setPaymentMessage("Uploading payment screenshot...");
-
-    const screenshotRef = ref(
-      storage,
-      "payment-screenshots/" + currentUser.uid + "/" + requestId
-    );
-
-    await uploadBytes(screenshotRef, screenshot, {
-      contentType: screenshot.type
-    });
-
-    const screenshotUrl = await getDownloadURL(screenshotRef);
-
-    setPaymentMessage("Submitting payment request...");
-
-    await setDoc(requestRef, {
-      uid: currentUser.uid,
-      customerName: name,
-      customerEmail: currentUser.email || "",
-      customerPhone: phone,
-      amount: subscriptionPrice,
-      utr,
-      screenshotUrl,
-      status: "pending",
-      createdAt: serverTimestamp()
-    });
-
-    setPaymentMessage(
-      "Payment request submitted successfully. Admin will verify your payment.",
-      "#9be7b6"
-    );
-
-    document.getElementById("paymentScreenshot").value = "";
-    document.getElementById("utrNumber").value = "";
-
-    await checkExistingRequests();
-
-    payButton.textContent = "REQUEST SUBMITTED";
-  } catch (error) {
-    console.error("Manual payment submission error:", error);
-
-    setPaymentMessage(
-      "Submission failed: " + (error.message || "Please try again.")
-    );
-
-    payButton.disabled = false;
-    payButton.textContent = "SUBMIT PAYMENT FOR VERIFICATION";
-    paymentBusy = false;
-  }
-});
-
-// VIDEO CARDS
+/* VIDEO CARD */
 function makeCard(video) {
   const card = document.createElement("article");
   card.className = "video-card";
@@ -699,14 +391,41 @@ function makeCard(video) {
   info.append(avatar, text);
   card.append(thumb, info);
 
-  card.addEventListener("click", () => {
-    location.href = "video.html?" +
-      new URLSearchParams({ id: video.id });
+  /* CLICK VIDEO: CHECK MEMBERSHIP FIRST */
+  card.addEventListener("click", async () => {
+    if (!authReady) {
+      openJoin();
+      return;
+    }
+
+    if (!currentUser) {
+      openJoin();
+      return;
+    }
+
+    card.style.pointerEvents = "none";
+
+    try {
+      const active = await hasActiveMembership();
+
+      if (active) {
+        location.href = "video.html?" +
+          new URLSearchParams({ id: video.id });
+      } else {
+        openJoin();
+      }
+    } catch (error) {
+      console.error("Membership check error:", error);
+      openJoin();
+    } finally {
+      card.style.pointerEvents = "";
+    }
   });
 
   return card;
 }
 
+/* SEARCH AND FILTER */
 function update() {
   let shown = 0;
 
@@ -747,6 +466,7 @@ function renderVideos() {
   update();
 }
 
+/* LOAD ADMIN PUBLISHED VIDEOS */
 async function loadPublishedVideos() {
   emptyState.style.display = "block";
   emptyState.textContent = "Loading videos from XPLAYHUB...";
@@ -781,6 +501,7 @@ async function loadPublishedVideos() {
   }
 }
 
+/* CATEGORY BUTTONS */
 document.querySelectorAll(".cat").forEach(button => {
   button.addEventListener("click", () => {
     document.querySelectorAll(".cat").forEach(item =>
@@ -793,6 +514,7 @@ document.querySelectorAll(".cat").forEach(button => {
   });
 });
 
+/* QUALITY FILTERS */
 document.querySelectorAll(".filter").forEach(button => {
   button.addEventListener("click", () => {
     document.querySelectorAll(".filter").forEach(item =>
@@ -805,6 +527,7 @@ document.querySelectorAll(".filter").forEach(button => {
   });
 });
 
+/* SEARCH */
 function setSearch(value) {
   term = value.trim().toLowerCase();
 
@@ -834,6 +557,7 @@ document.getElementById("mobileSearchInput").addEventListener("keydown", event =
   }
 });
 
+/* SIDEBAR CATEGORY LINKS */
 document.querySelectorAll("[data-filter-link]").forEach(link => {
   link.addEventListener("click", () => {
     category = link.dataset.filterLink;
@@ -849,6 +573,7 @@ document.querySelectorAll("[data-filter-link]").forEach(link => {
   });
 });
 
+/* START */
 loadSubscriptionSettings();
 loadPublishedVideos();
 </script>
