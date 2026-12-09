@@ -10,117 +10,45 @@
 <style>
 *{box-sizing:border-box}
 body{
-  margin:0;
-  min-height:100vh;
-  background:#090909;
-  color:#fff;
-  font-family:Arial,sans-serif;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:20px;
+ margin:0;min-height:100vh;background:#090909;color:#fff;
+ font-family:Arial,sans-serif;display:flex;align-items:center;
+ justify-content:center;padding:20px;
 }
 .container{
-  width:100%;
-  max-width:420px;
-  background:#151515;
-  border:1px solid #292929;
-  border-radius:16px;
-  padding:25px;
-  box-shadow:0 10px 40px #0008;
+ width:100%;max-width:420px;background:#151515;
+ border:1px solid #292929;border-radius:16px;padding:25px;
+ box-shadow:0 10px 40px #0008;
 }
-.logo{
-  text-align:center;
-  font-size:27px;
-  font-weight:900;
-  letter-spacing:2px;
-  margin-bottom:8px;
-}
+.logo{text-align:center;font-size:27px;font-weight:900;letter-spacing:2px;margin-bottom:8px}
 .logo span{color:#ed1c24}
-.subtitle{
-  text-align:center;
-  color:#aaa;
-  font-size:13px;
-  margin-bottom:25px;
-}
-.tabs{
-  display:flex;
-  background:#090909;
-  border-radius:9px;
-  padding:4px;
-  margin-bottom:22px;
-}
+.subtitle{text-align:center;color:#aaa;font-size:13px;margin-bottom:25px}
+.tabs{display:flex;background:#090909;border-radius:9px;padding:4px;margin-bottom:22px}
 .tabs button{
-  width:50%;
-  border:0;
-  padding:12px;
-  color:#aaa;
-  background:transparent;
-  border-radius:7px;
-  font-weight:bold;
-  cursor:pointer;
+ width:50%;border:0;padding:12px;color:#aaa;background:transparent;
+ border-radius:7px;font-weight:bold;cursor:pointer;
 }
-.tabs button.active{
-  background:#e50914;
-  color:white;
-}
+.tabs button.active{background:#e50914;color:white}
 .field{margin-bottom:15px}
-label{
-  display:block;
-  font-size:13px;
-  color:#ccc;
-  margin-bottom:7px;
-}
+label{display:block;font-size:13px;color:#ccc;margin-bottom:7px}
 input{
-  width:100%;
-  padding:14px;
-  background:#090909;
-  border:1px solid #333;
-  border-radius:8px;
-  color:#fff;
-  font-size:15px;
-  outline:none;
+ width:100%;padding:14px;background:#090909;border:1px solid #333;
+ border-radius:8px;color:#fff;font-size:15px;outline:none;
 }
 input:focus{border-color:#ed1c24}
 .main-btn{
-  width:100%;
-  padding:15px;
-  border:0;
-  border-radius:8px;
-  background:#e50914;
-  color:#fff;
-  font-size:15px;
-  font-weight:bold;
-  cursor:pointer;
-  margin-top:5px;
+ width:100%;padding:15px;border:0;border-radius:8px;
+ background:#e50914;color:#fff;font-size:15px;font-weight:bold;
+ cursor:pointer;margin-top:5px;
 }
 .main-btn:disabled{opacity:.6}
-.forgot{
-  text-align:right;
-  margin:0 0 16px;
-  color:#ff5555;
-  font-size:13px;
-  cursor:pointer;
-}
+.forgot{text-align:right;margin:0 0 16px;color:#ff5555;font-size:13px;cursor:pointer}
 .message{
-  display:none;
-  padding:12px;
-  border-radius:7px;
-  margin-bottom:15px;
-  font-size:13px;
-  line-height:1.5;
-  overflow-wrap:anywhere;
+ display:none;padding:12px;border-radius:7px;margin-bottom:15px;
+ font-size:13px;line-height:1.5;overflow-wrap:anywhere;
 }
 .message.error{display:block;background:#481719;color:#ffb5b5}
 .message.success{display:block;background:#12351f;color:#aaffbd}
-.back{
-  display:block;
-  text-align:center;
-  margin-top:20px;
-  color:#aaa;
-  font-size:13px;
-  text-decoration:none;
-}
+.back{display:block;text-align:center;margin-top:20px;color:#aaa;font-size:13px;text-decoration:none}
 .hidden{display:none}
 </style>
 </head>
@@ -128,230 +56,256 @@ input:focus{border-color:#ed1c24}
 <body>
 <div class="container">
 
-  <div class="logo">XPLAY<span>HUB</span></div>
-  <div class="subtitle">Login or create your account to continue</div>
+ <div class="logo">XPLAY<span>HUB</span></div>
+ <div class="subtitle">Login or create your account to continue</div>
 
-  <div class="tabs">
-    <button id="loginTab" class="active" type="button">LOGIN</button>
-    <button id="signupTab" type="button">SIGN UP</button>
+ <div class="tabs">
+  <button id="loginTab" class="active" type="button">LOGIN</button>
+  <button id="signupTab" type="button">SIGN UP</button>
+ </div>
+
+ <div id="message" class="message"></div>
+
+ <form id="loginForm">
+  <div class="field">
+   <label>Email Address</label>
+   <input id="loginEmail" type="email" placeholder="Enter your email" required autocomplete="email">
   </div>
 
-  <div id="message" class="message"></div>
+  <div class="field">
+   <label>Password</label>
+   <input id="loginPassword" type="password" placeholder="Enter password" required autocomplete="current-password">
+  </div>
 
-  <form id="loginForm">
-    <div class="field">
-      <label>Email Address</label>
-      <input id="loginEmail" type="email" placeholder="Enter your email" required autocomplete="email">
-    </div>
+  <div class="forgot" id="forgotBtn">Forgot Password?</div>
+  <button class="main-btn" id="loginBtn" type="submit">LOGIN</button>
+ </form>
 
-    <div class="field">
-      <label>Password</label>
-      <input id="loginPassword" type="password" placeholder="Enter password" required autocomplete="current-password">
-    </div>
+ <form id="signupForm" class="hidden">
+  <div class="field">
+   <label>Full Name</label>
+   <input id="signupName" type="text" placeholder="Enter your name" required maxlength="60" autocomplete="name">
+  </div>
 
-    <div class="forgot" id="forgotBtn">Forgot Password?</div>
+  <div class="field">
+   <label>Mobile Number</label>
+   <input id="signupPhone" type="tel" placeholder="Enter 10-digit mobile number" required maxlength="10" minlength="10" pattern="[0-9]{10}" inputmode="numeric" autocomplete="tel">
+  </div>
 
-    <button class="main-btn" id="loginBtn" type="submit">LOGIN</button>
-  </form>
+  <div class="field">
+   <label>Email Address</label>
+   <input id="signupEmail" type="email" placeholder="Enter your email" required autocomplete="email">
+  </div>
 
-  <form id="signupForm" class="hidden">
-    <div class="field">
-      <label>Full Name</label>
-      <input id="signupName" type="text" placeholder="Enter your name" required maxlength="60" autocomplete="name">
-    </div>
+  <div class="field">
+   <label>Password</label>
+   <input id="signupPassword" type="password" placeholder="Minimum 6 characters" required minlength="6" autocomplete="new-password">
+  </div>
 
-    <div class="field">
-      <label>Email Address</label>
-      <input id="signupEmail" type="email" placeholder="Enter your email" required autocomplete="email">
-    </div>
+  <div class="field">
+   <label>Confirm Password</label>
+   <input id="confirmPassword" type="password" placeholder="Confirm password" required minlength="6" autocomplete="new-password">
+  </div>
 
-    <div class="field">
-      <label>Password</label>
-      <input id="signupPassword" type="password" placeholder="Minimum 6 characters" required minlength="6" autocomplete="new-password">
-    </div>
+  <button class="main-btn" id="signupBtn" type="submit">CREATE ACCOUNT</button>
+ </form>
 
-    <div class="field">
-      <label>Confirm Password</label>
-      <input id="confirmPassword" type="password" placeholder="Confirm password" required minlength="6" autocomplete="new-password">
-    </div>
-
-    <button class="main-btn" id="signupBtn" type="submit">CREATE ACCOUNT</button>
-  </form>
-
-  <a href="index.html" class="back">← Back to XPLAYHUB</a>
+ <a href="index.html" class="back">← Back to XPLAYHUB</a>
 </div>
 
 <script type="module">
-import { initializeApp }
+import {initializeApp}
 from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 
 import {
-  getAuth,
-  createUserWithEmailAndPassword,
-  signInWithEmailAndPassword,
-  sendPasswordResetEmail,
-  updateProfile,
-  onAuthStateChanged
-}
-from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+ getAuth,
+ createUserWithEmailAndPassword,
+ signInWithEmailAndPassword,
+ sendPasswordResetEmail,
+ updateProfile,
+ onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 
-const firebaseConfig = {
-  apiKey: "AIzaSyA6DnFp7WklbuArXuVxPT80eIJdIz1FHEw",
-  authDomain: "xplayhub-f10db.firebaseapp.com",
-  projectId: "xplayhub-f10db",
-  storageBucket: "xplayhub-f10db.firebasestorage.app",
-  messagingSenderId: "343723805138",
-  appId: "1:343723805138:web:b06423ee59e5b03377600b",
-  measurementId: "G-HL3JFS2JR6"
+import {
+ getFirestore,
+ doc,
+ setDoc,
+ getDoc,
+ serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const firebaseConfig={
+ apiKey:"AIzaSyA6DnFp7WklbuArXuVxPT80eIJdIz1FHEw",
+ authDomain:"xplayhub-f10db.firebaseapp.com",
+ projectId:"xplayhub-f10db",
+ storageBucket:"xplayhub-f10db.firebasestorage.app",
+ messagingSenderId:"343723805138",
+ appId:"1:343723805138:web:b06423ee59e5b03377600b",
+ measurementId:"G-HL3JFS2JR6"
 };
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
 
-const loginTab = document.getElementById("loginTab");
-const signupTab = document.getElementById("signupTab");
-const loginForm = document.getElementById("loginForm");
-const signupForm = document.getElementById("signupForm");
-const message = document.getElementById("message");
+const loginTab=document.getElementById("loginTab");
+const signupTab=document.getElementById("signupTab");
+const loginForm=document.getElementById("loginForm");
+const signupForm=document.getElementById("signupForm");
+const message=document.getElementById("message");
 
-const params = new URLSearchParams(location.search);
-const checkoutReturn = params.get("return") === "checkout";
+const params=new URLSearchParams(location.search);
+const checkoutReturn=params.get("return")==="checkout";
 
-function showMessage(text, type="error"){
-  message.textContent = text;
-  message.className = "message " + type;
+function showMessage(text,type="error"){
+ message.textContent=text;
+ message.className="message "+type;
 }
 
 function clearMessage(){
-  message.textContent = "";
-  message.className = "message";
+ message.textContent="";
+ message.className="message";
 }
 
 function switchTab(tab){
-  clearMessage();
-
-  const login = tab === "login";
-
-  loginTab.classList.toggle("active", login);
-  signupTab.classList.toggle("active", !login);
-
-  loginForm.classList.toggle("hidden", !login);
-  signupForm.classList.toggle("hidden", login);
+ clearMessage();
+ const login=tab==="login";
+ loginTab.classList.toggle("active",login);
+ signupTab.classList.toggle("active",!login);
+ loginForm.classList.toggle("hidden",!login);
+ signupForm.classList.toggle("hidden",login);
 }
 
-loginTab.addEventListener("click", () => switchTab("login"));
-signupTab.addEventListener("click", () => switchTab("signup"));
+loginTab.addEventListener("click",()=>switchTab("login"));
+signupTab.addEventListener("click",()=>switchTab("signup"));
 
 function friendlyError(error){
-  const errors = {
-    "auth/email-already-in-use":"This email is already registered. Please login.",
-    "auth/invalid-email":"Please enter a valid email address.",
-    "auth/weak-password":"Password must contain at least 6 characters.",
-    "auth/invalid-credential":"Incorrect email or password.",
-    "auth/user-not-found":"Account not found. Please sign up.",
-    "auth/wrong-password":"Incorrect password.",
-    "auth/too-many-requests":"Too many attempts. Please try again later.",
-    "auth/network-request-failed":"Network error. Check your internet connection."
-  };
-
-  return errors[error.code] || error.message || "Something went wrong. Please try again.";
+ const errors={
+  "auth/email-already-in-use":"This email is already registered. Please login.",
+  "auth/invalid-email":"Please enter a valid email address.",
+  "auth/weak-password":"Password must contain at least 6 characters.",
+  "auth/invalid-credential":"Incorrect email or password.",
+  "auth/user-not-found":"Account not found. Please sign up.",
+  "auth/wrong-password":"Incorrect password.",
+  "auth/too-many-requests":"Too many attempts. Please try again later.",
+  "auth/network-request-failed":"Network error. Check your internet connection.",
+  "permission-denied":"Firebase Firestore permission denied. Check your database rules."
+ };
+ return errors[error.code]||error.message||"Something went wrong. Please try again.";
 }
 
 function continueAfterLogin(){
-  location.replace(checkoutReturn ? "index.html?checkout=1" : "index.html");
+ location.replace(checkoutReturn?"index.html?checkout=1":"index.html");
 }
 
-// If the customer already has a valid session, continue.
-onAuthStateChanged(auth, user => {
-  if(user){
-    showMessage("Login successful. Continuing...", "success");
-    setTimeout(continueAfterLogin, 700);
-  }
+onAuthStateChanged(auth,user=>{
+ if(user){
+  showMessage("Login successful. Continuing...","success");
+  setTimeout(continueAfterLogin,700);
+ }
 });
 
-loginForm.addEventListener("submit", async event => {
-  event.preventDefault();
-  clearMessage();
+/* LOGIN */
+loginForm.addEventListener("submit",async event=>{
+ event.preventDefault();
+ clearMessage();
 
-  const email = document.getElementById("loginEmail").value.trim();
-  const password = document.getElementById("loginPassword").value;
-  const button = document.getElementById("loginBtn");
+ const email=document.getElementById("loginEmail").value.trim();
+ const password=document.getElementById("loginPassword").value;
+ const button=document.getElementById("loginBtn");
 
-  button.disabled = true;
-  button.textContent = "PLEASE WAIT...";
+ button.disabled=true;
+ button.textContent="PLEASE WAIT...";
 
-  try{
-    await signInWithEmailAndPassword(auth, email, password);
-    showMessage("Login successful. Continuing...", "success");
-    setTimeout(continueAfterLogin, 700);
-  }catch(error){
-    showMessage(friendlyError(error));
-    button.disabled = false;
-    button.textContent = "LOGIN";
-  }
+ try{
+  await signInWithEmailAndPassword(auth,email,password);
+  showMessage("Login successful. Continuing...","success");
+  setTimeout(continueAfterLogin,700);
+ }catch(error){
+  showMessage(friendlyError(error));
+  button.disabled=false;
+  button.textContent="LOGIN";
+ }
 });
 
-signupForm.addEventListener("submit", async event => {
-  event.preventDefault();
-  clearMessage();
+/* SIGNUP WITH NAME AND MOBILE */
+signupForm.addEventListener("submit",async event=>{
+ event.preventDefault();
+ clearMessage();
 
-  const name = document.getElementById("signupName").value.trim();
-  const email = document.getElementById("signupEmail").value.trim();
-  const password = document.getElementById("signupPassword").value;
-  const confirm = document.getElementById("confirmPassword").value;
-  const button = document.getElementById("signupBtn");
+ const name=document.getElementById("signupName").value.trim();
+ const phone=document.getElementById("signupPhone").value.trim();
+ const email=document.getElementById("signupEmail").value.trim();
+ const password=document.getElementById("signupPassword").value;
+ const confirm=document.getElementById("confirmPassword").value;
+ const button=document.getElementById("signupBtn");
 
-  if(!name){
-    showMessage("Please enter your name.");
-    return;
-  }
+ if(!name){
+  showMessage("Please enter your full name.");
+  return;
+ }
 
-  if(password.length < 6){
-    showMessage("Password must contain at least 6 characters.");
-    return;
-  }
+ if(!/^[0-9]{10}$/.test(phone)){
+  showMessage("Please enter a valid 10-digit mobile number.");
+  return;
+ }
 
-  if(password !== confirm){
-    showMessage("Passwords do not match.");
-    return;
-  }
+ if(password.length<6){
+  showMessage("Password must contain at least 6 characters.");
+  return;
+ }
 
-  button.disabled = true;
-  button.textContent = "CREATING ACCOUNT...";
+ if(password!==confirm){
+  showMessage("Passwords do not match.");
+  return;
+ }
 
-  try{
-    const result = await createUserWithEmailAndPassword(auth, email, password);
+ button.disabled=true;
+ button.textContent="CREATING ACCOUNT...";
 
-    await updateProfile(result.user, {
-      displayName: name
-    });
+ try{
+  const result=await createUserWithEmailAndPassword(auth,email,password);
 
-    showMessage("Account created successfully. Continuing...", "success");
-    setTimeout(continueAfterLogin, 700);
+  await updateProfile(result.user,{
+   displayName:name
+  });
 
-  }catch(error){
-    showMessage(friendlyError(error));
-    button.disabled = false;
-    button.textContent = "CREATE ACCOUNT";
-  }
+  await setDoc(doc(db,"users",result.user.uid),{
+   uid:result.user.uid,
+   name:name,
+   phone:phone,
+   email:email,
+   createdAt:serverTimestamp()
+  });
+
+  showMessage("Account created successfully. Continuing...","success");
+  setTimeout(continueAfterLogin,700);
+
+ }catch(error){
+  console.error("Signup error:",error);
+  showMessage(friendlyError(error));
+  button.disabled=false;
+  button.textContent="CREATE ACCOUNT";
+ }
 });
 
-document.getElementById("forgotBtn").addEventListener("click", async () => {
-  clearMessage();
+/* FORGOT PASSWORD */
+document.getElementById("forgotBtn").addEventListener("click",async()=>{
+ clearMessage();
 
-  const email = document.getElementById("loginEmail").value.trim();
+ const email=document.getElementById("loginEmail").value.trim();
 
-  if(!email){
-    showMessage("Enter your email address first.");
-    return;
-  }
+ if(!email){
+  showMessage("Enter your email address first.");
+  return;
+ }
 
-  try{
-    await sendPasswordResetEmail(auth, email);
-    showMessage("Password reset email sent. Check your inbox.", "success");
-  }catch(error){
-    showMessage(friendlyError(error));
-  }
+ try{
+  await sendPasswordResetEmail(auth,email);
+  showMessage("Password reset email sent. Check your inbox.","success");
+ }catch(error){
+  showMessage(friendlyError(error));
+ }
 });
 </script>
 </body>
