@@ -67,11 +67,14 @@ td{color:#ddd}
 .message.success{display:block;background:#153020;border:1px solid #286341;color:#9be7b6}
 .setting-label{display:block;margin:18px 0 7px;font-size:13px;color:#ddd}
 .setting-input{display:block;width:100%;max-width:420px;padding:14px;background:#0c0c0c;border:1px solid #444;border-radius:7px;color:white}
-.setting-row{display:flex;align-items:center;gap:10px;margin:20px 0;color:#ddd;font-size:13px}
-.setting-row input{width:18px;height:18px;accent-color:#e83249}
 .setting-help{color:#999;font-size:12px;line-height:1.6;margin-top:8px}
+.member-result{background:#101010;border:1px solid #383838;border-radius:9px;padding:17px;margin-top:18px;display:none}
+.member-result strong{display:block;margin-bottom:7px}
+.member-result p{font-size:13px;color:#aaa;line-height:1.7;margin:6px 0}
+.member-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+.member-active{color:#70df9a}
+.member-expired{color:#ff8795}
 footer{text-align:center;color:#777;font-size:11px;padding:25px;border-top:1px solid #303030}
-.qr-preview{display:block;max-width:220px;width:100%;margin-top:15px;border-radius:10px;border:1px solid #444}
 @media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:650px){
 header{padding:0 13px}.logo{font-size:20px}
@@ -86,6 +89,7 @@ main{padding:20px 12px}
 </head>
 
 <body>
+
 <header>
 <a class="logo" href="index.html">XPLAY<span>HUB</span> <span class="verified">✓</span></a>
 <a class="back" href="index.html">View Website ↗</a>
@@ -95,37 +99,43 @@ main{padding:20px 12px}
 <div class="login-card">
 <h1>Admin Login</h1>
 <p>XPLAYHUB Official Creator Dashboard. Login using your authorized Admin Firebase account.</p>
+
 <form id="loginForm">
 <input class="field" id="email" type="email" placeholder="Admin Email" autocomplete="username" required>
 <input class="field" id="password" type="password" placeholder="Admin Password" autocomplete="current-password" required>
 <button class="primary" id="loginBtn" type="submit">LOGIN TO DASHBOARD</button>
 </form>
+
 <div id="loginMessage" class="message" role="alert"></div>
 </div>
 </section>
 
 <div class="layout" id="dashboard" style="display:none">
+
 <aside>
 <div class="admin-profile">
 <div class="avatar">X</div>
 <strong>XPLAYHUB <span class="verified">✓</span></strong>
 <small>Official Creator · Admin</small>
 </div>
+
 <div class="nav-title">ADMIN MENU</div>
 <a class="nav-link active" href="#dashboard">▦ Dashboard</a>
 <a class="nav-link" href="#videos">▶ Manage Videos</a>
+<a class="nav-link" href="#membership">👤 Manage Membership</a>
 <a class="nav-link" href="#subscriptionSettings">💳 Subscription Settings</a>
-<a class="nav-link" href="#manualPayments">💰 Manual UPI Payments</a>
 <a class="nav-link" href="creator-upload.html">＋ Upload Video</a>
+
 <div class="nav-title">WEBSITE</div>
 <a class="nav-link" href="index.html">⌂ Homepage</a>
 </aside>
 
 <main>
+
 <div class="heading">
 <div>
 <h1>Admin Dashboard</h1>
-<p>Manage your XPLAYHUB video collection and payments.</p>
+<p>Manage your XPLAYHUB videos and memberships.</p>
 </div>
 <div>
 <a class="primary" href="creator-upload.html">＋ Upload Video</a>
@@ -135,7 +145,7 @@ main{padding:20px 12px}
 
 <div class="note">
 <strong>Admin Control Center</strong><br>
-Official Creator: XPLAYHUB ✓ Verified. Only the authorized Admin account can manage videos and subscription settings.
+Official Creator: XPLAYHUB ✓ Verified. Only the authorized Admin account can manage videos and customer memberships.
 </div>
 
 <div id="message" class="message info">Loading dashboard...</div>
@@ -147,84 +157,82 @@ Official Creator: XPLAYHUB ✓ Verified. Only the authorized Admin account can m
 <div class="stat"><small>Creator Accounts</small><strong>1</strong></div>
 </section>
 
+<!-- MANUAL MEMBERSHIP MANAGEMENT -->
+<section class="panel" id="membership">
+
+<div class="panel-head">
+<h2>👤 Customer Membership Management</h2>
+<span class="status published">ADMIN ONLY</span>
+</div>
+
+<p style="color:#aaa;font-size:13px;line-height:1.7">
+Customer Telegram ಮೂಲಕ payment ಮಾಡಿದ ನಂತರ ಅವರ XPLAYHUB registered email ಹಾಕಿ ಹುಡುಕಿ. Payment ನಿಜವಾಗಿಯೂ ಬಂದಿರುವುದನ್ನು ಪರಿಶೀಲಿಸಿದ ನಂತರ ಮಾತ್ರ Activate ಮಾಡಿ.
+</p>
+
+<label class="setting-label" for="memberEmail">Customer Registered Email</label>
+<input class="setting-input" id="memberEmail" type="email" placeholder="customer@example.com">
+
+<div style="margin-top:14px">
+<button class="primary" id="searchMemberBtn" type="button">SEARCH CUSTOMER</button>
+</div>
+
+<div id="memberMessage" class="message" role="status"></div>
+
+<div class="member-result" id="memberResult">
+<strong id="memberName">Customer</strong>
+<p id="memberEmailDisplay"></p>
+<p id="memberUid"></p>
+<p id="memberStatus"></p>
+<p id="memberExpiry"></p>
+
+<div class="member-actions">
+<button class="primary" id="activateMemberBtn" type="button">ACTIVATE 30 DAYS</button>
+<button class="action-btn delete" id="revokeMemberBtn" type="button">REVOKE MEMBERSHIP</button>
+</div>
+</div>
+
+<p class="setting-help">
+Activation ಅವಧಿ: 30 ದಿನಗಳು. ಈಗಾಗಲೇ Active Membership ಇದ್ದರೆ ಅದರ Expiry ದಿನಾಂಕದಿಂದ ಇನ್ನೂ 30 ದಿನ ಸೇರಿಸಲಾಗುತ್ತದೆ.
+</p>
+
+</section>
+
 <!-- SUBSCRIPTION SETTINGS -->
 <section class="panel" id="subscriptionSettings">
 <div class="panel-head">
 <h2>💳 Subscription Settings</h2>
 <span class="status published">30 DAYS</span>
 </div>
+
 <p style="color:#aaa;font-size:13px;line-height:1.7">
-Set your monthly subscription price. Customers get 30 days of access after Admin verifies and approves their payment.
+Set your monthly subscription price. Admin manually verifies payment and activates customer membership.
 </p>
+
 <label class="setting-label" for="subscriptionPrice">Monthly Subscription Price (₹)</label>
 <input class="setting-input" id="subscriptionPrice" type="number" min="1" max="100000" step="1" placeholder="Enter your subscription price">
+
 <div class="setting-help">Enter any whole-rupee amount from ₹1 to ₹100000.</div>
+
 <label class="setting-label">Subscription Duration</label>
 <input class="setting-input" value="30 Days (Fixed)" disabled>
-<label class="setting-row">
+
+<label class="setting-row" style="display:block;margin:20px 0;color:#ddd;font-size:13px">
 <input type="checkbox" id="subscriptionEnabled" checked>
 Enable Subscription
 </label>
+
 <button class="primary" id="saveSubscription" type="button">SAVE SUBSCRIPTION SETTINGS</button>
 <div id="subscriptionMessage" class="message" role="status"></div>
 </section>
 
-<!-- MANUAL UPI PAYMENT SETTINGS -->
-<section class="panel" id="manualPayments">
-<div class="panel-head">
-<h2>💰 Manual UPI Payment Settings</h2>
-<span class="status published">ADMIN CONTROL</span>
-</div>
-
-<label class="setting-label">UPI ID</label>
-<input class="setting-input" id="adminUpiId" placeholder="example@upi">
-
-<label class="setting-label">Payee Name</label>
-<input class="setting-input" id="adminPayeeName" placeholder="Enter payment account name">
-
-<label class="setting-label">Upload / Change QR Code</label>
-<input class="setting-input" id="adminQrFile" type="file" accept="image/png,image/jpeg,image/webp">
-
-<img id="adminQrPreview" class="qr-preview" alt="UPI QR Preview" style="display:none">
-
-<p class="setting-help">Upload your UPI QR image. Customers will see this QR code on the payment page.</p>
-
-<button class="primary" id="saveManualPayment" type="button">SAVE UPI & QR SETTINGS</button>
-<div id="manualSettingsMessage" class="message"></div>
-
-<hr style="border:0;border-top:1px solid #333;margin:25px 0">
-
-<div class="panel-head">
-<h2>Customer Payment Requests</h2>
-<button class="action-btn" id="refreshPayments" type="button">Refresh</button>
-</div>
-
-<div id="paymentRequestsMessage" class="message"></div>
-
-<div class="table-wrap">
-<table style="min-width:900px">
-<thead>
-<tr>
-<th>CUSTOMER</th>
-<th>AMOUNT</th>
-<th>UTR / REFERENCE</th>
-<th>SCREENSHOT</th>
-<th>STATUS</th>
-<th>ACTION</th>
-</tr>
-</thead>
-<tbody id="paymentRequestsTable"></tbody>
-</table>
-<div class="empty" id="paymentRequestsEmpty">No payment requests yet.</div>
-</div>
-</section>
-
 <!-- VIDEO MANAGEMENT -->
 <section class="panel" id="videos">
+
 <div class="panel-head">
 <h2>Manage Videos</h2>
 <input class="search" id="searchInput" type="search" placeholder="Search videos..." disabled>
 </div>
+
 <div class="table-wrap">
 <table>
 <thead>
@@ -239,13 +247,16 @@ Enable Subscription
 </table>
 <div class="empty" id="emptyState">Loading...</div>
 </div>
+
 </section>
+
 </main>
 </div>
 
 <footer>© 2026 XPLAYHUB · Admin Dashboard</footer>
 
 <script type="module">
+
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 
 import {
@@ -265,16 +276,8 @@ import {
   updateDoc,
   deleteDoc,
   serverTimestamp,
-  writeBatch,
   Timestamp
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-
-import {
-  getStorage,
-  ref,
-  uploadBytes,
-  getDownloadURL
-} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyA6DnFp7WklbuArXuVxPT80eIJdIz1FHEw",
@@ -293,13 +296,13 @@ const DEFAULT_LIBRARY_ID = "835066";
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
-const storage = getStorage(app);
 
 const loginSection = document.getElementById("loginSection");
 const dashboard = document.getElementById("dashboard");
 const loginForm = document.getElementById("loginForm");
 const loginBtn = document.getElementById("loginBtn");
 const loginMessage = document.getElementById("loginMessage");
+
 const table = document.getElementById("videoTable");
 const searchInput = document.getElementById("searchInput");
 const emptyState = document.getElementById("emptyState");
@@ -308,21 +311,14 @@ const messageBox = document.getElementById("message");
 const subscriptionPriceInput = document.getElementById("subscriptionPrice");
 const subscriptionEnabledInput = document.getElementById("subscriptionEnabled");
 const subscriptionMessage = document.getElementById("subscriptionMessage");
-const saveSubscriptionButton = document.getElementById("saveSubscription");
 
-const adminUpiId = document.getElementById("adminUpiId");
-const adminPayeeName = document.getElementById("adminPayeeName");
-const adminQrFile = document.getElementById("adminQrFile");
-const adminQrPreview = document.getElementById("adminQrPreview");
-const manualSettingsMessage = document.getElementById("manualSettingsMessage");
-const paymentRequestsMessage = document.getElementById("paymentRequestsMessage");
-const paymentRequestsTable = document.getElementById("paymentRequestsTable");
-const paymentRequestsEmpty = document.getElementById("paymentRequestsEmpty");
+const memberEmailInput = document.getElementById("memberEmail");
+const memberResult = document.getElementById("memberResult");
+const memberMessage = document.getElementById("memberMessage");
 
 let videos = [];
-let paymentRequests = [];
 let isAdmin = false;
-let currentQrUrl = "";
+let selectedMember = null;
 
 function showLoginMessage(message, type = "error") {
   loginMessage.textContent = message;
@@ -334,27 +330,54 @@ function showMessage(message, type = "info") {
   messageBox.className = "message " + type;
 }
 
-function showSubscriptionMessage(message, type) {
+function showSubscriptionMessage(message, type = "info") {
   subscriptionMessage.textContent = message;
   subscriptionMessage.className = "message " + type;
 }
 
-function paymentMessage(message, type = "info") {
-  manualSettingsMessage.textContent = message;
-  manualSettingsMessage.className = "message " + type;
-}
-
-function requestMessage(message, type = "info") {
-  paymentRequestsMessage.textContent = message;
-  paymentRequestsMessage.className = "message " + type;
+function showMemberMessage(message, type = "info") {
+  memberMessage.textContent = message;
+  memberMessage.className = "message " + type;
 }
 
 function updateStats() {
   document.getElementById("totalVideos").textContent = videos.length;
+
   document.getElementById("publishedVideos").textContent =
     videos.filter(v => v.published === true).length;
+
   document.getElementById("unpublishedVideos").textContent =
     videos.filter(v => v.published !== true).length;
+}
+
+function getExpiryDate(value) {
+  if (!value) return null;
+
+  if (typeof value.toDate === "function") {
+    return value.toDate();
+  }
+
+  if (value instanceof Date) return value;
+
+  if (typeof value === "number") {
+    return new Date(value);
+  }
+
+  const date = new Date(value);
+
+  return Number.isNaN(date.getTime()) ? null : date;
+}
+
+function formatDate(date) {
+  if (!date) return "Not set";
+
+  return date.toLocaleString("en-IN", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit"
+  });
 }
 
 // LOAD SUBSCRIPTION SETTINGS
@@ -366,8 +389,10 @@ async function loadSubscriptionSettings() {
 
     if (snapshot.exists()) {
       const data = snapshot.data();
+
       subscriptionPriceInput.value =
         Number.isFinite(data.price) ? data.price : "";
+
       subscriptionEnabledInput.checked = data.enabled === true;
     } else {
       subscriptionPriceInput.value = "";
@@ -375,6 +400,7 @@ async function loadSubscriptionSettings() {
     }
 
     showSubscriptionMessage("Subscription settings loaded.", "info");
+
   } catch (error) {
     console.error(error);
     showSubscriptionMessage("Could not load settings: " + error.message, "error");
@@ -382,7 +408,8 @@ async function loadSubscriptionSettings() {
 }
 
 // SAVE SUBSCRIPTION SETTINGS
-saveSubscriptionButton.addEventListener("click", async () => {
+document.getElementById("saveSubscription").addEventListener("click", async () => {
+
   if (!isAdmin || auth.currentUser?.uid !== ADMIN_UID) {
     showSubscriptionMessage("Admin authentication required.", "error");
     return;
@@ -396,8 +423,9 @@ saveSubscriptionButton.addEventListener("click", async () => {
     return;
   }
 
-  saveSubscriptionButton.disabled = true;
-  saveSubscriptionButton.textContent = "SAVING...";
+  const button = document.getElementById("saveSubscription");
+  button.disabled = true;
+  button.textContent = "SAVING...";
 
   try {
     await setDoc(doc(db, "settings", "subscription"), {
@@ -408,347 +436,288 @@ saveSubscriptionButton.addEventListener("click", async () => {
       updatedAt: serverTimestamp()
     });
 
-    showSubscriptionMessage("Subscription settings saved. Price: ₹" + price + " for 30 days.", "success");
+    showSubscriptionMessage(
+      "Subscription settings saved. Price: ₹" + price + " for 30 days.",
+      "success"
+    );
+
   } catch (error) {
     console.error(error);
     showSubscriptionMessage("Save failed: " + error.message, "error");
-  } finally {
-    saveSubscriptionButton.disabled = false;
-    saveSubscriptionButton.textContent = "SAVE SUBSCRIPTION SETTINGS";
-  }
-});
 
-// LOAD ADMIN UPI SETTINGS
-async function loadManualPaymentSettings() {
-  if (!isAdmin) return;
-
-  try {
-    const snapshot = await getDoc(doc(db, "settings", "manualPayment"));
-
-    if (snapshot.exists()) {
-      const data = snapshot.data();
-      adminUpiId.value = data.upiId || "";
-      adminPayeeName.value = data.payeeName || "";
-      currentQrUrl = data.qrImageUrl || "";
-
-      if (currentQrUrl) {
-        adminQrPreview.src = currentQrUrl;
-        adminQrPreview.style.display = "block";
-      } else {
-        adminQrPreview.style.display = "none";
-      }
-    }
-    paymentMessage("UPI settings loaded.", "info");
-  } catch (error) {
-    console.error(error);
-    paymentMessage("Could not load UPI settings: " + error.message, "error");
-  }
-}
-
-// QR PREVIEW
-adminQrFile.addEventListener("change", () => {
-  const file = adminQrFile.files[0];
-  if (!file) return;
-
-  if (!["image/png", "image/jpeg", "image/webp"].includes(file.type)) {
-    paymentMessage("Only PNG, JPG or WEBP images are allowed.", "error");
-    adminQrFile.value = "";
-    return;
-  }
-
-  if (file.size > 5 * 1024 * 1024) {
-    paymentMessage("QR image must be smaller than 5 MB.", "error");
-    adminQrFile.value = "";
-    return;
-  }
-
-  adminQrPreview.src = URL.createObjectURL(file);
-  adminQrPreview.style.display = "block";
-});
-
-// SAVE UPI AND QR SETTINGS
-document.getElementById("saveManualPayment").addEventListener("click", async () => {
-  if (!isAdmin || auth.currentUser?.uid !== ADMIN_UID) {
-    paymentMessage("Admin authentication required.", "error");
-    return;
-  }
-
-  const upiId = adminUpiId.value.trim();
-  const payeeName = adminPayeeName.value.trim();
-  const file = adminQrFile.files[0];
-  const button = document.getElementById("saveManualPayment");
-
-  if (!upiId || !payeeName) {
-    paymentMessage("Enter UPI ID and Payee Name.", "error");
-    return;
-  }
-
-  if (!/^[^\s@]+@[^\s@]+$/.test(upiId)) {
-    paymentMessage("Enter a valid UPI ID.", "error");
-    return;
-  }
-
-  if (file && (
-    !["image/png", "image/jpeg", "image/webp"].includes(file.type) ||
-    file.size > 5 * 1024 * 1024
-  )) {
-    paymentMessage("Choose a PNG, JPG or WEBP image smaller than 5 MB.", "error");
-    return;
-  }
-
-  button.disabled = true;
-  button.textContent = "SAVING...";
-
-  try {
-    if (file) {
-      const qrRef = ref(storage, "payment-settings/upi-qr-" + Date.now());
-      await uploadBytes(qrRef, file, { contentType: file.type });
-      currentQrUrl = await getDownloadURL(qrRef);
-    }
-
-    if (!currentQrUrl) throw new Error("Please upload a UPI QR image.");
-
-    await setDoc(doc(db, "settings", "manualPayment"), {
-      upiId,
-      payeeName,
-      qrImageUrl: currentQrUrl,
-      updatedAt: serverTimestamp(),
-      updatedBy: auth.currentUser.uid
-    });
-
-    adminQrFile.value = "";
-    paymentMessage("UPI ID and QR settings saved successfully.", "success");
-  } catch (error) {
-    console.error(error);
-    paymentMessage("Save failed: " + error.message, "error");
   } finally {
     button.disabled = false;
-    button.textContent = "SAVE UPI & QR SETTINGS";
+    button.textContent = "SAVE SUBSCRIPTION SETTINGS";
   }
 });
 
-// LOAD CUSTOMER PAYMENT REQUESTS
-async function loadPaymentRequests() {
-  if (!isAdmin) return;
+// SEARCH CUSTOMER BY REGISTERED EMAIL
+async function searchMember() {
 
-  requestMessage("Loading payment requests...", "info");
-  paymentRequestsTable.innerHTML = "";
+  if (!isAdmin || auth.currentUser?.uid !== ADMIN_UID) {
+    showMemberMessage("Admin authentication required.", "error");
+    return;
+  }
+
+  const email = memberEmailInput.value.trim().toLowerCase();
+
+  if (!email || !email.includes("@")) {
+    showMemberMessage("Enter a valid customer registered email.", "error");
+    return;
+  }
+
+  const button = document.getElementById("searchMemberBtn");
+  button.disabled = true;
+  button.textContent = "SEARCHING...";
+
+  memberResult.style.display = "none";
+  selectedMember = null;
 
   try {
-    const snapshot = await getDocs(collection(db, "paymentRequests"));
 
-    paymentRequests = snapshot.docs.map(item => ({
-      id: item.id,
+    // Admin can read customer profiles under the configured Firestore rules.
+    const snapshot = await getDocs(collection(db, "users"));
+
+    const matches = snapshot.docs.filter(item => {
+      const data = item.data();
+      return String(data.email || "").trim().toLowerCase() === email;
+    });
+
+    if (matches.length === 0) {
+      showMemberMessage(
+        "Customer not found. Check the email used to register on XPLAYHUB.",
+        "error"
+      );
+      return;
+    }
+
+    if (matches.length > 1) {
+      showMemberMessage(
+        "Multiple customer profiles have this email. Please check the customer records before activating.",
+        "error"
+      );
+      return;
+    }
+
+    const item = matches[0];
+
+    selectedMember = {
+      uid: item.id,
       ...item.data()
-    }));
+    };
 
-    paymentRequests.sort((a, b) =>
-      (b.createdAt?.toMillis?.() || 0) - (a.createdAt?.toMillis?.() || 0)
-    );
+    renderSelectedMember();
 
-    renderPaymentRequests();
-    requestMessage(paymentRequests.length + " payment request(s) loaded.", "success");
+    showMemberMessage("Customer found. Verify the details before activating membership.", "success");
+
   } catch (error) {
     console.error(error);
-    requestMessage("Could not load requests: " + error.message, "error");
+    showMemberMessage("Customer search failed: " + error.message, "error");
+
+  } finally {
+    button.disabled = false;
+    button.textContent = "SEARCH CUSTOMER";
   }
 }
 
-function renderPaymentRequests() {
-  paymentRequestsTable.innerHTML = "";
-  paymentRequestsEmpty.style.display = paymentRequests.length ? "none" : "block";
+function renderSelectedMember() {
 
-  paymentRequests.forEach(item => {
-    const row = document.createElement("tr");
+  if (!selectedMember) {
+    memberResult.style.display = "none";
+    return;
+  }
 
-    const customer = document.createElement("td");
-    const name = document.createElement("strong");
-    name.textContent = item.customerName || "Unknown";
-    const email = document.createElement("div");
-    email.className = "creator";
-    email.textContent = item.customerEmail || item.uid || "";
-    customer.append(name, email);
+  const data = selectedMember;
+  const expiry = getExpiryDate(data.membershipExpiry);
+  const active = data.membershipActive === true &&
+    expiry && expiry.getTime() > Date.now();
 
-    const amount = document.createElement("td");
-    amount.textContent = "₹" + Number(item.amount || 0);
+  document.getElementById("memberName").textContent =
+    data.name || "XPLAYHUB Customer";
 
-    const utr = document.createElement("td");
-    utr.textContent = item.utr || "Not provided";
+  document.getElementById("memberEmailDisplay").textContent =
+    "Email: " + (data.email || "Not available");
 
-    const screenshot = document.createElement("td");
-    if (item.screenshotUrl) {
-      const link = document.createElement("a");
-      link.href = item.screenshotUrl;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.textContent = "View Screenshot";
-      link.style.color = "#70c5ff";
-      screenshot.appendChild(link);
-    } else {
-      screenshot.textContent = "Missing";
-    }
+  document.getElementById("memberUid").textContent =
+    "Customer UID: " + data.uid;
 
-    const status = document.createElement("td");
-    const badge = document.createElement("span");
-    const state = item.status || "pending";
-    badge.className = "status " + (state === "approved" ? "published" : "unpublished");
-    badge.textContent = state.toUpperCase();
-    status.appendChild(badge);
+  const statusElement = document.getElementById("memberStatus");
 
-    const action = document.createElement("td");
+  statusElement.textContent = active
+    ? "Membership Status: ACTIVE"
+    : "Membership Status: INACTIVE / EXPIRED";
 
-    if (state === "pending") {
-      const approve = document.createElement("button");
-      approve.className = "action-btn";
-      approve.textContent = "Approve";
-      approve.style.color = "#70df9a";
-      approve.onclick = () => approvePayment(item.id);
+  statusElement.className = active ? "member-active" : "member-expired";
 
-      const reject = document.createElement("button");
-      reject.className = "action-btn delete";
-      reject.textContent = "Reject";
-      reject.onclick = () => rejectPayment(item.id);
+  document.getElementById("memberExpiry").textContent =
+    "Membership Expiry: " + formatDate(expiry);
 
-      action.append(approve, reject);
-    } else {
-      action.textContent = "Reviewed";
-    }
-
-    row.append(customer, amount, utr, screenshot, status, action);
-    paymentRequestsTable.appendChild(row);
-  });
+  memberResult.style.display = "block";
 }
 
-// APPROVE PAYMENT AND ACTIVATE MEMBERSHIP
-async function approvePayment(id) {
-  if (!isAdmin || auth.currentUser?.uid !== ADMIN_UID) return;
+// ACTIVATE / EXTEND 30 DAYS
+async function activateMembership() {
 
-  const item = paymentRequests.find(p => p.id === id);
-  if (!item) return;
+  if (!isAdmin || auth.currentUser?.uid !== ADMIN_UID) {
+    showMemberMessage("Admin authentication required.", "error");
+    return;
+  }
 
-  if (!item.uid || !item.amount || !item.utr || !item.screenshotUrl) {
-    alert("Request is missing customer/payment information.");
+  if (!selectedMember) {
+    showMemberMessage("Search for a customer first.", "error");
     return;
   }
 
   const confirmed = confirm(
-    "Have you verified this UTR and payment in your UPI/bank account?\n\n" +
-    "Customer: " + (item.customerName || "") +
-    "\nAmount: ₹" + item.amount +
-    "\nUTR: " + item.utr +
-    "\n\nOnly approve after checking actual payment."
+    "Have you verified the customer's actual payment?\n\n" +
+    "Customer: " + (selectedMember.email || "") +
+    "\n\nActivate or extend membership for 30 days?"
   );
 
   if (!confirmed) return;
 
+  const button = document.getElementById("activateMemberBtn");
+  button.disabled = true;
+  button.textContent = "ACTIVATING...";
+
   try {
-    const requestRef = doc(db, "paymentRequests", id);
-    const userRef = doc(db, "users", item.uid);
-    const subscriptionRef = doc(db, "settings", "subscription");
 
-    const [requestSnap, userSnap, subscriptionSnap] = await Promise.all([
-      getDoc(requestRef),
-      getDoc(userRef),
-      getDoc(subscriptionRef)
-    ]);
+    const userRef = doc(db, "users", selectedMember.uid);
+    const latestSnapshot = await getDoc(userRef);
 
-    if (!requestSnap.exists() || !userSnap.exists() || !subscriptionSnap.exists()) {
-      throw new Error("Payment request, customer profile or subscription settings not found.");
+    if (!latestSnapshot.exists()) {
+      throw new Error("Customer profile no longer exists.");
     }
 
-    const latestRequest = requestSnap.data();
-    const subscription = subscriptionSnap.data();
+    const latestData = latestSnapshot.data();
 
-    if (latestRequest.status !== "pending") {
-      throw new Error("This payment request has already been reviewed.");
-    }
-
-    if (subscription.enabled !== true) {
-      throw new Error("Subscription is currently disabled.");
-    }
-
-    const price = Number(subscription.price);
-    if (Number(item.amount) !== price) {
-      throw new Error("Payment amount does not match current subscription price.");
-    }
-
+    // Extend from existing expiry if membership is still active.
     const now = new Date();
-    const userData = userSnap.data();
-    const oldExpiry = userData.membershipExpiry?.toDate?.();
+    const oldExpiry = getExpiryDate(latestData.membershipExpiry);
 
-    const startDate = oldExpiry && oldExpiry.getTime() > now.getTime()
-      ? oldExpiry : now;
+    const currentlyActive =
+      latestData.membershipActive === true &&
+      oldExpiry &&
+      oldExpiry.getTime() > now.getTime();
+
+    const startDate = currentlyActive ? oldExpiry : now;
 
     const newExpiry = new Date(startDate);
     newExpiry.setDate(newExpiry.getDate() + 30);
 
-    const batch = writeBatch(db);
-
-    batch.update(requestRef, {
-      status: "approved",
-      reviewedAt: serverTimestamp(),
-      reviewedBy: auth.currentUser.uid
-    });
-
-    batch.set(userRef, {
+    await updateDoc(userRef, {
       membershipActive: true,
-      membershipStartedAt: Timestamp.fromDate(now),
+      membershipStartedAt: currentlyActive
+        ? (latestData.membershipStartedAt || Timestamp.fromDate(now))
+        : Timestamp.fromDate(now),
       membershipExpiry: Timestamp.fromDate(newExpiry),
       membershipPlanDays: 30,
-      lastPaymentRequestId: id
-    }, { merge: true });
-
-    await batch.commit();
-
-    alert("Payment approved. Membership activated for 30 days.");
-    await loadPaymentRequests();
-  } catch (error) {
-    console.error(error);
-    alert("Approval failed: " + error.message);
-  }
-}
-
-// REJECT PAYMENT
-async function rejectPayment(id) {
-  if (!isAdmin || auth.currentUser?.uid !== ADMIN_UID) return;
-
-  const item = paymentRequests.find(p => p.id === id);
-  if (!item || item.status !== "pending") return;
-
-  const note = prompt("Enter rejection reason:", "Payment not verified.");
-  if (note === null) return;
-
-  try {
-    const requestRef = doc(db, "paymentRequests", id);
-    const latest = await getDoc(requestRef);
-
-    if (!latest.exists() || latest.data().status !== "pending") {
-      throw new Error("This request has already been reviewed.");
-    }
-
-    await updateDoc(requestRef, {
-      status: "rejected",
-      adminNote: note.trim(),
-      reviewedAt: serverTimestamp(),
-      reviewedBy: auth.currentUser.uid
+      membershipUpdatedAt: serverTimestamp(),
+      membershipUpdatedBy: auth.currentUser.uid
     });
 
-    alert("Payment request rejected.");
-    await loadPaymentRequests();
+    const updatedSnapshot = await getDoc(userRef);
+
+    selectedMember = {
+      uid: updatedSnapshot.id,
+      ...updatedSnapshot.data()
+    };
+
+    renderSelectedMember();
+
+    showMemberMessage(
+      "SUCCESS! Membership activated for 30 days. Expiry: " + formatDate(newExpiry),
+      "success"
+    );
+
   } catch (error) {
     console.error(error);
-    alert("Reject failed: " + error.message);
+    showMemberMessage("Activation failed: " + error.message, "error");
+
+  } finally {
+    button.disabled = false;
+    button.textContent = "ACTIVATE 30 DAYS";
   }
 }
 
-document.getElementById("refreshPayments")
-  .addEventListener("click", loadPaymentRequests);
+// REVOKE MEMBERSHIP
+async function revokeMembership() {
+
+  if (!isAdmin || auth.currentUser?.uid !== ADMIN_UID) {
+    showMemberMessage("Admin authentication required.", "error");
+    return;
+  }
+
+  if (!selectedMember) {
+    showMemberMessage("Search for a customer first.", "error");
+    return;
+  }
+
+  const confirmed = confirm(
+    "Are you sure you want to revoke membership?\n\n" +
+    "Customer: " + (selectedMember.email || "")
+  );
+
+  if (!confirmed) return;
+
+  const button = document.getElementById("revokeMemberBtn");
+  button.disabled = true;
+  button.textContent = "REVOKING...";
+
+  try {
+
+    const userRef = doc(db, "users", selectedMember.uid);
+
+    await updateDoc(userRef, {
+      membershipActive: false,
+      membershipUpdatedAt: serverTimestamp(),
+      membershipUpdatedBy: auth.currentUser.uid
+    });
+
+    const updatedSnapshot = await getDoc(userRef);
+
+    selectedMember = {
+      uid: updatedSnapshot.id,
+      ...updatedSnapshot.data()
+    };
+
+    renderSelectedMember();
+
+    showMemberMessage("Membership has been revoked.", "success");
+
+  } catch (error) {
+    console.error(error);
+    showMemberMessage("Revoke failed: " + error.message, "error");
+
+  } finally {
+    button.disabled = false;
+    button.textContent = "REVOKE MEMBERSHIP";
+  }
+}
+
+document.getElementById("searchMemberBtn")
+  .addEventListener("click", searchMember);
+
+document.getElementById("activateMemberBtn")
+  .addEventListener("click", activateMembership);
+
+document.getElementById("revokeMemberBtn")
+  .addEventListener("click", revokeMembership);
+
+memberEmailInput.addEventListener("keydown", event => {
+  if (event.key === "Enter") {
+    event.preventDefault();
+    searchMember();
+  }
+});
 
 // RENDER VIDEOS
 function renderVideos() {
+
   table.innerHTML = "";
 
   const query = searchInput.value.trim().toLowerCase();
+
   const filtered = videos.filter(video =>
     String(video.title || "").toLowerCase().includes(query)
   );
@@ -762,9 +731,11 @@ function renderVideos() {
   }
 
   filtered.forEach(video => {
+
     const row = document.createElement("tr");
 
     const details = document.createElement("td");
+
     const name = document.createElement("div");
     name.className = "video-name";
     name.textContent = video.title || "Untitled video";
@@ -773,16 +744,21 @@ function renderVideos() {
     creator.className = "creator";
     creator.textContent = (video.creatorName || "XPLAYHUB") +
       (video.creatorVerified ? " ✓ Verified" : "");
+
     details.append(name, creator);
 
     const quality = document.createElement("td");
     quality.textContent = video.quality || "HD";
 
     const status = document.createElement("td");
+
     const badge = document.createElement("span");
     badge.className = "status " +
       (video.published === true ? "published" : "unpublished");
-    badge.textContent = video.published === true ? "Published" : "Unpublished";
+
+    badge.textContent =
+      video.published === true ? "Published" : "Unpublished";
+
     status.appendChild(badge);
 
     const actions = document.createElement("td");
@@ -794,7 +770,8 @@ function renderVideos() {
 
     const toggle = document.createElement("button");
     toggle.className = "action-btn";
-    toggle.textContent = video.published === true ? "Unpublish" : "Publish";
+    toggle.textContent =
+      video.published === true ? "Unpublish" : "Publish";
     toggle.onclick = () => toggleVideo(video.id);
 
     const del = document.createElement("button");
@@ -803,6 +780,7 @@ function renderVideos() {
     del.onclick = () => deleteVideo(video.id);
 
     actions.append(edit, toggle, del);
+
     row.append(details, quality, status, actions);
     table.appendChild(row);
   });
@@ -812,12 +790,14 @@ function renderVideos() {
 
 // LOAD VIDEOS
 async function loadVideos() {
+
   if (!isAdmin) return;
 
   showMessage("Loading videos from Firebase...", "info");
   emptyState.textContent = "Loading videos...";
 
   try {
+
     const snapshot = await getDocs(collection(db, "videos"));
 
     videos = snapshot.docs.map(item => ({
@@ -826,21 +806,28 @@ async function loadVideos() {
     }));
 
     videos.sort((a, b) =>
-      (b.createdAt?.toMillis?.() || 0) - (a.createdAt?.toMillis?.() || 0)
+      (b.createdAt?.toMillis?.() || 0) -
+      (a.createdAt?.toMillis?.() || 0)
     );
 
     renderVideos();
+
     showMessage("Firebase connected. Video collection loaded.", "success");
+
   } catch (error) {
+
     console.error(error);
+
     videos = [];
     renderVideos();
+
     showMessage("Could not load videos: " + error.message, "error");
   }
 }
 
 // EDIT VIDEO
 async function editVideo(id) {
+
   if (!isAdmin) return;
 
   const video = videos.find(v => v.id === id);
@@ -848,17 +835,27 @@ async function editVideo(id) {
 
   const title = prompt("Edit video title:", video.title || "");
   if (title === null) return;
-  if (!title.trim()) return alert("Video title cannot be empty.");
+
+  if (!title.trim()) {
+    alert("Video title cannot be empty.");
+    return;
+  }
 
   const description = prompt("Edit description:", video.description || "");
   if (description === null) return;
 
-  const quality = prompt("Enter quality: HD, 4K or Premium", video.quality || "HD");
+  const quality = prompt(
+    "Enter quality: HD, 4K or Premium",
+    video.quality || "HD"
+  );
+
   if (quality === null) return;
 
   const cleanQuality = quality.trim();
+
   if (!["HD", "4K", "Premium"].includes(cleanQuality)) {
-    return alert("Quality must be HD, 4K or Premium.");
+    alert("Quality must be HD, 4K or Premium.");
+    return;
   }
 
   const category = prompt("Edit category:", video.category || "All");
@@ -868,6 +865,7 @@ async function editVideo(id) {
   if (duration === null) return;
 
   try {
+
     await updateDoc(doc(db, "videos", id), {
       title: title.trim(),
       description: description.trim(),
@@ -878,7 +876,9 @@ async function editVideo(id) {
     });
 
     showMessage("Video details updated successfully.", "success");
+
     await loadVideos();
+
   } catch (error) {
     console.error(error);
     showMessage("Could not update video: " + error.message, "error");
@@ -887,6 +887,7 @@ async function editVideo(id) {
 
 // PUBLISH / UNPUBLISH
 async function toggleVideo(id) {
+
   if (!isAdmin) return;
 
   const video = videos.find(v => v.id === id);
@@ -895,16 +896,24 @@ async function toggleVideo(id) {
   const nextStatus = video.published !== true;
   const action = nextStatus ? "publish" : "unpublish";
 
-  if (!confirm("Are you sure you want to " + action + " this video?")) return;
+  if (!confirm("Are you sure you want to " + action + " this video?")) {
+    return;
+  }
 
   try {
+
     await updateDoc(doc(db, "videos", id), {
       published: nextStatus,
       updatedAt: serverTimestamp()
     });
 
-    showMessage(nextStatus ? "Video published." : "Video unpublished.", "success");
+    showMessage(
+      nextStatus ? "Video published." : "Video unpublished.",
+      "success"
+    );
+
     await loadVideos();
+
   } catch (error) {
     console.error(error);
     showMessage("Could not change publish status: " + error.message, "error");
@@ -913,6 +922,7 @@ async function toggleVideo(id) {
 
 // DELETE BUNNY VIDEO AND FIRESTORE RECORD
 async function deleteVideo(id) {
+
   if (!isAdmin) return;
 
   const video = videos.find(v => v.id === id);
@@ -926,10 +936,13 @@ async function deleteVideo(id) {
   )) return;
 
   try {
+
     if (video.bunnyVideoId) {
+
       showMessage("Deleting video from Bunny Stream...", "info");
 
       const user = auth.currentUser;
+
       if (!user || user.uid !== ADMIN_UID) {
         throw new Error("Admin session expired. Please login again.");
       }
@@ -949,6 +962,7 @@ async function deleteVideo(id) {
       });
 
       let result = {};
+
       try {
         result = await response.json();
       } catch {
@@ -956,14 +970,20 @@ async function deleteVideo(id) {
       }
 
       if (!response.ok || result.success !== true) {
-        throw new Error(result.error || result.details || "Bunny Stream could not delete this video.");
+        throw new Error(
+          result.error ||
+          result.details ||
+          "Bunny Stream could not delete this video."
+        );
       }
     }
 
     showMessage("Removing video record from database...", "info");
+
     await deleteDoc(doc(db, "videos", id));
 
     videos = videos.filter(v => v.id !== id);
+
     renderVideos();
 
     showMessage(
@@ -972,15 +992,22 @@ async function deleteVideo(id) {
       "XPLAYHUB database.",
       "success"
     );
+
   } catch (error) {
+
     console.error(error);
-    showMessage("Delete failed. " + error.message +
-      " The database record has not been deleted.", "error");
+
+    showMessage(
+      "Delete failed. " + error.message +
+      " The database record has not been deleted.",
+      "error"
+    );
   }
 }
 
 // ADMIN LOGIN
 loginForm.addEventListener("submit", async event => {
+
   event.preventDefault();
 
   const email = document.getElementById("email").value.trim();
@@ -988,19 +1015,28 @@ loginForm.addEventListener("submit", async event => {
 
   loginBtn.disabled = true;
   loginBtn.textContent = "LOGGING IN...";
+
   showLoginMessage("Checking Admin account...", "info");
 
   try {
+
     const result = await signInWithEmailAndPassword(auth, email, password);
 
     if (result.user.uid !== ADMIN_UID) {
       await signOut(auth);
-      showLoginMessage("Access denied. This is not the authorized XPLAYHUB Admin account.");
+
+      showLoginMessage(
+        "Access denied. This is not the authorized XPLAYHUB Admin account."
+      );
     }
+
   } catch (error) {
+
     console.error(error);
     showLoginMessage("Login failed: " + error.message);
+
   } finally {
+
     loginBtn.disabled = false;
     loginBtn.textContent = "LOGIN TO DASHBOARD";
   }
@@ -1008,6 +1044,7 @@ loginForm.addEventListener("submit", async event => {
 
 // LOGOUT
 document.getElementById("logoutBtn").addEventListener("click", async () => {
+
   try {
     await signOut(auth);
   } catch (error) {
@@ -1019,39 +1056,53 @@ searchInput.addEventListener("input", renderVideos);
 
 // AUTH STATE
 onAuthStateChanged(auth, async user => {
+
   if (!user) {
+
     isAdmin = false;
     videos = [];
-    paymentRequests = [];
+    selectedMember = null;
+
     table.innerHTML = "";
-    paymentRequestsTable.innerHTML = "";
+    memberResult.style.display = "none";
+
     updateStats();
 
     dashboard.style.display = "none";
     loginSection.style.display = "block";
+
     searchInput.disabled = true;
+
     return;
   }
 
   if (user.uid !== ADMIN_UID) {
+
     isAdmin = false;
+
     await signOut(auth);
-    showLoginMessage("Access denied. This account is not the XPLAYHUB Admin.");
+
+    showLoginMessage(
+      "Access denied. This account is not the XPLAYHUB Admin."
+    );
+
     return;
   }
 
   isAdmin = true;
+
   loginSection.style.display = "none";
   dashboard.style.display = "grid";
+
   searchInput.disabled = false;
 
   await Promise.all([
     loadVideos(),
-    loadSubscriptionSettings(),
-    loadManualPaymentSettings(),
-    loadPaymentRequests()
+    loadSubscriptionSettings()
   ]);
 });
+
 </script>
+
 </body>
 </html>
