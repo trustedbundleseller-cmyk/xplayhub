@@ -184,399 +184,491 @@ main{padding:17px 13px 50px}
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 
 import {
- getFirestore,collection,getDocs,query,where,doc,getDoc
+  getFirestore,
+  collection,
+  getDocs,
+  query,
+  where,
+  doc,
+  getDoc,
+  setDoc,
+  serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 import {
- getAuth,onAuthStateChanged
+  getAuth,
+  onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 
-const firebaseConfig={
- apiKey:"AIzaSyA6DnFp7WklbuArXuVxPT80eIJdIz1FHEw",
- authDomain:"xplayhub-f10db.firebaseapp.com",
- projectId:"xplayhub-f10db",
- storageBucket:"xplayhub-f10db.firebasestorage.app",
- messagingSenderId:"343723805138",
- appId:"1:343723805138:web:b06423ee59e5b03377600b",
- measurementId:"G-HL3JFS2JR6"
+const firebaseConfig = {
+  apiKey: "AIzaSyA6DnFp7WklbuArXuVxPT80eIJdIz1FHEw",
+  authDomain: "xplayhub-f10db.firebaseapp.com",
+  projectId: "xplayhub-f10db",
+  storageBucket: "xplayhub-f10db.firebasestorage.app",
+  messagingSenderId: "343723805138",
+  appId: "1:343723805138:web:b06423ee59e5b03377600b",
+  measurementId: "G-HL3JFS2JR6"
 };
 
-const app=initializeApp(firebaseConfig);
-const db=getFirestore(app);
-const auth=getAuth(app);
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const auth = getAuth(app);
 
-const WORKER_URL="https://xplayhub-upload.instantwin24.workers.dev";
+const WORKER_URL = "https://xplayhub-upload.instantwin24.workers.dev";
 
-const grid=document.getElementById("videoGrid");
-const emptyState=document.getElementById("emptyState");
-const modal=document.getElementById("membershipModal");
-const payButton=document.getElementById("payNowBtn");
-const paymentMessage=document.getElementById("paymentMessage");
+const grid = document.getElementById("videoGrid");
+const emptyState = document.getElementById("emptyState");
+const modal = document.getElementById("membershipModal");
+const payButton = document.getElementById("payNowBtn");
+const paymentMessage = document.getElementById("paymentMessage");
 
-let videos=[];
-let category="All";
-let quality="All";
-let term="";
-let subscriptionEnabled=true;
-let subscriptionPrice=99;
-let currentUser=null;
-let authReady=false;
-let paymentBusy=false;
+let videos = [];
+let category = "All";
+let quality = "All";
+let term = "";
+let subscriptionEnabled = true;
+let subscriptionPrice = 99;
+let currentUser = null;
+let authReady = false;
+let paymentBusy = false;
 
-function openJoin(){
- modal.classList.add("show");
- paymentMessage.textContent="";
+function openJoin() {
+  modal.classList.add("show");
+  paymentMessage.textContent = "";
 }
 
-function closeJoin(){
- modal.classList.remove("show");
+function closeJoin() {
+  modal.classList.remove("show");
 }
 
-function goToLogin(){
- location.href="auth.html?return=checkout";
+function goToLogin() {
+  location.href = "auth.html?return=checkout";
 }
 
-["joinBtn","sideJoin","sideMembership","profileBtn","sideProfile"].forEach(id=>{
- document.getElementById(id)?.addEventListener("click",event=>{
-  event.preventDefault();
-  goToLogin();
- });
+["joinBtn", "sideJoin", "sideMembership", "profileBtn", "sideProfile"].forEach(id => {
+  document.getElementById(id)?.addEventListener("click", event => {
+    event.preventDefault();
+
+    if (currentUser) {
+      openJoin();
+      payButton.textContent = "PAY NOW";
+      paymentMessage.textContent = "Your account is logged in.";
+    } else {
+      goToLogin();
+    }
+  });
 });
 
-document.getElementById("closeModal").addEventListener("click",closeJoin);
-modal.addEventListener("click",event=>{
- if(event.target===modal)closeJoin();
+document.getElementById("closeModal").addEventListener("click", closeJoin);
+
+modal.addEventListener("click", event => {
+  if (event.target === modal) closeJoin();
 });
 
-async function loadSubscriptionSettings(){
- try{
-  const snap=await getDoc(doc(db,"settings","subscription"));
+async function loadSubscriptionSettings() {
+  try {
+    const snap = await getDoc(doc(db, "settings", "subscription"));
 
-  if(snap.exists()){
-   const settings=snap.data();
-   subscriptionPrice=Number(settings.price)||99;
-   subscriptionEnabled=settings.enabled===true;
+    if (snap.exists()) {
+      const settings = snap.data();
+      subscriptionPrice = Number(settings.price) || 99;
+      subscriptionEnabled = settings.enabled === true;
+    }
+
+    document.getElementById("subscriptionPrice").textContent =
+      `₹${subscriptionPrice} / 30 Days`;
+
+    document.querySelector(".member-pill").textContent =
+      `✦ PREMIUM MEMBERSHIP · ₹${subscriptionPrice}`;
+
+    document.getElementById("joinBtn").textContent =
+      `JOIN ₹${subscriptionPrice}`;
+
+    document.getElementById("sideJoin").textContent =
+      `Join for ₹${subscriptionPrice}`;
+
+    if (!subscriptionEnabled) {
+      payButton.disabled = true;
+      payButton.textContent = "MEMBERSHIP UNAVAILABLE";
+    }
+  } catch (error) {
+    console.error("Settings error:", error);
   }
-
-  document.getElementById("subscriptionPrice").textContent=
-   `₹${subscriptionPrice} / 30 Days`;
-
-  document.querySelector(".member-pill").textContent=
-   `✦ PREMIUM MEMBERSHIP · ₹${subscriptionPrice}`;
-
-  document.getElementById("joinBtn").textContent=`JOIN ₹${subscriptionPrice}`;
-  document.getElementById("sideJoin").textContent=`Join for ₹${subscriptionPrice}`;
-
-  if(!subscriptionEnabled){
-   payButton.disabled=true;
-   payButton.textContent="MEMBERSHIP UNAVAILABLE";
-  }
- }catch(error){
-  console.error("Settings error:",error);
- }
 }
 
 /* Firebase login state */
-onAuthStateChanged(auth,user=>{
- currentUser=user;
- authReady=true;
+onAuthStateChanged(auth, user => {
+  currentUser = user;
+  authReady = true;
 
- const params=new URLSearchParams(location.search);
+  const params = new URLSearchParams(location.search);
 
- if(params.get("checkout")==="1"){
-  if(!user){
-   location.replace("auth.html?return=checkout");
-   return;
+  if (params.get("checkout") === "1") {
+    if (!user) {
+      location.replace("auth.html?return=checkout");
+      return;
+    }
+
+    openJoin();
+    payButton.textContent = "PAY NOW";
+    paymentMessage.textContent = "Account verified. Continue to payment.";
+  } else if (user) {
+    payButton.textContent = "PAY NOW";
+  } else {
+    payButton.textContent = "LOGIN / CREATE ACCOUNT";
   }
-
-  openJoin();
-  payButton.textContent="PAY NOW";
-  paymentMessage.textContent="Account verified. Continue to payment.";
- }else if(user){
-  payButton.textContent="PAY NOW";
- }else{
-  payButton.textContent="LOGIN / CREATE ACCOUNT";
- }
 });
 
-/* Payment creation with detailed gateway error */
-payButton.addEventListener("click",async()=>{
- if(!authReady){
-  paymentMessage.textContent="Please wait...";
-  return;
- }
-
- if(!currentUser){
-  goToLogin();
-  return;
- }
-
- if(!subscriptionEnabled){
-  paymentMessage.textContent="Membership is unavailable.";
-  return;
- }
-
- if(paymentBusy)return;
- paymentBusy=true;
-
- payButton.disabled=true;
- payButton.textContent="CONNECTING...";
- paymentMessage.textContent="Creating secure payment...";
-
- try{
-  const idToken=await currentUser.getIdToken(true);
-
-  const response=await fetch(WORKER_URL+"/create-subscription-payment",{
-   method:"POST",
-   headers:{
-    "Content-Type":"application/json",
-    "Authorization":"Bearer "+idToken
-   },
-   body:JSON.stringify({
-    uid:currentUser.uid,
-    email:currentUser.email,
-    amount:subscriptionPrice
-   })
-  });
-
-  /* Read response safely and show gateway diagnostics */
-  const responseText=await response.text();
-
-  let result={};
-
-  try{
-   result=JSON.parse(responseText);
-  }catch(parseError){
-   throw new Error(
-    "Server returned invalid response: "+
-    responseText.slice(0,300)
-   );
+/* Payment creation with Firestore Name and Mobile */
+payButton.addEventListener("click", async () => {
+  if (!authReady) {
+    paymentMessage.textContent = "Please wait...";
+    return;
   }
 
-  if(!response.ok){
-   const details=[
-    result.error||"Payment request failed",
-    "HTTP: "+(result.httpStatus??response.status),
-    "Gateway Code: "+(result.gatewayCode??"Not provided"),
-    "Gateway Message: "+(
-     result.gatewayMessage||"Not provided"
-    )
-   ];
-
-   throw new Error(details.join(" | "));
+  if (!currentUser) {
+    goToLogin();
+    return;
   }
 
-  const cashierUrl=
-   result.cashierUrl||
-   result.data?.cashierUrl||
-   result.paymentUrl||
-   result.data?.paymentUrl;
-
-  if(!cashierUrl)throw new Error("Payment link was not returned.");
-
-  const paymentUrl=new URL(cashierUrl);
-
-  if(paymentUrl.protocol!=="https:"){
-   throw new Error("Invalid payment URL.");
+  if (!subscriptionEnabled) {
+    paymentMessage.textContent = "Membership is unavailable.";
+    return;
   }
 
-  location.assign(paymentUrl.href);
+  if (paymentBusy) return;
 
- }catch(error){
-  console.error("Payment error:",error);
-  paymentMessage.textContent=error.message||"Payment failed. Try again.";
-  payButton.disabled=false;
-  payButton.textContent="PAY NOW";
-  paymentBusy=false;
- }
+  paymentBusy = true;
+  payButton.disabled = true;
+  payButton.textContent = "CONNECTING...";
+  paymentMessage.textContent = "Checking your account details...";
+
+  try {
+    const userRef = doc(db, "users", currentUser.uid);
+    const userSnap = await getDoc(userRef);
+
+    const profile = userSnap.exists() ? userSnap.data() : {};
+
+    const name = String(
+      profile.name || currentUser.displayName || ""
+    ).trim();
+
+    let phone = String(profile.phone || "").trim();
+
+    // Collect mobile number from existing users if missing
+    if (!phone || !/^[0-9]{10}$/.test(phone)) {
+      const enteredPhone = prompt(
+        "Enter your 10-digit mobile number:"
+      );
+
+      if (enteredPhone === null) {
+        throw new Error("Mobile number is required to continue.");
+      }
+
+      phone = enteredPhone.trim();
+
+      if (!/^[0-9]{10}$/.test(phone)) {
+        throw new Error("Please enter a valid 10-digit mobile number.");
+      }
+
+      await setDoc(userRef, {
+        uid: currentUser.uid,
+        name: name || "Customer",
+        phone: phone,
+        email: currentUser.email || "",
+        updatedAt: serverTimestamp()
+      }, { merge: true });
+    }
+
+    if (!name) {
+      throw new Error("Your name is missing. Please contact support.");
+    }
+
+    paymentMessage.textContent = "Creating secure payment...";
+
+    const idToken = await currentUser.getIdToken(true);
+
+    const response = await fetch(
+      WORKER_URL + "/create-subscription-payment",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer " + idToken
+        },
+        body: JSON.stringify({
+          uid: currentUser.uid,
+          name: name,
+          phone: phone,
+          email: currentUser.email || "",
+          amount: subscriptionPrice
+        })
+      }
+    );
+
+    const responseText = await response.text();
+    let result = {};
+
+    try {
+      result = JSON.parse(responseText);
+    } catch (parseError) {
+      throw new Error(
+        "Server returned invalid response: " +
+        responseText.slice(0, 300)
+      );
+    }
+
+    if (!response.ok) {
+      throw new Error([
+        result.error || "Payment request failed",
+        "HTTP: " + (result.httpStatus ?? response.status),
+        "Gateway Code: " + (result.gatewayCode ?? "Not provided"),
+        "Gateway Message: " + (
+          result.gatewayMessage || "Not provided"
+        )
+      ].join(" | "));
+    }
+
+    const cashierUrl =
+      result.cashierUrl ||
+      result.data?.cashierUrl ||
+      result.paymentUrl ||
+      result.data?.paymentUrl;
+
+    if (!cashierUrl) {
+      throw new Error("Payment link was not returned.");
+    }
+
+    const paymentUrl = new URL(cashierUrl);
+
+    if (paymentUrl.protocol !== "https:") {
+      throw new Error("Invalid payment URL.");
+    }
+
+    location.assign(paymentUrl.href);
+
+  } catch (error) {
+    console.error("Payment error:", error);
+
+    paymentMessage.textContent =
+      error.message || "Payment failed. Try again.";
+
+    payButton.disabled = false;
+    payButton.textContent = "PAY NOW";
+    paymentBusy = false;
+  }
 });
 
 /* Video cards */
-function makeCard(video){
- const card=document.createElement("article");
- card.className="video-card";
- card.dataset.title=video.title||video.name||"";
- card.dataset.creator=video.creatorName||"XPLAYHUB";
- card.dataset.quality=video.quality||"HD";
- card.dataset.category=video.category||"";
+function makeCard(video) {
+  const card = document.createElement("article");
+  card.className = "video-card";
+  card.dataset.title = video.title || video.name || "";
+  card.dataset.creator = video.creatorName || "XPLAYHUB";
+  card.dataset.quality = video.quality || "HD";
+  card.dataset.category = video.category || "";
 
- const thumb=document.createElement("div");
- thumb.className="thumb";
+  const thumb = document.createElement("div");
+  thumb.className = "thumb";
 
- const thumbnailUrl=video.thumbnailUrl||video.thumbnail||video.thumbnailURL||"";
+  const thumbnailUrl =
+    video.thumbnailUrl ||
+    video.thumbnail ||
+    video.thumbnailURL ||
+    "";
 
- if(thumbnailUrl){
-  const image=document.createElement("img");
-  image.src=thumbnailUrl;
-  image.alt=video.title||"Video thumbnail";
-  image.loading="lazy";
-  image.onerror=()=>image.remove();
-  thumb.appendChild(image);
- }
+  if (thumbnailUrl) {
+    const image = document.createElement("img");
+    image.src = thumbnailUrl;
+    image.alt = video.title || "Video thumbnail";
+    image.loading = "lazy";
+    image.onerror = () => image.remove();
+    thumb.appendChild(image);
+  }
 
- const badge=document.createElement("span");
- badge.className="quality";
- badge.textContent=video.quality||"HD";
+  const badge = document.createElement("span");
+  badge.className = "quality";
+  badge.textContent = video.quality || "HD";
 
- const play=document.createElement("span");
- play.className="thumb-symbol";
- play.textContent="▶";
+  const play = document.createElement("span");
+  play.className = "thumb-symbol";
+  play.textContent = "▶";
 
- const duration=document.createElement("span");
- duration.className="duration";
- duration.textContent=video.duration||"";
+  const duration = document.createElement("span");
+  duration.className = "duration";
+  duration.textContent = video.duration || "";
 
- thumb.append(badge,play,duration);
+  thumb.append(badge, play, duration);
 
- const info=document.createElement("div");
- info.className="video-info";
+  const info = document.createElement("div");
+  info.className = "video-info";
 
- const avatar=document.createElement("div");
- avatar.className="mini-avatar";
- avatar.textContent=(video.creatorName||"X").charAt(0).toUpperCase();
+  const avatar = document.createElement("div");
+  avatar.className = "mini-avatar";
+  avatar.textContent =
+    (video.creatorName || "X").charAt(0).toUpperCase();
 
- const text=document.createElement("div");
- const title=document.createElement("h3");
- title.textContent=video.title||video.name||"Untitled video";
+  const text = document.createElement("div");
 
- const creator=document.createElement("p");
- creator.textContent=video.creatorName||"XPLAYHUB";
+  const title = document.createElement("h3");
+  title.textContent = video.title || video.name || "Untitled video";
 
- text.append(title,creator);
- info.append(avatar,text);
- card.append(thumb,info);
+  const creator = document.createElement("p");
+  creator.textContent = video.creatorName || "XPLAYHUB";
 
- card.addEventListener("click",()=>{
-  location.href="video.html?"+new URLSearchParams({id:video.id});
- });
+  text.append(title, creator);
+  info.append(avatar, text);
+  card.append(thumb, info);
 
- return card;
-}
-
-function update(){
- let shown=0;
-
- [...grid.children].forEach(card=>{
-  const searchText=(card.dataset.title+" "+card.dataset.creator).toLowerCase();
-
-  const matchesTerm=searchText.includes(term);
-
-  const matchesCategory=
-   category==="All"||
-   card.dataset.category.toLowerCase()===category.toLowerCase()||
-   card.dataset.quality.toLowerCase()===category.toLowerCase();
-
-  const matchesQuality=
-   quality==="All"||
-   card.dataset.quality.toLowerCase()===quality.toLowerCase();
-
-  const visible=matchesTerm&&matchesCategory&&matchesQuality;
-  card.style.display=visible?"":"none";
-  if(visible)shown++;
- });
-
- emptyState.style.display=shown?"none":"block";
-
- if(!shown){
-  emptyState.textContent=videos.length
-   ?"No videos match your search."
-   :"No published videos available yet.";
- }
-}
-
-function renderVideos(){
- grid.innerHTML="";
- videos.forEach(video=>grid.appendChild(makeCard(video)));
- update();
-}
-
-async function loadPublishedVideos(){
- emptyState.style.display="block";
- emptyState.textContent="Loading videos from XPLAYHUB...";
-
- try{
-  const publishedQuery=query(
-   collection(db,"videos"),
-   where("published","==",true)
-  );
-
-  const snapshot=await getDocs(publishedQuery);
-
-  videos=snapshot.docs.map(item=>({
-   id:item.id,
-   ...item.data()
-  }));
-
-  videos.sort((a,b)=>{
-   const dateA=a.createdAt?.toMillis?.()||0;
-   const dateB=b.createdAt?.toMillis?.()||0;
-   return dateB-dateA;
+  card.addEventListener("click", () => {
+    location.href = "video.html?" +
+      new URLSearchParams({ id: video.id });
   });
 
-  renderVideos();
- }catch(error){
-  console.error("Firebase videos error:",error);
-  grid.innerHTML="";
-  emptyState.style.display="block";
-  emptyState.textContent="Firebase error: "+(error.code||error.message);
- }
+  return card;
 }
 
-document.querySelectorAll(".cat").forEach(button=>{
- button.addEventListener("click",()=>{
-  document.querySelectorAll(".cat").forEach(item=>item.classList.remove("active"));
-  button.classList.add("active");
-  category=button.dataset.category;
-  update();
- });
-});
+function update() {
+  let shown = 0;
 
-document.querySelectorAll(".filter").forEach(button=>{
- button.addEventListener("click",()=>{
-  document.querySelectorAll(".filter").forEach(item=>item.classList.remove("active"));
-  button.classList.add("active");
-  quality=button.dataset.quality;
-  update();
- });
-});
+  [...grid.children].forEach(card => {
+    const searchText =
+      (card.dataset.title + " " + card.dataset.creator).toLowerCase();
 
-function setSearch(value){
- term=value.trim().toLowerCase();
- document.getElementById("searchInput").value=value;
- document.getElementById("mobileSearchInput").value=value;
- update();
+    const matchesTerm = searchText.includes(term);
+
+    const matchesCategory =
+      category === "All" ||
+      card.dataset.category.toLowerCase() === category.toLowerCase() ||
+      card.dataset.quality.toLowerCase() === category.toLowerCase();
+
+    const matchesQuality =
+      quality === "All" ||
+      card.dataset.quality.toLowerCase() === quality.toLowerCase();
+
+    const visible =
+      matchesTerm && matchesCategory && matchesQuality;
+
+    card.style.display = visible ? "" : "none";
+
+    if (visible) shown++;
+  });
+
+  emptyState.style.display = shown ? "none" : "block";
+
+  if (!shown) {
+    emptyState.textContent = videos.length
+      ? "No videos match your search."
+      : "No published videos available yet.";
+  }
 }
 
-document.getElementById("searchForm").addEventListener("submit",event=>{
- event.preventDefault();
- setSearch(document.getElementById("searchInput").value);
+function renderVideos() {
+  grid.innerHTML = "";
+  videos.forEach(video => grid.appendChild(makeCard(video)));
+  update();
+}
+
+async function loadPublishedVideos() {
+  emptyState.style.display = "block";
+  emptyState.textContent = "Loading videos from XPLAYHUB...";
+
+  try {
+    const publishedQuery = query(
+      collection(db, "videos"),
+      where("published", "==", true)
+    );
+
+    const snapshot = await getDocs(publishedQuery);
+
+    videos = snapshot.docs.map(item => ({
+      id: item.id,
+      ...item.data()
+    }));
+
+    videos.sort((a, b) => {
+      const dateA = a.createdAt?.toMillis?.() || 0;
+      const dateB = b.createdAt?.toMillis?.() || 0;
+      return dateB - dateA;
+    });
+
+    renderVideos();
+
+  } catch (error) {
+    console.error("Firebase videos error:", error);
+    grid.innerHTML = "";
+    emptyState.style.display = "block";
+    emptyState.textContent =
+      "Firebase error: " + (error.code || error.message);
+  }
+}
+
+document.querySelectorAll(".cat").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".cat").forEach(item =>
+      item.classList.remove("active")
+    );
+
+    button.classList.add("active");
+    category = button.dataset.category;
+    update();
+  });
 });
 
-document.getElementById("searchInput").addEventListener("input",event=>{
- setSearch(event.target.value);
+document.querySelectorAll(".filter").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".filter").forEach(item =>
+      item.classList.remove("active")
+    );
+
+    button.classList.add("active");
+    quality = button.dataset.quality;
+    update();
+  });
 });
 
-document.getElementById("mobileSearchBtn").addEventListener("click",()=>{
- setSearch(document.getElementById("mobileSearchInput").value);
-});
+function setSearch(value) {
+  term = value.trim().toLowerCase();
 
-document.getElementById("mobileSearchInput").addEventListener("keydown",event=>{
- if(event.key==="Enter"){
+  document.getElementById("searchInput").value = value;
+  document.getElementById("mobileSearchInput").value = value;
+
+  update();
+}
+
+document.getElementById("searchForm").addEventListener("submit", event => {
   event.preventDefault();
-  setSearch(event.target.value);
- }
+  setSearch(document.getElementById("searchInput").value);
 });
 
-document.querySelectorAll("[data-filter-link]").forEach(link=>{
- link.addEventListener("click",()=>{
-  category=link.dataset.filterLink;
+document.getElementById("searchInput").addEventListener("input", event => {
+  setSearch(event.target.value);
+});
 
-  document.querySelectorAll(".cat").forEach(button=>{
-   button.classList.toggle("active",button.dataset.category===category);
+document.getElementById("mobileSearchBtn").addEventListener("click", () => {
+  setSearch(document.getElementById("mobileSearchInput").value);
+});
+
+document.getElementById("mobileSearchInput").addEventListener("keydown", event => {
+  if (event.key === "Enter") {
+    event.preventDefault();
+    setSearch(event.target.value);
+  }
+});
+
+document.querySelectorAll("[data-filter-link]").forEach(link => {
+  link.addEventListener("click", () => {
+    category = link.dataset.filterLink;
+
+    document.querySelectorAll(".cat").forEach(button => {
+      button.classList.toggle(
+        "active",
+        button.dataset.category === category
+      );
+    });
+
+    update();
   });
-
-  update();
- });
 });
 
 loadSubscriptionSettings();
