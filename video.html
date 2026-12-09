@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101010">
 <title>Video Details | XPLAYHUB</title>
+
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:#101010;color:#fff;font-family:Arial,sans-serif}
@@ -47,6 +48,7 @@ h1{font-size:20px}
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -55,6 +57,7 @@ h1{font-size:20px}
 </header>
 
 <main>
+
 <div class="player" id="playerBox">
 <div class="player-content">
 <div class="play">▶</div>
@@ -100,11 +103,13 @@ h1{font-size:20px}
 <div class="status" id="relatedMessage">
 Related videos will appear here when more videos are published.
 </div>
+
 </main>
 
 <footer>© 2026 XPLAYHUB. All Rights Reserved.</footer>
 
 <script type="module">
+
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 
 import {
@@ -128,6 +133,8 @@ const firebaseConfig = {
   measurementId: "G-HL3JFS2JR6"
 };
 
+const TELEGRAM_LINK = "https://t.me/xplayhubb";
+
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 const auth = getAuth(app);
@@ -143,7 +150,9 @@ const descriptionElement = document.getElementById("videoDescription");
 const playerBox = document.getElementById("playerBox");
 const verifiedBadge = document.getElementById("verifiedBadge");
 
-function showPlayerMessage(title, message, showPaymentLink = false) {
+let currentVideoData = null;
+
+function showPlayerMessage(title, message, showBuyButton = false) {
   playerBox.innerHTML = "";
 
   const content = document.createElement("div");
@@ -158,23 +167,74 @@ function showPlayerMessage(title, message, showPaymentLink = false) {
   content.appendChild(heading);
   content.appendChild(paragraph);
 
-  if (showPaymentLink) {
+  if (showBuyButton) {
     const link = document.createElement("a");
-    link.href = "index.html?checkout=1";
-    link.textContent = "GET MEMBERSHIP";
+    link.href = TELEGRAM_LINK;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = "BUY SUBSCRIPTION";
     link.style.cssText =
       "display:inline-block;margin-top:18px;background:#ff3030;color:white;text-decoration:none;padding:12px 20px;border-radius:7px;font-weight:bold";
+
     content.appendChild(link);
   }
 
   playerBox.appendChild(content);
 }
 
+function getExpiryMillis(value) {
+  if (!value) return 0;
+
+  if (typeof value.toMillis === "function") {
+    return value.toMillis();
+  }
+
+  if (typeof value.toDate === "function") {
+    return value.toDate().getTime();
+  }
+
+  if (value instanceof Date) {
+    return value.getTime();
+  }
+
+  if (typeof value === "number") {
+    return value;
+  }
+
+  const parsed = new Date(value).getTime();
+
+  return Number.isNaN(parsed) ? 0 : parsed;
+}
+
+async function hasActiveMembership(uid) {
+  const userSnapshot = await getDoc(doc(db, "users", uid));
+
+  if (!userSnapshot.exists()) {
+    return false;
+  }
+
+  const userData = userSnapshot.data();
+
+  if (userData.membershipActive !== true) {
+    return false;
+  }
+
+  const expiryTime = getExpiryMillis(userData.membershipExpiry);
+
+  if (!expiryTime) {
+    return false;
+  }
+
+  return expiryTime > Date.now();
+}
+
 function setVideoDetails(data) {
   titleElement.textContent = data.title || "Untitled Video";
+
   document.title = (data.title || "Video") + " | XPLAYHUB";
 
   const creator = data.creatorName || "XPLAYHUB";
+
   creatorElement.textContent = creator;
   avatarElement.textContent = creator.charAt(0).toUpperCase();
 
@@ -182,8 +242,10 @@ function setVideoDetails(data) {
     data.description || "No description available.";
 
   const details = [];
+
   if (data.duration) details.push(data.duration);
   if (data.quality) details.push(data.quality + " Video");
+
   details.push("XPLAYHUB");
 
   metaElement.textContent = details.join(" · ");
@@ -212,8 +274,10 @@ function playBunnyVideo(data) {
     encodeURIComponent(videoGuid);
 
   iframe.title = data.title || "XPLAYHUB Video";
+
   iframe.allow =
     "accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture;";
+
   iframe.allowFullscreen = true;
   iframe.loading = "eager";
   iframe.referrerPolicy = "origin";
@@ -222,70 +286,35 @@ function playBunnyVideo(data) {
   playerBox.appendChild(iframe);
 }
 
-async function hasActiveMembership(uid) {
-  const userSnapshot = await getDoc(doc(db, "users", uid));
-
-  if (!userSnapshot.exists()) return false;
-
-  const userData = userSnapshot.data();
-
-  if (userData.membershipActive !== true) return false;
-
-  const expiry = userData.membershipExpiry;
-
-  if (!expiry || typeof expiry.toDate !== "function") return false;
-
-  return expiry.toDate().getTime() > Date.now();
-}
-
 async function loadVideoForUser(user) {
+
   if (!videoId) {
     titleElement.textContent = "Video not found";
     descriptionElement.textContent = "No video ID was provided.";
+
     showPlayerMessage(
       "VIDEO UNAVAILABLE",
       "Please return to the homepage and select a video."
     );
-    return;
-  }
 
-  if (!user) {
-    titleElement.textContent = "Login Required";
-    descriptionElement.textContent = "Login to watch videos.";
-    showPlayerMessage(
-      "PLEASE LOGIN",
-      "You must login to your XPLAYHUB account before watching videos.",
-      true
-    );
     return;
   }
 
   try {
-    const active = await hasActiveMembership(user.uid);
 
-    if (!active) {
-      titleElement.textContent = "Membership Required";
-      descriptionElement.textContent =
-        "An active membership is required to watch this video.";
-
-      showPlayerMessage(
-        "MEMBERSHIP REQUIRED",
-        "Your membership is not active or has expired. Purchase membership and wait for Admin approval.",
-        true
-      );
-      return;
-    }
-
+    // First verify that the video exists and is published.
     const videoRef = doc(db, "videos", videoId);
     const videoSnapshot = await getDoc(videoRef);
 
     if (!videoSnapshot.exists()) {
       titleElement.textContent = "Video not found";
       descriptionElement.textContent = "This video does not exist.";
+
       showPlayerMessage(
         "VIDEO NOT FOUND",
         "This video may have been removed."
       );
+
       return;
     }
 
@@ -295,26 +324,56 @@ async function loadVideoForUser(user) {
       titleElement.textContent = "Video unavailable";
       descriptionElement.textContent =
         "This video is not currently available.";
+
       showPlayerMessage(
         "VIDEO UNAVAILABLE",
         "This video has not been published or is no longer available."
       );
+
       return;
     }
 
+    currentVideoData = data;
     setVideoDetails(data);
+
+    // User must be logged in and have an active membership.
+    if (!user) {
+      showPlayerMessage(
+        "MEMBERSHIP REQUIRED",
+        "Contact XPLAYHUB on Telegram to buy your subscription and get access to this video.",
+        true
+      );
+
+      return;
+    }
+
+    const active = await hasActiveMembership(user.uid);
+
+    if (!active) {
+      showPlayerMessage(
+        "MEMBERSHIP REQUIRED",
+        "Your membership is not active or has expired. Contact Admin on Telegram to buy or renew your subscription.",
+        true
+      );
+
+      return;
+    }
+
+    // Only active members can reach the player.
     playBunnyVideo(data);
 
   } catch (error) {
+
     console.error("Video loading error:", error);
 
     titleElement.textContent = "Unable to load video";
+
     descriptionElement.textContent =
       "Please try again later.";
 
     showPlayerMessage(
       "CONNECTION ERROR",
-      "Could not verify membership or load the video. Check Firebase settings and database permissions."
+      "Could not verify membership or load the video. Please try again later."
     );
   }
 }
@@ -334,17 +393,20 @@ window.likeVideo = function(button) {
 
 window.favoriteVideo = function(button) {
   const saved = button.dataset.saved === "yes";
+
   button.dataset.saved = saved ? "no" : "yes";
   button.textContent = saved ? "☆ Favourite" : "★ Saved";
 };
 
 window.subscribe = function() {
-  window.location.href = "index.html?checkout=1";
+  window.open(TELEGRAM_LINK, "_blank", "noopener,noreferrer");
 };
 
 window.reportVideo = function() {
   alert("Report feature will be connected after backend setup.");
 };
+
 </script>
+
 </body>
 </html>
