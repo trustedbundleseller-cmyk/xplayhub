@@ -51,8 +51,8 @@ main{padding:25px 3vw 70px;min-width:0}
 .video-card{min-width:0;cursor:pointer}
 .video-card:hover .thumb{border-color:var(--red);transform:translateY(-2px)}
 .thumb{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:linear-gradient(135deg,#343434,#171717);border:1px solid #303030;display:grid;place-items:center;transition:.2s}
-.thumb img{position:absolute;width:100%;height:100%;inset:0;object-fit:cover}
-.thumb-symbol{position:relative;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#ffffff20;border:1px solid #ffffff55;color:white;font-size:19px;z-index:2}
+.thumb img{position:absolute;width:100%;height:100%;inset:0;object-fit:cover;display:block}
+.thumb-symbol{position:relative;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#0008;border:1px solid #ffffff55;color:white;font-size:19px;z-index:2}
 .duration{position:absolute;right:8px;bottom:8px;background:#000c;color:white;padding:4px 6px;border-radius:4px;font-size:10px;z-index:2}
 .quality{position:absolute;left:8px;top:8px;background:#d82d42;color:white;font-size:9px;font-weight:bold;padding:4px 6px;border-radius:4px;z-index:2}
 .video-info{display:flex;gap:9px;padding-top:10px}
@@ -169,7 +169,6 @@ main{padding:17px 13px 50px}
 <span>About · Contact · Privacy · Terms · Content Guidelines</span>
 </footer>
 
-<!-- BUY SUBSCRIPTION MODAL -->
 <div class="modal" id="membershipModal">
 <div class="modal-box">
 <button class="close" id="closeModal">×</button>
@@ -215,6 +214,14 @@ const db = getFirestore(app);
 const auth = getAuth(app);
 
 const TELEGRAM_URL = "https://t.me/xplayhubb";
+const BUNNY_LIBRARY_ID = "835066";
+
+/*
+  Bunny Stream thumbnail address.
+  This uses the standard Bunny Stream CDN thumbnail path.
+*/
+const BUNNY_CDN_HOST = `vz-${BUNNY_LIBRARY_ID}.b-cdn.net`;
+
 const grid = document.getElementById("videoGrid");
 const emptyState = document.getElementById("emptyState");
 const modal = document.getElementById("membershipModal");
@@ -255,6 +262,7 @@ function goToLogin() {
 }
 
 document.getElementById("profileBtn").addEventListener("click", goToLogin);
+
 document.getElementById("sideProfile").addEventListener("click", event => {
   event.preventDefault();
   goToLogin();
@@ -281,6 +289,7 @@ async function loadSubscriptionSettings() {
 
     document.getElementById("sideJoin").textContent =
       `Join for ₹${subscriptionPrice}`;
+
   } catch (error) {
     console.error("Subscription settings error:", error);
   }
@@ -330,6 +339,94 @@ async function hasActiveMembership() {
   return expiryTime > Date.now();
 }
 
+/*
+  GET BUNNY VIDEO ID
+
+  Admin video documents may store the Bunny ID in different fields.
+  The Firestore document ID is used only as a last fallback.
+*/
+function getBunnyVideoId(video) {
+  return (
+    video.bunnyVideoId ||
+    video.bunnyId ||
+    video.videoGuid ||
+    video.guid ||
+    video.videoId ||
+    video.id ||
+    ""
+  );
+}
+
+/*
+  BUILD THUMBNAIL URLS
+
+  Uploaded custom thumbnail gets first priority.
+  If no custom thumbnail exists, try Bunny's automatic thumbnail.
+*/
+function getThumbnailCandidates(video) {
+  const urls = [];
+
+  const customThumbnail =
+    video.thumbnailUrl ||
+    video.thumbnailURL ||
+    video.thumbnail ||
+    video.coverImage ||
+    video.coverUrl ||
+    "";
+
+  if (customThumbnail) {
+    urls.push(customThumbnail);
+  }
+
+  const bunnyId = getBunnyVideoId(video);
+
+  if (bunnyId) {
+    urls.push(
+      `https://${BUNNY_CDN_HOST}/${encodeURIComponent(bunnyId)}/thumbnail.jpg`
+    );
+
+    urls.push(
+      `https://${BUNNY_CDN_HOST}/${encodeURIComponent(bunnyId)}/thumbnail.jpg?width=640`
+    );
+  }
+
+  return [...new Set(urls)];
+}
+
+/*
+  TRY THUMBNAILS ONE BY ONE.
+  If the custom image fails, automatically try Bunny thumbnail.
+*/
+function loadThumbnail(image, video, fallback) {
+  const candidates = getThumbnailCandidates(video);
+  let currentIndex = 0;
+
+  function tryNext() {
+    if (currentIndex >= candidates.length) {
+      image.remove();
+      fallback.style.display = "grid";
+      return;
+    }
+
+    const nextUrl = candidates[currentIndex++];
+    image.src = nextUrl;
+  }
+
+  image.onerror = tryNext;
+
+  image.onload = () => {
+    fallback.style.display = "none";
+  };
+
+  if (candidates.length) {
+    image.style.display = "block";
+    tryNext();
+  } else {
+    image.remove();
+    fallback.style.display = "grid";
+  }
+}
+
 /* VIDEO CARD */
 function makeCard(video) {
   const card = document.createElement("article");
@@ -342,20 +439,19 @@ function makeCard(video) {
   const thumb = document.createElement("div");
   thumb.className = "thumb";
 
-  const thumbnailUrl =
-    video.thumbnailUrl ||
-    video.thumbnail ||
-    video.thumbnailURL ||
-    "";
+  const image = document.createElement("img");
+  image.alt = video.title || "Video cover";
+  image.loading = "lazy";
 
-  if (thumbnailUrl) {
-    const image = document.createElement("img");
-    image.src = thumbnailUrl;
-    image.alt = video.title || "Video thumbnail";
-    image.loading = "lazy";
-    image.onerror = () => image.remove();
-    thumb.appendChild(image);
-  }
+  const fallback = document.createElement("span");
+  fallback.className = "thumb-symbol";
+  fallback.textContent = "▶";
+  fallback.style.display = "grid";
+
+  thumb.appendChild(image);
+  thumb.appendChild(fallback);
+
+  loadThumbnail(image, video, fallback);
 
   const badge = document.createElement("span");
   badge.className = "quality";
@@ -414,9 +510,11 @@ function makeCard(video) {
       } else {
         openJoin();
       }
+
     } catch (error) {
       console.error("Membership check error:", error);
       openJoin();
+
     } finally {
       card.style.pointerEvents = "";
     }
